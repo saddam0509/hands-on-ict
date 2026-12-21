@@ -332,7 +332,33 @@
       '<section class="band howband"><div class="wrap"><h2>' + T(h.howH) + '</h2><ol class="how">' + how + "</ol></div></section>" +
       '<section class="band teachband"><div class="wrap teach-in"><div><h2>' + T(h.teachH) + "</h2><p>" + T(h.teachP) + '</p><ul class="ticks">' + h.teachPts.map(function (x) { return "<li>" + I("check") + T(x) + "</li>"; }).join("") + "</ul>" +
       (mode === "teacher" ? "" : '<button class="btn" data-act="teachOn">' + I("teacher") + T(h.teachGo) + "</button>") + '</div><div class="room-art">' + ART.classroom(lang) + "</div></div></section>" +
-      '<footer class="foot-band"><div class="wrap"><p>' + I("lock") + T(U.privacy) + "</p><p>" + I("wifi") + T(U.offlineOk) + "</p><p>" + I("book") + T(h.tracks) + '</p><p class="hint">' + T(U.notOfficial) + '</p><button class="btn ghost small" data-act="clear">' + T(U.clearData) + "</button></div></footer>";
+      authorV(h);
+  }
+  function extLink(html, links, nt) {
+    return html.replace(/\{(\w+)\}/g, function (m, k) {
+      var l = links[k]; if (!l) return m;
+      return '<a href="' + esc(l[0]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[1]) + (nt ? '<span class="vh"> ' + T(nt) + "</span>" : "") + "</a>";
+    });
+  }
+  function authorV(h) {
+    var ab = h.about; if (!ab) return "";
+    return '<section class="band authband"><div class="wrap"><div class="author"><div class="author-head"><img class="avatar" src="' + esc(ab.photo) + '" alt="' + T(ab.alt) + '" width="112" height="112" loading="lazy" decoding="async">' +
+      '<div><p class="tag">' + T(ab.tag) + "</p><h2>" + T(ab.name) + '</h2><p class="role">' + T(ab.role) + "</p></div></div>" +
+      '<div class="author-body"><p>' + T(ab.p) + "</p><p>" + extLink(T(ab.contact), {link: [ab.url, ab.linkText]}, ab.newtab) + "</p></div></div></div></section>";
+  }
+  var GH_ICON = '<svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+  function footerV(home) {
+    var h = C.home, f = h.footer; if (!f) return "";
+    var nt = h.about && h.about.newtab;
+    function a(href, txt) { return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + txt + (nt ? '<span class="vh"> ' + T(nt) + "</span>" : "") + "</a>"; }
+    var lic = extLink(T(f.license), {mit: [f.repo + "/blob/main/LICENSE", "MIT"], cc: [f.repo + "/blob/main/LICENSE-CONTENT.md", "CC BY-SA 4.0"]}, nt);
+    return '<footer class="site-foot noprint"><div class="wrap sf-grid">' +
+      '<div class="sf-about"><button class="sf-brand" data-go="#/">' + ART.tuni("hi", "logo") + "<span>" + T(U.site) + "</span></button><p>" + T(f.tagline) + "</p>" +
+      '<p class="sf-pt">' + I("lock") + "<span>" + T(U.privacy) + '</span></p><p class="sf-pt">' + I("wifi") + "<span>" + T(U.offlineOk) + "</span></p>" + (home ? '<p class="sf-pt">' + I("book") + "<span>" + T(h.tracks) + "</span></p>" : "") + "</div>" +
+      '<div class="sf-os"><h2>' + T(f.osH) + "</h2><p>" + T(f.osP) + '</p><a class="gh-card" href="' + esc(f.repo) + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + "<span><b>" + T(f.gh) + "</b><small>" + esc(f.repoName) + "</small></span>" + (nt ? '<span class="vh"> ' + T(nt) + "</span>" : "") + "</a></div>" +
+      '<div class="sf-links"><h2>' + T(f.linksH) + "</h2><ul><li>" + a(f.repo + "/issues", T(f.issue)) + "</li><li>" + a(f.booksUrl, T(f.books)) + "</li><li>" + a(h.about.url, "LinkedIn") + "</li></ul></div>" +
+      '</div><div class="wrap sf-bottom"><span>' + lic + "</span><span>" + T(f.madeBy) + "</span></div>" +
+      '<div class="wrap sf-note"><p>' + T(U.notOfficial) + "</p>" + (home ? '<button class="btn ghost small" data-act="clear">' + T(U.clearData) + "</button>" : "") + "</div></footer>";
   }
   function classV(id) {
     var c = clsOf(id), pl = livePlan(id), live = pl.filter(function (x) { return x.live; }).length, col = colOf(id);
@@ -448,7 +474,7 @@
         '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i><span class="walker" style="left:' + pct + '%">' + ART.tuni(pct === 100 ? "happy" : "hi") + "</span></div>" +
         '<div class="screen s-' + s.type + '"><p class="stype">' + I(TYPEIC[s.type] || "book") + T(U.types[s.type]) + '<span class="sn">' + num(i + 1) + " / " + num(all.length) + "</span></p>" + inner + "</div>" + navr + "</div></div></main>";
     } else body = homeV();
-    app.innerHTML = top + body;
+    app.innerHTML = top + body + footerV(route.v === "home");
     afterRender();
     if (party) { party = false; ART.confetti(); }
   }

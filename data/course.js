@@ -23,6 +23,32 @@ window.ICT.course = {
     teachGo: {bn: "শিক্ষক মোড চালু করুন", en: "Turn on teacher mode"},
     tracks: {bn: "সাধারণ, মাদ্রাসা (দাখিল ও আলিম) আর কারিগরি, তিন শাখার জন্যই অধ্যায় সাজানো আছে। ক্লাস বাছাইয়ের ওপরে শাখা বদলাতে পারবে।", en: "Chapters are arranged for all three tracks: general, madrasah (Dakhil and Alim) and technical. Switch tracks above the class list."},
     trackL: {bn: "শাখা", en: "Track"},
+    about: {
+      tag: {bn: "লেখক পরিচিতি", en: "About the author"},
+      name: {bn: "মোঃ সাদ্দাম হোসাইন", en: "Md Saddam Hossain"},
+      role: {bn: "লিড প্রোডাক্ট ম্যানেজার", en: "Lead Product Manager"},
+      photo: "assets/author.jpg",
+      alt: {bn: "মোঃ সাদ্দাম হোসাইনের ছবি", en: "Photo of Md Saddam Hossain"},
+      p: {bn: "আমি সাদি। ১২ বছরেরও বেশি সময় ধরে সফটওয়্যার নিয়ে কাজ করছি, এখন একটা সফটওয়্যার কোম্পানিতে AI-ভিত্তিক সমাধান বানাচ্ছি। আইসিটি মুখস্থ করার বিষয় নয়, করে দেখার বিষয়। তাই ষষ্ঠ থেকে দ্বাদশ শ্রেণির শিক্ষার্থী আর শিক্ষকদের জন্য এই সাইটটা বানিয়েছি, আর সবার জন্য ফ্রি রেখেছি।", en: "Hi, I'm Sadi. I have worked in software for more than 12 years, and I now build AI-based solutions at a software company. ICT is something you learn by doing, not by memorising, so I made this site for students and teachers from Class 6 to 12, and I keep it free."},
+      contact: {bn: "সাইট নিয়ে কোনো মতামত বা পরামর্শ থাকলে {link}-এ একটা মেসেজ দিও।", en: "Have feedback or an idea for the site? Send me a message on {link}."},
+      linkText: "LinkedIn",
+      url: "https://www.linkedin.com/in/md-saddam-hossain-05091991/",
+      newtab: {bn: "(নতুন ট্যাবে খুলবে)", en: "(opens in a new tab)"}
+    },
+    footer: {
+      tagline: {bn: "বাংলা আর ইংরেজিতে একটা ফ্রি, ওপেন সোর্স আইসিটি অনুশীলনের সাইট।", en: "A free, open-source ICT practice site in Bangla and English."},
+      osH: {bn: "ওপেন সোর্স", en: "Open source"},
+      osP: {bn: "সাইটের সব কোড আর প্রতিটা অধ্যায় GitHub-এ খোলা আছে। চাইলে পড়ে দেখো, ভুল চোখে পড়লে জানাও, কিংবা নিজের ক্লাসে কাজে লাগাও।", en: "All the code and every chapter are on GitHub. Read them, point out a mistake, or use them in your own class."},
+      repo: "https://github.com/saddam0509/hands-on-ict",
+      repoName: "saddam0509/hands-on-ict",
+      gh: {bn: "GitHub-এ দেখো", en: "View on GitHub"},
+      linksH: {bn: "লিংক", en: "Links"},
+      issue: {bn: "সমস্যা জানাও", en: "Report a problem"},
+      books: {bn: "এনসিটিবির পাঠ্যবই", en: "NCTB textbooks"},
+      booksUrl: "https://nctb.gov.bd/pages/static-pages/695b98afc4774958d7b7044c",
+      license: {bn: "কোড: {mit}। অধ্যায়গুলো: {cc}।", en: "Code: {mit}. Lessons: {cc}."},
+      madeBy: {bn: "বানিয়েছেন মোঃ সাদ্দাম হোসাইন", en: "Made by Md Saddam Hossain"}
+    }
   },
   tracks: [
     {id: "gen", ic: "student", t: {bn: "সাধারণ", en: "General"}, d: {bn: "স্কুল ও কলেজ", en: "School and college"}},

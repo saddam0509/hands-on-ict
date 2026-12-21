@@ -213,6 +213,17 @@ setMode("student");
 go("#/"); click(q1('[data-act="clear"]')); click(q1('[data-act="clear"]'));
 if (w.localStorage && Object.keys(JSON.parse(w.localStorage.getItem("ict1.ans") || "{}")).length) fails.push("clear data");
 if (Object.values(w.ICT_APP.stats("910-2")).some((v, i) => i % 2 === 0 && v > 0)) fails.push("clear did not reset scores");
+// author card and footer
+for (const lang of ["bn", "en"]) { go("#/"); setLang(lang);
+  const av = q1(".author img.avatar"); if (!av || !/author\.jpg$/.test(av.getAttribute("src")) || !av.getAttribute("alt")) fails.push("author photo " + lang);
+  if (!qa(".author-body a").some((a) => a.href === "https://www.linkedin.com/in/md-saddam-hossain-05091991/" && a.target === "_blank" && /noopener/.test(a.rel))) fails.push("author linkedin " + lang);
+  const f = q1("footer.site-foot"); if (!f) fails.push("footer on home " + lang);
+  else { const hrefs = Array.from(f.querySelectorAll("a")).map((a) => a.href);
+    for (const h of ["https://github.com/saddam0509/hands-on-ict", "https://github.com/saddam0509/hands-on-ict/issues", "https://github.com/saddam0509/hands-on-ict/blob/main/LICENSE", "https://github.com/saddam0509/hands-on-ict/blob/main/LICENSE-CONTENT.md", "https://www.linkedin.com/in/md-saddam-hossain-05091991/"]) if (!hrefs.includes(h)) fails.push("footer link " + h + " " + lang);
+    if (!f.querySelector('[data-act="clear"]')) fails.push("clear button in home footer"); }
+  go("#/c/910"); if (!q1("footer.site-foot") || q1('footer.site-foot [data-act="clear"]')) fails.push("footer on class page " + lang);
+  go("#/ch/910-1/1"); if (!q1("footer.site-foot")) fails.push("footer on chapter page " + lang);
+  check("footer " + lang); }
 console.log("screens opened: " + screens + ", chapters: " + keys.join(", "));
 const real = errors.filter((e) => !/Worker is not defined|Not implemented/.test(e));
 if (real.length) console.log("SCRIPT ERRORS:\n" + real.slice(0, 10).join("\n---\n"));
