@@ -1,0 +1,18 @@
+{
+  "name": "ict-hands-on",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interactive ICT lessons for Bangladeshi classes 6-12. Static site, no build step.",
+  "scripts": {
+    "test": "node tests/ui.test.mjs && node tests/py.test.mjs",
+    "test:ui": "node tests/ui.test.mjs",
+    "test:py": "node tests/py.test.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0",
+    "pyodide": "0.26.4"
+  },
+  "license": "MIT",
+  "repository": "github:saddam0509/hands-on-ict"
+}

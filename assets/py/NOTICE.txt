@@ -1,0 +1,4 @@
+These files are Pyodide 0.26.4 (https://pyodide.org), unchanged, from the npm package "pyodide".
+Pyodide is released under the Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/).
+Python's standard library (python_stdlib.zip) is under the PSF License.
+They are kept here so the Python labs work without a CDN and can be saved for offline use.

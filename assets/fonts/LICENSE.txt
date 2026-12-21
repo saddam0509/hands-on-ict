@@ -1,0 +1,5 @@
+Fonts in this folder
+- Baloo Da 2, by Ek Type. SIL Open Font License 1.1.
+- Hind Siliguri, by Indian Type Foundry. SIL Open Font License 1.1.
+Both were downloaded from Google Fonts (Bengali and Latin subsets) and are served from this site,
+so no request goes to Google when students use it. License text: https://openfontlicense.org
