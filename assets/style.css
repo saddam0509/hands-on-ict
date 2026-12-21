@@ -665,3 +665,6 @@ html.blank .blankscr { display: flex; }
 .lab .dbrep { border: 2px dashed var(--line); border-radius: 16px; padding: 12px 14px; margin: 12px 0; background: var(--card); }
 .lab .dbrep h4 { margin: 0; font-family: var(--fd); }
 .lab .dbsum { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 8px 0 0; }
+
+/* phones: keep the top bar on one row now that it holds Reset */
+@media (max-width: 560px) { .top .brand > span { display: none; } .top .tools { gap: 6px; } .top .hbtn { padding: 4px 10px; } }
