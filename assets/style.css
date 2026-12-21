@@ -102,6 +102,7 @@ code { font-family: var(--mono); font-size: .9em; background: var(--code-bg); bo
 .btn.big { min-height: 50px; padding: 10px 24px; font-size: 1.04rem; border-radius: 14px; }
 .btn.small { min-height: 40px; padding: 4px 14px; font-size: .9rem; border-radius: 11px; }
 .btn.danger { color: var(--bad); outline-color: var(--bad); }
+.hbtn.danger { color: var(--bad); border-color: var(--bad); background: var(--bad-bg); }
 .btn[disabled], .opt[disabled] { opacity: .45; cursor: not-allowed; }
 .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 14px; min-height: 42px; cursor: pointer; font-size: .92rem; font-weight: 600; }
 .chip:hover { border-color: var(--blue); }

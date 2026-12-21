@@ -220,9 +220,11 @@ for (const lang of ["bn", "en"]) { go("#/"); setLang(lang);
   const f = q1("footer.site-foot"); if (!f) fails.push("footer on home " + lang);
   else { const hrefs = Array.from(f.querySelectorAll("a")).map((a) => a.href);
     for (const h of ["https://github.com/saddam0509/hands-on-ict", "https://github.com/saddam0509/hands-on-ict/issues", "https://github.com/saddam0509/hands-on-ict/blob/main/LICENSE", "https://github.com/saddam0509/hands-on-ict/blob/main/LICENSE-CONTENT.md", "https://www.linkedin.com/in/md-saddam-hossain-05091991/"]) if (!hrefs.includes(h)) fails.push("footer link " + h + " " + lang);
-    if (!f.querySelector('[data-act="clear"]')) fails.push("clear button in home footer"); }
-  go("#/c/910"); if (!q1("footer.site-foot") || q1('footer.site-foot [data-act="clear"]')) fails.push("footer on class page " + lang);
+    if (f.querySelector('[data-act="clear"]')) fails.push("clear button still in footer"); }
+  if (!q1('header.top [data-act="clear"]')) fails.push("reset in top bar on home " + lang);
+  go("#/c/910"); if (!q1("footer.site-foot")) fails.push("footer on class page " + lang);
   go("#/ch/910-1/1"); if (!q1("footer.site-foot")) fails.push("footer on chapter page " + lang);
+  if (!q1('header.top [data-act="clear"]')) fails.push("reset in top bar on chapter " + lang);
   check("footer " + lang); }
 console.log("screens opened: " + screens + ", chapters: " + keys.join(", "));
 const real = errors.filter((e) => !/Worker is not defined|Not implemented/.test(e));

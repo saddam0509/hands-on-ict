@@ -358,7 +358,7 @@
       '<div class="sf-os"><h2>' + T(f.osH) + "</h2><p>" + T(f.osP) + '</p><a class="gh-card" href="' + esc(f.repo) + '" target="_blank" rel="noopener noreferrer">' + GH_ICON + "<span><b>" + T(f.gh) + "</b><small>" + esc(f.repoName) + "</small></span>" + (nt ? '<span class="vh"> ' + T(nt) + "</span>" : "") + "</a></div>" +
       '<div class="sf-links"><h2>' + T(f.linksH) + "</h2><ul><li>" + a(f.repo + "/issues", T(f.issue)) + "</li><li>" + a(f.booksUrl, T(f.books)) + "</li><li>" + a(h.about.url, "LinkedIn") + "</li></ul></div>" +
       '</div><div class="wrap sf-bottom"><span>' + lic + "</span><span>" + T(f.madeBy) + "</span></div>" +
-      '<div class="wrap sf-note"><p>' + T(U.notOfficial) + "</p>" + (home ? '<button class="btn ghost small" data-act="clear">' + T(U.clearData) + "</button>" : "") + "</div></footer>";
+      '<div class="wrap sf-note"><p>' + T(U.notOfficial) + "</p></div></footer>";
   }
   function classV(id) {
     var c = clsOf(id), pl = livePlan(id), live = pl.filter(function (x) { return x.live; }).length, col = colOf(id);
@@ -434,6 +434,7 @@
     var top = '<header class="top noprint"><button class="brand" data-go="#/">' + ART.tuni("hi", "logo") + "<span>" + T(U.site) + '</span></button><div class="tools">' +
       '<div class="seg" role="group" aria-label="' + T(U.modeLabel) + '"><button class="hbtn' + (mode === "student" ? " on" : "") + '" data-act="mode" data-m="student" aria-pressed="' + (mode === "student") + '">' + I("student") + '<span class="tl">' + T(U.modeStudent) + '</span></button><button class="hbtn' + (mode === "teacher" ? " on" : "") + '" data-act="mode" data-m="teacher" aria-pressed="' + (mode === "teacher") + '">' + I("teacher") + '<span class="tl">' + T(U.modeTeacher) + "</span></button></div>" +
       (mode === "teacher" ? (route.v === "ch" ? '<button class="hbtn pres-go" data-act="present">' + I("full") + '<span class="tl">' + T(U.present) + "</span></button>" : "") : '<button class="hbtn" data-act="big" aria-pressed="' + big + '" title="' + T(U.bigText) + '">' + I("text") + '<span class="tl">' + T(U.bigText) + "</span></button>") +
+      '<button class="hbtn reset" data-act="clear" title="' + T(U.clearData) + '" aria-label="' + T(U.clearData) + '">' + I("redo") + '<span class="tl">' + T(U.resetTop) + "</span></button>" +
       '<button class="hbtn" data-act="lang" lang="' + (lang === "bn" ? "en" : "bn") + '">' + I("globe") + "<span>" + T(U.lang) + "</span></button></div></header>";
     var body;
     if (route.v === "class") body = classV(route.c);
@@ -581,7 +582,8 @@
       case "presNotes": document.documentElement.classList.toggle("notes"); return;
       case "presBlank": document.documentElement.classList.add("blank"); return;
       case "presUnblank": document.documentElement.classList.remove("blank"); return;
-      case "clear": if (b.getAttribute("data-sure")) { ANS = {}; DONE = {}; save(); render(); } else { b.setAttribute("data-sure", "1"); b.textContent = L(U.clearSure); b.classList.add("danger"); } return;
+      case "clear": if (b.getAttribute("data-sure")) { ANS = {}; DONE = {}; save(); render(); } else { b.setAttribute("data-sure", "1"); b.innerHTML = I("redo") + "<span>" + T(U.resetSure) + "</span>"; b.setAttribute("aria-label", L(U.clearSure)); b.title = L(U.clearSure); b.classList.add("danger");
+        setTimeout(function () { if (b.isConnected && b.getAttribute("data-sure")) { b.removeAttribute("data-sure"); b.innerHTML = I("redo") + '<span class="tl">' + T(U.resetTop) + "</span>"; b.setAttribute("aria-label", L(U.clearData)); b.title = L(U.clearData); b.classList.remove("danger"); } }, 5000); } return;
       case "reveal": reveal[k + s.id] = !reveal[k + s.id]; render(); return;
       case "opt": setAns(k, s.id, i); if (s.opts[i].s >= 2) party = true; render(); return;
       case "optReset": delete ANS[k][s.id]; save(); render(); return;

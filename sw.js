@@ -1,6 +1,6 @@
 /* Offline support. The app shell is cached on install. Python (assets/py) is large,
    so it is cached only the first time a learner opens a code screen. Bump VERSION on every release. */
-var VERSION = "ict-v20";
+var VERSION = "ict-v21";
 var SHELL = ["./", "index.html", "manifest.webmanifest", "assets/style.css", "assets/icon.svg", "assets/author.jpg", "assets/engine.js", "assets/labs.js", "assets/art.js",
   "assets/fonts/baloo-bn.woff2", "assets/fonts/baloo-lat.woff2", "assets/fonts/hind-400-bn.woff2", "assets/fonts/hind-400-lat.woff2", "assets/fonts/hind-600-bn.woff2", "assets/fonts/hind-600-lat.woff2",
   "assets/pyrun.js", "assets/pyworker.js", "data/ui.js", "data/course.js", "data/c6-1.js", "data/c6-2.js", "data/c6-3.js", "data/c6-4.js", "data/c6-5.js", "data/c7-1.js", "data/c7-2.js", "data/c7-3.js", "data/c7-4.js", "data/c7-5.js", "data/c8-1.js", "data/c8-2.js", "data/c8-3.js", "data/c8-4.js", "data/c8-5.js", "data/c910-1.js", "data/c910-2.js", "data/c910-3.js", "data/c910-4.js", "data/c910-5.js", "data/c910-6.js", "data/cd910-3.js", "data/cd910-6.js", "data/c1112-1.js", "data/c1112-2.js", "data/c1112-3.js", "data/c1112-4.js", "data/c1112-5.js", "data/c1112-6.js"];

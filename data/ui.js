@@ -122,6 +122,8 @@ window.ICT.ui = {
   startLesson: {bn: "পাঠ শুরু করুন", en: "Start the lesson"},
   privacy: {bn: "এই সাইটে কোনো অ্যাকাউন্ট নেই। তোমার অগ্রগতি শুধু তোমার নিজের ফোন বা কম্পিউটারে থাকে, কোথাও পাঠানো হয় না।", en: "This site has no accounts. Your progress stays on your own phone or computer and is never sent anywhere."},
   clearData: {bn: "আমার অগ্রগতি মুছে দাও", en: "Erase my progress"},
+  resetTop: {bn: "রিসেট", en: "Reset"},
+  resetSure: {bn: "নিশ্চিত?", en: "Sure?"},
   clearSure: {bn: "এই ডিভাইসের সব অগ্রগতি মুছে যাবে। নিশ্চিত?", en: "This erases all progress on this device. Are you sure?"},
   offlineOk: {bn: "এই সাইট একবার খোলার পর ইন্টারনেট ছাড়াও চলে।", en: "Once opened, this site works without internet."},
   notOfficial: {bn: "এটি এনসিটিবির পাঠ্যবইয়ের সিলেবাস অনুসরণ করে নিজের ভাষায় লেখা একটি বিনামূল্যের অনুশীলন সাইট। এটি সরকারি বা এনসিটিবির প্রকাশনা নয়। মূল বই এনসিটিবির ওয়েবসাইটে বিনামূল্যে পাওয়া যায়।", en: "A free practice site that follows the NCTB ICT syllabus in its own words. It is not an official or NCTB publication. The textbooks themselves are free on NCTB's website."},
