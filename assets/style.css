@@ -876,7 +876,7 @@ body {
 .hbtn { border-radius: 999px; }
 
 /* hero: a game title screen with sky, sun, clouds and hills */
-.hero { position: relative; overflow: hidden; color: var(--ink); padding-bottom: clamp(90px, 10vw, 140px);
+.hero { position: relative; overflow: hidden; border-bottom: 0; color: var(--ink); padding-bottom: clamp(90px, 10vw, 140px);
   background:
     radial-gradient(circle at 88% 16%, #fff6a8 0 34px, #ffd84d 35px 52px, rgba(255,216,77,.35) 53px 90px, transparent 91px),
     linear-gradient(180deg, #59c6ff 0%, #9fdfff 55%, #d6f3ff 100%); }
@@ -903,9 +903,9 @@ body {
 .tiles .tile:nth-child(odd) { transform: rotate(-1.2deg); }
 .tiles .tile:nth-child(even) { transform: rotate(1.2deg); }
 .tiles .tile:hover { transform: translateY(-6px) rotate(0) scale(1.03); }
-.tile .tnum { width: 2.6em; height: 2.6em; min-width: 2.6em; font-size: 1.15rem; border-radius: 50%; box-shadow: 0 4px 0 rgba(0,0,0,.15); }
-.tile .tic { position: absolute; top: auto; right: -14px; bottom: -18px; color: #fff; pointer-events: none; }
-.tile .tic .ic { width: 7.5em; height: 7.5em; opacity: .22; stroke-width: 1.6; transform: rotate(-14deg); }
+.tile .tnum { width: auto; height: 2.6em; min-width: 2.6em; padding: 0 .55em; font-size: 1.15rem; border-radius: 999px; box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+.tile .tic { position: absolute; top: auto; right: -18px; bottom: -30px; color: #fff; pointer-events: none; }
+.tile .tic .ic { width: 6.5em; height: 6.5em; opacity: .18; stroke-width: 1.6; transform: rotate(-14deg); }
 .tile .tbody, .tile .tstate, .tile .tnum { position: relative; z-index: 1; }
 @media (max-width: 1023px) { .tile .tic .ic { width: 5em; height: 5em; } }
 
