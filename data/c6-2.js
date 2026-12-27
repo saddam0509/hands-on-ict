@@ -5,7 +5,7 @@
 
   window.ICT.chapters["6-2"] = {
     cls: "6", n: 2, mins: 80,
-    title: b("তথ্য ও যোগাযোগ প্রযুক্তি সংশ্লিষ্ট যন্ত্রপাতি", "ICT devices"),
+    title: b("তথ্য ও যোগাযোগ প্রযুক্তির উপাদানসমূহ", "The parts of ICT"),
     blurb: b("কম্পিউটার কীভাবে কাজ করে, ইনপুট আর আউটপুট যন্ত্র, তথ্য জমিয়ে রাখার যন্ত্র, আর মোবাইল, ক্যামেরা ও প্রজেক্টরের মতো চেনা যন্ত্র।", "How a computer works, input and output devices, devices that store information, and familiar tools like phones, cameras and projectors."),
     outcomes: [
       b("কম্পিউটারের কাজের ধাপ (ইনপুট, প্রক্রিয়া, আউটপুট) বলতে পারবে", "Describe a computer's steps: input, processing, output"),
@@ -83,19 +83,25 @@
         ]},
         p2: b("সহজে মনে রাখার উপায়: যে যন্ত্র কম্পিউটারের ভেতরে তথ্য ঢোকায়, সেটা ইনপুট। যে যন্ত্র ভেতর থেকে তথ্য বাইরে আনে, সেটা আউটপুট।", "An easy way to remember: a device that puts information into the computer is input. A device that brings information out of it is output.")},
 
-      {id: "ioSort", type: "sort", tag: b("বাছাই খেলা", "Sorting game"),
-        h: b("ইনপুট না আউটপুট?", "Input or output?"),
-        buckets: [b("ইনপুট", "Input"), b("আউটপুট", "Output")],
+      {id: "ioCatch", type: "game", game: "catch", need: 6, tag: b("খেলা", "Game"),
+        h: b("ইনপুট যন্ত্র ধরো!", "Catch the input devices!"),
+        how: b("ওপর থেকে যন্ত্রের নাম পড়ছে। শুধু ইনপুট যন্ত্রগুলোতে চাপ দাও, অর্থাৎ যেগুলো কম্পিউটারে তথ্য ঢোকায়। আউটপুট যন্ত্রে চাপ দিলে একটা হার্ট যাবে। ৬টা ধরলেই জয়!", "Device names are falling from the top. Tap only the input devices, the ones that put information into the computer. Tapping an output device costs a heart. Catch 6 to win!"),
+        target: b("ইনপুট যন্ত্র", "Input devices"),
         items: [
-          {t: b("কি-বোর্ড", "Keyboard"), b: 0},
-          {t: b("প্রিন্টার", "Printer"), b: 1},
-          {t: b("মাইক্রোফোন", "Microphone"), b: 0},
-          {t: b("স্পিকার", "Speaker"), b: 1},
-          {t: b("স্ক্যানার", "Scanner"), b: 0},
-          {t: b("মনিটর", "Monitor"), b: 1},
-          {t: b("মাউস", "Mouse"), b: 0},
-          {t: b("প্রজেক্টর", "Projector"), b: 1}
-        ]},
+          {t: b("কি-বোর্ড", "Keyboard"), ok: true},
+          {t: b("প্রিন্টার", "Printer"), ok: false},
+          {t: b("মাইক্রোফোন", "Microphone"), ok: true},
+          {t: b("স্পিকার", "Speaker"), ok: false},
+          {t: b("স্ক্যানার", "Scanner"), ok: true},
+          {t: b("মনিটর", "Monitor"), ok: false},
+          {t: b("মাউস", "Mouse"), ok: true},
+          {t: b("প্রজেক্টর", "Projector"), ok: false},
+          {t: b("ওয়েবক্যাম", "Webcam"), ok: true},
+          {t: b("হেডফোন", "Headphones"), ok: false},
+          {t: b("টাচস্ক্রিন", "Touchscreen"), ok: true},
+          {t: b("জয়স্টিক", "Joystick"), ok: true}
+        ],
+        tnote: b("টাচস্ক্রিন ইনপুটও নেয়, আউটপুটও দেখায়। কেউ জিজ্ঞেস করলে আলোচনা করুন: এখানে আঙুলের ছোঁয়া নেওয়ার কাজটার কথা ভেবে একে ইনপুট ধরা হয়েছে। শিক্ষক মোডে নাম ধীরে পড়ে।", "A touchscreen takes input and also shows output. If someone asks, discuss it: here it counts as input because of the job of sensing your finger. Names fall more slowly in teacher mode.")},
 
       {id: "storage", type: "lesson", tag: b("তথ্য জমিয়ে রাখা", "Storing information"),
         h: b("ছবি আর লেখা কোথায় থাকে", "Where photos and files live"),

@@ -1,6 +1,6 @@
 /* ICT, Hands On: lesson engine.
    Words live in /data. This file only knows how to show screens.
-   Screen types: lesson, choice, sort, order, lab, trace, code, mcq, cq, end.
+   Screen types: lesson, choice, sort, order, lab, game, trace, code, mcq, cq, end.
    Routes: #/  #/c/<class>  #/ch/<key>/<step>  #/ws/<key>
    Nothing is sent anywhere: progress is kept in this browser's localStorage only. */
 (function () {
@@ -34,7 +34,7 @@
   function num(n) { var s = String(n); return lang === "bn" ? s.replace(/[0-9]/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; }) : s; }
   function paras(p, cls) { if (!p) return ""; var a = Array.isArray(p) ? p : [p]; return a.map(function (x) { return "<p" + (cls ? ' class="' + cls + '"' : "") + ">" + R(x) + "</p>"; }).join(""); }
   function fill(o, m) { var s = L(o); Object.keys(m).forEach(function (k) { s = s.split("{" + k + "}").join(m[k]); }); return s; }
-  var H = {L: L, T: T, R: R, esc: esc, num: num, U: U, lang: function () { return lang; }};
+  var H = {L: L, T: T, R: R, esc: esc, num: num, U: U, lang: function () { return lang; }, mode: function () { return mode; }};
 
   /* ---------- course access ---------- */
   function clsOf(id) { return C.classes.filter(function (c) { return c.id === id; })[0]; }
@@ -82,7 +82,7 @@
       if (s.type === "choice" && s.opts[a] && s.opts[a].s >= 2) n++;
       if (s.type === "sort" && a.done && s.items.every(function (it, i) { return a.pick[i] === it.b; })) n++;
       if (s.type === "order" && a.seq && a.seq.length === s.steps.length) n++;
-      if (s.type === "lab" && a.done) n++;
+      if ((s.type === "lab" || s.type === "game") && a.done) n++;
       if (s.type === "code" && a.pass) n++;
       if (s.type === "mcq") s.qs.forEach(function (q, i) { if (a[i] === q.a) n++; });
     });
@@ -90,7 +90,7 @@
   }
   function counts(c) {
     var n = {screens: c.screens.length, games: 0, labs: 0, code: 0};
-    c.screens.forEach(function (s) { if (s.type === "choice" || s.type === "sort" || s.type === "order") n.games++; if (s.type === "lab") n.labs++; if (s.type === "code" || s.type === "trace") n.code++; });
+    c.screens.forEach(function (s) { if (s.type === "choice" || s.type === "sort" || s.type === "order" || s.type === "game") n.games++; if (s.type === "lab") n.labs++; if (s.type === "code" || s.type === "trace") n.code++; });
     return n;
   }
   function progress(k) { var A = ANS[k], c = chOf(k); if (!A || !c) return 0; if (DONE[k]) return 100; return Math.min(99, Math.round(100 * ((A._max || A._i || 0) + 1) / (c.screens.length + 1))); }
@@ -208,6 +208,11 @@
   V.lab = function (s, k) {
     var f = LABS[s.lab];
     return head(s) + '<div class="lab" id="lab">' + (f ? f.html(s, H, ans(k, s.id)) : "") + "</div>" + box(s.box) + tnote(s);
+  };
+  // A game screen works like a lab, but its plug-in comes from games.js (s.game) and it unlocks Next when won.
+  V.game = function (s, k) {
+    var f = LABS[s.game];
+    return head(s) + '<div class="lab game g-' + esc(s.game) + '" id="lab">' + (f ? f.html(s, H, ans(k, s.id)) : "") + "</div>" + box(s.box) + tnote(s);
   };
 
   V.trace = function (s, k) {
@@ -414,6 +419,7 @@
     if (s.type === "sort") return !!(a && a.done);
     if (s.type === "order") return !!(a && a.seq && a.seq.length === s.steps.length);
     if (s.type === "lab") return !s.gate || !!(a && a.done);
+    if (s.type === "game") return s.gate === false || !!(a && a.done);
     return true;
   }
 
@@ -479,14 +485,15 @@
     afterRender();
     if (party) { party = false; ART.confetti(); }
   }
-  var TYPEIC = {lesson: "book", choice: "chat", sort: "sort", order: "steps", lab: "flask", trace: "eye", code: "code", mcq: "quiz", cq: "pen", end: "trophy", _plan: "teacher"};
+  var TYPEIC = {lesson: "book", choice: "chat", sort: "sort", order: "steps", lab: "flask", game: "game", trace: "eye", code: "code", mcq: "quiz", cq: "pen", end: "trophy", _plan: "teacher"};
 
   function afterRender() {
     if (route.v !== "ch") return;
     var k = route.k, all = steps(k), s = all[Math.min(route.i, all.length - 1)];
-    if (s.type === "lab" && LABS[s.lab] && LABS[s.lab].init) {
+    var lk = s.type === "lab" ? s.lab : s.type === "game" ? s.game : null;
+    if (lk && LABS[lk] && LABS[lk].init) {
       var el = document.getElementById("lab");
-      var c1 = LABS[s.lab].init(el, s, H, ans(k, s.id) || {}, function (v) { var was = (ans(k, s.id) || {}).done; setAns(k, s.id, v); if (v && v.done && !was) ART.confetti(); var b = document.querySelector('.navrow [data-go$="/' + (route.i + 1) + '"]'); if (b && canNext(k, s)) b.disabled = false; });
+      var c1 = LABS[lk].init(el, s, H, ans(k, s.id) || {}, function (v) { var was = (ans(k, s.id) || {}).done; setAns(k, s.id, v); if (v && v.done && !was) ART.confetti(); var b = document.querySelector('.navrow [data-go$="/' + (route.i + 1) + '"]'); if (b && canNext(k, s)) b.disabled = false; });
       if (c1) cleanups.push(c1);
     }
     if (s.type === "code") initCode(k, s);

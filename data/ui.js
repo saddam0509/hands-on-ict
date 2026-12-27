@@ -81,7 +81,7 @@ window.ICT.ui = {
   keysHint: {bn: "কি-বোর্ডের ← → দিয়েও আগে-পিছে যাওয়া যায়। ক্লাসে দেখাতে ওপরের \"ক্লাসে দেখান\" চাপুন।", en: "You can also use the ← → keys. To show it to the class, press Present at the top."},
   stepsH: {bn: "এই অধ্যায়ের ধাপ", en: "Steps in this chapter"},
   cnt: {screens: {bn: "{n}টি ধাপ", en: "{n} steps"}, games: {bn: "{n}টি খেলা", en: "{n} games"}, labs: {bn: "{n}টি ল্যাব", en: "{n} labs"}, code: {bn: "{n}টি কোড", en: "{n} code tasks"}},
-  types: {lesson: {bn: "জেনে নাও", en: "Learn"}, choice: {bn: "তুমি কী করবে?", en: "Your move"}, sort: {bn: "সাজাও তো", en: "Sort it"}, order: {bn: "ধাপ মেলাও", en: "Put in order"}, lab: {bn: "ল্যাব", en: "Lab"}, trace: {bn: "ধাপে ধাপে কোড", en: "Step through"}, code: {bn: "কোড লেখো", en: "Code it"}, mcq: {bn: "কুইজ", en: "Quiz"}, cq: {bn: "সৃজনশীল", en: "Creative question"}, end: {bn: "শেষ!", en: "Finish"}, _plan: {bn: "পাঠ পরিকল্পনা", en: "Lesson plan"}},
+  types: {lesson: {bn: "জেনে নাও", en: "Learn"}, choice: {bn: "তুমি কী করবে?", en: "Your move"}, sort: {bn: "সাজাও তো", en: "Sort it"}, order: {bn: "ধাপ মেলাও", en: "Put in order"}, lab: {bn: "ল্যাব", en: "Lab"}, game: {bn: "খেলা", en: "Game"}, trace: {bn: "ধাপে ধাপে কোড", en: "Step through"}, code: {bn: "কোড লেখো", en: "Code it"}, mcq: {bn: "কুইজ", en: "Quiz"}, cq: {bn: "সৃজনশীল", en: "Creative question"}, end: {bn: "শেষ!", en: "Finish"}, _plan: {bn: "পাঠ পরিকল্পনা", en: "Lesson plan"}},
   cheer: {
     good: {bn: ["দারুণ!", "একদম ঠিক!", "বাহ্‌, ঠিক ধরেছ!", "চমৎকার!", "তুমি তো পাকা খেলোয়াড়!"], en: ["Nice one!", "Spot on!", "You got it!", "Brilliant!", "Look at you go!"]},
     mid: {bn: ["প্রায় হয়ে গেছে!", "খারাপ না, তবে আরও ভালো উপায় আছে।"], en: ["So close!", "Not bad, but there's a better move."]},

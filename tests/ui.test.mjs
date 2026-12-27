@@ -11,7 +11,8 @@ vc.on("error", (e) => errors.push(String(e)));
 const dom = await JSDOM.fromFile(path.join(root, "index.html"), { runScripts: "dangerously", resources: "usable", pretendToBeVisual: true, virtualConsole: vc });
 await new Promise((r) => dom.window.addEventListener("load", r));
 const w = dom.window, d = w.document;
-w.print = () => {}; w.scrollTo = () => {};
+w.print = () => {}; w.scrollTo = () => {}; w.ICT_FAST = true;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const go = (h) => { w.location.hash = h; w.ICT_APP.render(); };
 const click = (el) => el.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
 const q1 = (s) => d.querySelector(s), qa = (s) => Array.from(d.querySelectorAll(s));
@@ -50,6 +51,40 @@ for (const lang of ["bn", "en"]) for (const mode of ["student", "teacher"]) {
       if (s.type === "mcq" && mode === "student") { s.qs.forEach((q, j) => click(q1('[data-act="mcq"][data-q="' + j + '"][data-o="' + q.a + '"]'))); if (!q1(".scoreline")) fails.push("mcq score " + label); }
       if ((s.type === "mcq" || s.type === "cq") && mode === "teacher") { click(q1('[data-act="reveal"]')); if (s.type === "mcq" && !q1(".opt.right")) fails.push("reveal " + label); if (s.type === "cq" && qa(".model").length !== s.parts.length) fails.push("cq reveal " + label); }
       if (s.type === "cq" && mode === "student") { s.parts.forEach((p, j) => { const bt = q1('[data-act="cqOpen"][data-i="' + j + '"]'); if (bt) click(bt); }); if (qa(".model").length !== s.parts.length) fails.push("cq models " + label); }
+      if (s.type === "game") {
+        await sleep(5); // let the hashchange redraw settle before playing
+        const lab = q1("#lab");
+        if (!lab || lab.textContent.trim().length < 10) fails.push("game empty " + label);
+        if (mode === "student") {
+          const g = (sel) => lab.querySelector(sel);
+          if (s.game === "robot") {
+            const SOL = { "6-6/robo1": [["f","f","f","f"], ["f","r","f","f","r","f"], ["f","r","f","f","l","f","f","f"]], "6-6/robo2": [[["L",8],"f","E"], [["L",3],"f","r","f","l","E"]] };
+            const sol = SOL[k + "/" + s.id];
+            if (!sol) fails.push("no robot solution in test " + label);
+            else for (let lv = 0; lv < sol.length; lv++) {
+              for (const t of sol[lv]) {
+                if (Array.isArray(t)) { click(g('[data-g="add"][data-k="L"]')); const cyc = qa('#lab [data-g="cyc"]').pop(); for (let n = 2; n < t[1]; n++) click(qa('#lab [data-g="cyc"]').pop()); if (!cyc) fails.push("no loop block " + label); }
+                else { const bt = g('[data-g="add"][data-k="' + t + '"]'); if (!bt || bt.disabled) { fails.push("robot block " + t + " lv" + lv + " " + label); break; } click(bt); }
+              }
+              click(g('[data-g="run"]')); await sleep(150);
+              if (lv < sol.length - 1) { const nx = g('[data-g="next"]'); if (!nx) { fails.push("robot level " + lv + " not won " + label + ": " + (g(".gmsg") || {}).textContent); break; } click(nx); }
+            }
+          }
+          if (s.game === "match") {
+            for (let p = 0; p < s.pairs.length; p++) { const ids = qa('#lab .mcard[data-p="' + p + '"]').map((c) => c.getAttribute("data-i")); ids.forEach((id) => click(g('.mcard[data-i="' + id + '"]'))); }
+          }
+          if (s.game === "race") {
+            click(g('[data-g="go"]'));
+            s.qs.forEach((qq) => { click(g('[data-g="ans"][data-v="' + (qq.a ? 1 : 0) + '"]')); click(g('[data-g="nx"]')); });
+          }
+          if (s.game === "catch") {
+            click(g('[data-g="go"]'));
+            for (let t = 0; t < 400 && !(w.ICT_APP.ans && false); t++) { await sleep(6); const f = g('.fall[data-ok="1"]:not(.hitd)'); if (f) click(f); if (g(".gwin")) break; }
+          }
+          const nb = q1('.navrow [data-nav="next"]');
+          if (!g(".gwin") || (nb && nb.disabled)) fails.push("game not won " + s.game + " " + label);
+        }
+      }
       if (s.type === "lab") {
         const lab = q1("#lab");
         if (s.lab === "uninstall") { click(lab.querySelector('[data-lab="del"]')); click(lab.querySelector('[data-lab="un"]')); if (lab.querySelector("#unBoth").hidden) fails.push("uninstall " + label); }

@@ -5,7 +5,7 @@
 
   window.ICT.chapters["6-4"] = {
     cls: "6", n: 4, mins: 90,
-    title: b("ওয়ার্ড প্রসেসিং", "Word processing"),
+    title: b("আমার আঁকাআঁকি ও লেখালেখি", "My drawing and writing"),
     blurb: b("ওয়ার্ড প্রসেসর কী, তার পর্দার অংশ, বাংলা টাইপ, ফাইল সেভ করা, কপি-পেস্ট আর লেখা সাজানো। হাতে-কলমে একটা নোটিশও সাজাবে।", "What a word processor is, the parts of its screen, typing in Bangla, saving files, copy and paste, and formatting. You'll lay out a real notice too."),
     outcomes: [
       b("ওয়ার্ড প্রসেসর কী আর কেন ব্যবহার হয় বলতে পারবে", "Say what a word processor is and why it's used"),

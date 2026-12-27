@@ -58,13 +58,14 @@ window.ICT.course = {
       note: {bn: "কারিগরি শাখায় নবম শ্রেণিতে **কম্পিউটার এপ্লিকেশন-১** আর দশমে **কম্পিউটার এপ্লিকেশন-২** পড়ানো হয়। বইয়ের অধ্যায়-তালিকা এখনো মিলিয়ে দেখা বাকি, তাই আপাতত বইয়ের বিষয়ের সঙ্গে মেলে এমন অধ্যায় দিয়ে সাজানো। ষষ্ঠ থেকে অষ্টম শ্রেণির জন্য সাধারণ শাখার অধ্যায়গুলো দেখো।", en: "The technical track studies **Computer Application-1** in Class 9 and **Computer Application-2** in Class 10. Their chapter lists haven't been matched yet, so for now these classes use chapters that fit the books' topics. For Classes 6 to 8, use the general-track chapters."}}
   ],
   classes: [
-    {id: "6", short: {bn: "৬", en: "6"}, ic: "monitor", t: {bn: "ষষ্ঠ শ্রেণি", en: "Class 6"}, d: {bn: "আইসিটি কী, যন্ত্রপাতি, নিরাপদ ব্যবহার, ওয়ার্ড প্রসেসিং, ইন্টারনেট", en: "What ICT is, devices, safe use, word processing, the internet"},
+    {id: "6", short: {bn: "৬", en: "6"}, ic: "monitor", t: {bn: "ষষ্ঠ শ্রেণি", en: "Class 6"}, d: {bn: "আইসিটি কী, যন্ত্রপাতি, নিরাপদ ব্যবহার, আঁকাআঁকি ও লেখালেখি, ইন্টারনেট, প্রোগ্রামিং", en: "What ICT is, devices, safe use, drawing and writing, the internet, programming"},
       ch: [
         {bn: "তথ্য ও যোগাযোগ প্রযুক্তি পরিচিতি", en: "Introducing ICT"},
-        {bn: "তথ্য ও যোগাযোগ প্রযুক্তি সংশ্লিষ্ট যন্ত্রপাতি", en: "ICT devices"},
+        {bn: "তথ্য ও যোগাযোগ প্রযুক্তির উপাদানসমূহ", en: "The parts of ICT"},
         {bn: "তথ্য ও যোগাযোগ প্রযুক্তির নিরাপদ ব্যবহার", en: "Using ICT safely"},
-        {bn: "ওয়ার্ড প্রসেসিং", en: "Word processing"},
-        {bn: "ইন্টারনেট পরিচিতি", en: "Introducing the internet"}]},
+        {bn: "আমার আঁকাআঁকি ও লেখালেখি", en: "My drawing and writing"},
+        {bn: "ইন্টারনেট পরিচিতি", en: "Introducing the internet"},
+        {bn: "প্রোগ্রামিংয়ের মাধ্যমে সমস্যা সমাধান", en: "Solving problems through programming"}]},
     {id: "7", short: {bn: "৭", en: "7"}, ic: "mouse", t: {bn: "সপ্তম শ্রেণি", en: "Class 7"}, d: {bn: "দৈনন্দিন জীবনে আইসিটি, হার্ডওয়্যার, নৈতিক ব্যবহার, ওয়ার্ড প্রসেসিং, শিক্ষায় ইন্টারনেট", en: "ICT in daily life, hardware, ethics, word processing, the internet for learning"},
       ch: [
         {bn: "প্রাত্যহিক জীবনে তথ্য ও যোগাযোগ প্রযুক্তি", en: "ICT in everyday life"},
@@ -95,7 +96,7 @@ window.ICT.course = {
         {bn: "ওয়েব ডিজাইন পরিচিতি এবং HTML", en: "Web design and HTML"},
         {bn: "প্রোগ্রামিং ভাষা", en: "Programming languages"},
         {bn: "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম", en: "Database management systems"}]},
-    {id: "d6", tr: "mad", col: "6", short: {bn: "৬", en: "6"}, ic: "monitor", t: {bn: "দাখিল ষষ্ঠ শ্রেণি", en: "Dakhil Class 6"}, d: {bn: "আইসিটি কী, যন্ত্রপাতি, নিরাপদ ব্যবহার, ওয়ার্ড প্রসেসিং, ইন্টারনেট", en: "What ICT is, devices, safe use, word processing, the internet"},
+    {id: "d6", tr: "mad", col: "6", short: {bn: "৬", en: "6"}, ic: "monitor", t: {bn: "দাখিল ষষ্ঠ শ্রেণি", en: "Dakhil Class 6"}, d: {bn: "আইসিটি কী, যন্ত্রপাতি, নিরাপদ ব্যবহার, আঁকাআঁকি ও লেখালেখি, ইন্টারনেট, প্রোগ্রামিং", en: "What ICT is, devices, safe use, drawing and writing, the internet, programming"},
       ch: "6"},
     {id: "d7", tr: "mad", col: "7", short: {bn: "৭", en: "7"}, ic: "mouse", t: {bn: "দাখিল সপ্তম শ্রেণি", en: "Dakhil Class 7"}, d: {bn: "দৈনন্দিন জীবনে আইসিটি, হার্ডওয়্যার, নিরাপদ ও নৈতিক ব্যবহার, ওয়ার্ড প্রসেসিং, শিক্ষায় ইন্টারনেট", en: "ICT in daily life, hardware, safe and ethical use, word processing, the internet for learning"},
       ch: "7"},
