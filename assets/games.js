@@ -249,10 +249,10 @@
   }
   LABS.catch = {
     html: function (s, H, saved) {
-      return '<div class="gbox catch">' + (s.how ? '<p class="ghow">' + T(H, s.how) + "</p>" : "") + '<div class="chead">' + catchHead(H, s, {n: 0, h: MAXH}) + '</div><div class="cfield"><div class="cstart"><button class="btn gbig" data-g="go">▶ ' + T(H, W.start) + '</button></div></div><div class="cend"></div></div>';
+      return '<div class="gbox catch">' + (s.how ? '<p class="ghow">' + T(H, s.how) + "</p>" : "") + '<div class="ctop">' + catchHead(H, s, {n: 0, h: MAXH}) + '</div><div class="cfield"><div class="cstart"><button class="btn gbig" data-g="go">▶ ' + T(H, W.start) + '</button></div></div><div class="cend"></div></div>';
     },
     init: function (el, s, H, saved, save) {
-      var head = el.querySelector(".chead"), field = el.querySelector(".cfield"), end = el.querySelector(".cend");
+      var head = el.querySelector(".ctop"), field = el.querySelector(".cfield"), end = el.querySelector(".cend");
       var slow = H.mode && H.mode() === "teacher", spawnT = null, st = null, seq = [], si = 0, uid = 0;
       function drawHead() { head.innerHTML = catchHead(H, s, st || {n: 0, h: MAXH}); }
       function finish() { clearInterval(spawnT); spawnT = null; field.querySelectorAll(".fall").forEach(function (x) { x.remove(); }); st.over = true; end.innerHTML = catchEnd(H, s, st); if (st.n >= (s.need || 6)) save({done: true}); }
