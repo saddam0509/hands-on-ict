@@ -941,11 +941,11 @@ body {
 .lvl { margin: 0; font-family: var(--fd); font-weight: 700; font-size: .82rem; letter-spacing: .02em; color: var(--kd); }
 .lvcard .chips { margin: 0 0 4px; }
 .lvcard .chips span { background: color-mix(in srgb, var(--k) 12%, #fff); border-radius: 999px; }
-.lvcard .foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.lvcard .foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; grid-column: 1 / -1; }
 .lvcard .btn:not(.sun):not(.ghost) { background: var(--k); box-shadow: 0 5px 0 var(--kd); }
 .lvcard .btn:not(.sun):not(.ghost):hover { box-shadow: 0 7px 0 var(--kd); }
 .lvcard .meter i { background: var(--k); }
-@media (min-width: 760px) { .lvcard { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .lvcard .foot { flex-direction: column; align-items: stretch; margin: 0; } }
+@media (min-width: 760px) { .lvcard { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .lvcard .foot { grid-column: 2; grid-row: 1; flex-direction: column; align-items: stretch; margin: 0; } }
 .lvgoal { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; margin: 26px 0 0 8px; border-radius: 50%; background: #ffc531; color: #fff; box-shadow: 0 6px 0 #d99a00; }
 .lvgoal .ic { width: 2.2em; height: 2.2em; stroke-width: 2.4; }
 @media (min-width: 900px) {
