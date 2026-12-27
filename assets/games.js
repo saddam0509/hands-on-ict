@@ -9,7 +9,7 @@
   var W = {
     level: b("লেভেল", "Level"), of: b("এর", "of"),
     run: b("চালাও", "Run"), undo: b("একটা মোছো", "Undo"), clear: b("সব মোছো", "Clear"),
-    fwd: b("এগোও", "Forward"), left: b("বাঁয়ে ঘোরো", "Turn left"), right: b("ডানে ঘোরো", "Turn right"),
+    fwd: b("এগোও", "Forward"), left: b("বাঁয়ে ঘোরো", "Turn left"), turnR: b("ডানে ঘোরো", "Turn right"),
     loop: b("বার করো", "times"), loopStart: b("লুপ শুরু", "Start loop"), loopEnd: b("লুপ শেষ", "End loop"),
     prog: b("তোমার প্রোগ্রাম", "Your program"), empty: b("নিচের ব্লকে চাপ দিয়ে প্রোগ্রাম বানাও", "Tap the blocks below to build a program"),
     blocks: b("ব্লক", "blocks"), maxed: b("আর ব্লক নেওয়া যাবে না। লুপ দিয়ে ছোট করা যায় কি?", "No more blocks allowed. Can a loop make it shorter?"),
@@ -80,7 +80,7 @@
     var tok = function (t, i) {
       if (t.k === "L") return '<button class="blk bl-loop" data-g="cyc" data-i="' + i + '"' + (busy ? " disabled" : "") + ">🔁 " + H.num(t.n) + " " + T(H, W.loop) + "</button>";
       if (t.k === "E") return '<span class="blk bl-end">⤴ ' + T(H, W.loopEnd) + "</span>";
-      return '<span class="blk bl-' + t.k + '">' + ({f: "⬆ " + T(H, W.fwd), l: "↺ " + T(H, W.left), r: "↻ " + T(H, W.right)})[t.k] + "</span>";
+      return '<span class="blk bl-' + t.k + '">' + ({f: "⬆ " + T(H, W.fwd), l: "↺ " + T(H, W.left), r: "↻ " + T(H, W.turnR)})[t.k] + "</span>";
     };
     var last = st.lv >= s.levels.length - 1;
     return (s.how ? '<p class="ghow">' + T(H, s.how) + "</p>" : "") +
@@ -92,7 +92,7 @@
       (st.won ? "" : '<div class="rpal">' +
         '<button class="blk bl-f" data-g="add" data-k="f"' + (full || busy ? " disabled" : "") + ">⬆ " + T(H, W.fwd) + "</button>" +
         '<button class="blk bl-l" data-g="add" data-k="l"' + (full || busy ? " disabled" : "") + ">↺ " + T(H, W.left) + "</button>" +
-        '<button class="blk bl-r" data-g="add" data-k="r"' + (full || busy ? " disabled" : "") + ">↻ " + T(H, W.right) + "</button>" +
+        '<button class="blk bl-r" data-g="add" data-k="r"' + (full || busy ? " disabled" : "") + ">↻ " + T(H, W.turnR) + "</button>" +
         (lv.loop ? '<button class="blk bl-loop" data-g="add" data-k="L"' + (full || busy ? " disabled" : "") + ">🔁 " + T(H, W.loopStart) + '</button><button class="blk bl-end" data-g="add" data-k="E"' + (busy ? " disabled" : "") + ">⤴ " + T(H, W.loopEnd) + "</button>" : "") +
         "</div>" +
         '<div class="row"><button class="btn gbig" data-g="run"' + (busy || !st.prog.length ? " disabled" : "") + ">▶ " + T(H, W.run) + '</button><button class="btn ghost small" data-g="undo"' + (busy || !st.prog.length ? " disabled" : "") + ">" + T(H, W.undo) + '</button><button class="btn ghost small" data-g="clr"' + (busy || !st.prog.length ? " disabled" : "") + ">" + T(H, W.clear) + "</button></div>") +
