@@ -857,3 +857,6 @@ html.present .rq { font-size: 2rem; }
 .sb-mo { background: #4c97ff; }
 .sb-lo { background: #9966ff; }
 .sb-so { background: #cf63cf; }
+
+/* Games use .gbox as a plain block, not the older gate-lab flex row */
+.lab.game .gbox { display: block; margin: 0; }
