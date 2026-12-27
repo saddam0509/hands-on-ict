@@ -860,3 +860,118 @@ html.present .rq { font-size: 2rem; }
 
 /* Games use .gbox as a plain block, not the older gate-lab flex row */
 .lab.game .gbox { display: block; margin: 0; }
+
+/* ===================================================================
+   Playful game theme (Dec 2026). Sadi asked for a look that feels
+   more like a game: a sky with clouds and hills, round chunky shapes,
+   bold colours, Tuni on screen, and each class as a level map.
+   =================================================================== */
+body {
+  background-color: #fff8ec;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg opacity='.22'%3E%3Ccircle cx='24' cy='30' r='5' fill='%23ff8a1f'/%3E%3Cpath d='M150 22l5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1z' fill='%23ffc531'/%3E%3Crect x='86' y='120' width='11' height='11' rx='3' transform='rotate(20 91 125)' fill='%232f6bff'/%3E%3Cpath d='M190 150l9 15h-18z' fill='%2312a874'/%3E%3Ccircle cx='40' cy='170' r='4' fill='%23ea4c9a'/%3E%3Cpath d='M110 60a6 6 0 1012 0' fill='none' stroke='%237a4dff' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+.btn { border-radius: 999px; padding-left: 24px; padding-right: 24px; }
+.btn.small { padding-left: 16px; padding-right: 16px; }
+.hbtn { border-radius: 999px; }
+
+/* hero: a game title screen with sky, sun, clouds and hills */
+.hero { position: relative; overflow: hidden; color: var(--ink); padding-bottom: clamp(90px, 10vw, 140px);
+  background:
+    radial-gradient(circle at 88% 16%, #fff6a8 0 34px, #ffd84d 35px 52px, rgba(255,216,77,.35) 53px 90px, transparent 91px),
+    linear-gradient(180deg, #59c6ff 0%, #9fdfff 55%, #d6f3ff 100%); }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 240px; pointer-events: none; opacity: .95;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='240'%3E%3Cg fill='%23fff'%3E%3Cellipse cx='90' cy='70' rx='62' ry='20'/%3E%3Cellipse cx='120' cy='54' rx='38' ry='26'/%3E%3Cellipse cx='70' cy='58' rx='26' ry='18'/%3E%3Cellipse cx='470' cy='170' rx='72' ry='22'/%3E%3Cellipse cx='500' cy='152' rx='42' ry='28'/%3E%3Cellipse cx='445' cy='158' rx='28' ry='19'/%3E%3Cellipse cx='640' cy='60' rx='40' ry='13'/%3E%3Cellipse cx='655' cy='50' rx='24' ry='16'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 10px / 720px 240px;
+  animation: drift 60s linear infinite; }
+@keyframes drift { to { background-position: 720px 10px; } }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(80px, 9vw, 130px); pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 130' preserveAspectRatio='none'%3E%3Cpath d='M0 60C200 0 380 10 560 50s380 70 560 20 260-40 320-30v130H0z' fill='%238fdc6a'/%3E%3Cpath d='M0 90c240-50 470-30 700 10s500 30 740-20v50H0z' fill='%235fc552'/%3E%3Cpath d='M0 118c300-24 600-24 900-6s420 10 540 4v14H0z' fill='%23fff8ec'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat; }
+.hero-in { position: relative; z-index: 1; }
+.hero h1 { color: #1d2a7a; text-shadow: 3px 3px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 0 6px 0 rgba(29,42,122,.18); letter-spacing: .01em; }
+.hero .lead { color: #17305e; font-weight: 600; }
+.hero .perks { color: #17305e; }
+.hero .perks li { background: rgba(255,255,255,.75); border-radius: 999px; padding: 2px 12px; }
+.hero .perks .ic { color: #ff8a1f; }
+.hero .btn { background: #ffc531; color: #3a2a00; box-shadow: 0 6px 0 #d99a00; font-size: 1.08rem; min-height: 54px; }
+.hero .btn:hover:not([disabled]) { box-shadow: 0 8px 0 #d99a00; }
+.hero .btn.ghost, .hero .btn.glass { background: #fff; color: #1d4fd6; outline: 0; box-shadow: 0 6px 0 #9cc9e8; }
+.hero .btn.ghost:hover:not([disabled]), .hero .btn.glass:hover:not([disabled]) { box-shadow: 0 8px 0 #9cc9e8; }
+.hero-art { animation: bob 4s ease-in-out infinite; }
+
+/* class tiles: game cards with a big picture */
+.tiles .tile { overflow: hidden; border-radius: 28px; }
+.tiles .tile:nth-child(odd) { transform: rotate(-1.2deg); }
+.tiles .tile:nth-child(even) { transform: rotate(1.2deg); }
+.tiles .tile:hover { transform: translateY(-6px) rotate(0) scale(1.03); }
+.tile .tnum { width: 2.6em; height: 2.6em; min-width: 2.6em; font-size: 1.15rem; border-radius: 50%; box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+.tile .tic { position: absolute; top: auto; right: -14px; bottom: -18px; color: #fff; pointer-events: none; }
+.tile .tic .ic { width: 7.5em; height: 7.5em; opacity: .22; stroke-width: 1.6; transform: rotate(-14deg); }
+.tile .tbody, .tile .tstate, .tile .tnum { position: relative; z-index: 1; }
+@media (max-width: 1023px) { .tile .tic .ic { width: 5em; height: 5em; } }
+
+/* class page header: hills at the bottom */
+.chead { position: relative; padding-bottom: clamp(64px, 8vw, 96px); overflow: hidden; }
+.chead::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(46px, 6vw, 70px); pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0 40c180-40 360-40 540-4s360 36 540 0 270-30 360-20v54H0z' fill='%23ffffff' opacity='.35'/%3E%3Cpath d='M0 58c260-30 520-30 780-6s440 20 660-8v26H0z' fill='%23fff8ec'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat; }
+.chead-in { position: relative; z-index: 1; }
+.chead .tnum { background: #fff; color: var(--kd); border-radius: 50%; min-width: 1.8em; height: 1.8em; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+.chead-ic .ic { animation: bob 4s ease-in-out infinite; opacity: .9; }
+
+/* class page: a level map with a winding road */
+.lvmap { position: relative; display: grid; grid-template-columns: 1fr; gap: 26px; max-width: 980px; margin: 8px auto 0; padding: 0; }
+.lvmap::before { content: ""; position: absolute; top: 30px; bottom: -40px; left: 37px; width: 18px; border-radius: 99px;
+  background: repeating-linear-gradient(180deg, #fff 0 14px, transparent 14px 28px) center / 4px 100% no-repeat, color-mix(in srgb, var(--k) 45%, #fff); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--k) 60%, #fff); }
+.lvmap > .chap.lv { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 12px; align-items: center; background: none; border: 0; box-shadow: none; padding: 0; opacity: 1; }
+.lvnode { position: relative; display: flex; justify-content: center; align-self: center; }
+.lvnode .cn { width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--fd); font-weight: 800; font-size: 1.9rem; padding-top: .12em; background: #fff; color: var(--kd); border: 6px solid var(--k); box-shadow: 0 6px 0 var(--kd); transform: none; position: relative; z-index: 1; }
+.lv.going .lvnode .cn { background: var(--k); color: #fff; border-color: #fff; }
+.lv.now .lvnode .cn { background: var(--k); color: #fff; border-color: #fff; animation: pulse 1.6s ease-in-out infinite; }
+.lv.done .lvnode .cn { background: #ffc531; color: #fff; border-color: #fff; box-shadow: 0 6px 0 #d99a00; }
+.lv.done .lvnode .cn .ic { width: 1.4em; height: 1.4em; stroke-width: 3.4; }
+.lv.soon .lvnode .cn { background: #f1ecf9; color: #a7a1bf; border: 5px dashed #d2cbe3; box-shadow: none; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 6px 0 var(--kd), 0 0 0 0 color-mix(in srgb, var(--k) 55%, transparent); } 50% { box-shadow: 0 6px 0 var(--kd), 0 0 0 14px transparent; } }
+.lvtuni { position: absolute; top: -40px; left: 50%; width: 52px; height: 52px; margin-left: -6px; z-index: 2; animation: bob 2.4s ease-in-out infinite; }
+.lvstar { position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); z-index: 2; display: inline-flex; align-items: center; gap: 3px; background: #fff; border-radius: 999px; padding: 0 9px; font-family: var(--fd); font-weight: 700; font-size: .85rem; box-shadow: 0 2px 0 rgba(43,35,80,.12); white-space: nowrap; }
+.lvstar svg { width: 1em; height: 1em; }
+.lvcard { display: grid; gap: 4px 16px; background: #fff; border-radius: 26px; padding: 16px 18px; box-shadow: 0 5px 0 color-mix(in srgb, var(--k) 30%, #fff), 0 14px 28px rgba(43,35,80,.08); border: 3px solid color-mix(in srgb, var(--k) 25%, #fff); }
+.lv.now .lvcard { border-color: var(--k); }
+.lv.soon .lvcard { background: rgba(255,255,255,.7); box-shadow: none; border-style: dashed; }
+.lvcard h3 { font-family: var(--fd); font-size: 1.15rem; margin: 0 0 4px; }
+.lvcard .cb > p:not(.lvl):not(.chips):not(.soonl) { margin: 0 0 6px; color: var(--soft); font-size: .95rem; }
+.lvl { margin: 0; font-family: var(--fd); font-weight: 700; font-size: .82rem; letter-spacing: .02em; color: var(--kd); }
+.lvcard .chips { margin: 0 0 4px; }
+.lvcard .chips span { background: color-mix(in srgb, var(--k) 12%, #fff); border-radius: 999px; }
+.lvcard .foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.lvcard .btn:not(.sun):not(.ghost) { background: var(--k); box-shadow: 0 5px 0 var(--kd); }
+.lvcard .btn:not(.sun):not(.ghost):hover { box-shadow: 0 7px 0 var(--kd); }
+.lvcard .meter i { background: var(--k); }
+@media (min-width: 760px) { .lvcard { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .lvcard .foot { flex-direction: column; align-items: stretch; margin: 0; } }
+.lvgoal { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; margin: 26px 0 0 8px; border-radius: 50%; background: #ffc531; color: #fff; box-shadow: 0 6px 0 #d99a00; }
+.lvgoal .ic { width: 2.2em; height: 2.2em; stroke-width: 2.4; }
+@media (min-width: 900px) {
+  .lvmap { gap: 18px; }
+  .lvmap::before { left: 50%; margin-left: -9px; }
+  .lvmap > .chap.lv { grid-template-columns: minmax(0, 1fr) 110px minmax(0, 1fr); }
+  .lvmap > .chap.lv .lvnode { grid-column: 2; grid-row: 1; }
+  .lvmap > .chap.ll .lvcard { grid-column: 1; grid-row: 1; }
+  .lvmap > .chap.lr .lvcard { grid-column: 3; grid-row: 1; }
+  .lvcard, .lvcard .foot { grid-template-columns: 1fr; flex-direction: row; }
+  .lvgoal { margin: 22px auto 0; }
+}
+
+/* chapter player: a game screen */
+.screen { border-radius: 30px; }
+.stype > .ic { border-radius: 50%; }
+.opt { border-radius: 22px; }
+.opt .ol { border-radius: 50%; background: var(--tc, var(--k)); color: #fff; font-family: var(--fd); font-weight: 800; }
+.cheer { animation: popin .35s cubic-bezier(.3,1.6,.6,1); }
+.cheer .tuni { width: 4.2em; height: 4.2em; }
+.say { font-size: 1.15rem; box-shadow: 0 3px 0 rgba(0,0,0,.06); }
+@keyframes popin { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.bar { height: 20px; border-radius: 99px; }
+.gbox { border-radius: 26px; }
+.mcard, .rq, .fall { border-radius: 22px; }
+.blk { border-radius: 999px; }
+.trophy .tuni.big { animation: hop .8s ease-out 2; }
+@media (prefers-reduced-motion: reduce) { .hero::before, .hero-art, .lvtuni, .lv.now .lvnode .cn, .chead-ic .ic, .cheer, .trophy .tuni.big { animation: none; } }
+html.present .hero::before { animation: none; }

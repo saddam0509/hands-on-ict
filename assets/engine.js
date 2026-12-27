@@ -329,7 +329,7 @@
       return '<button class="trk' + (x.id === track ? " on" : "") + '" data-act="track" data-t="' + x.id + '" aria-pressed="' + (x.id === track) + '">' + I(x.ic) + "<span><b>" + T(x.t) + "</b><small>" + T(x.d) + "</small></span></button>"; }).join("") + "</div>" : "";
     var tiles = mine.map(function (c) {
       var n = livePlan(c.id).filter(function (x) { return x.live; }).length;
-      return '<button class="tile k' + colOf(c.id) + '" data-go="#/c/' + c.id + '"><span class="tnum">' + T(c.short) + '</span><span class="tbody"><b>' + T(c.t) + "</b><small>" + T(c.d) + '</small></span><span class="tstate">' + esc(fill(U.nCh, {n: num(n)})) + I("next") + "</span></button>";
+      return '<button class="tile k' + colOf(c.id) + '" data-go="#/c/' + c.id + '"><span class="tnum">' + T(c.short) + '</span><span class="tbody"><b>' + T(c.t) + "</b><small>" + T(c.d) + '</small></span><span class="tstate">' + esc(fill(U.nCh, {n: num(n)})) + I("next") + '</span><span class="tic" aria-hidden="true">' + I(c.ic) + "</span></button>";
     }).join("");
     var how = h.how.map(function (x, i) { return '<li><span class="hn">' + num(i + 1) + "</span><div><b>" + T(x.t) + "</b><p>" + T(x.d) + "</p></div></li>"; }).join("");
     return hero +
@@ -368,19 +368,20 @@
   function classV(id) {
     var c = clsOf(id), pl = livePlan(id), live = pl.filter(function (x) { return x.live; }).length, col = colOf(id);
     if (ctx !== id) { ctx = id; save(); }
-    var rows = pl.map(function (x) {
-      var k = x.k, ch = chOf(k), dn = DONE[k], started = ANS[k], p = x.live ? progress(k) : 0;
-      if (!x.live) return '<li class="chap soon"><span class="cn">' + num(x.n) + '</span><div class="cb"><h3>' + T(x.t) + '</h3><p class="soonl">' + I("clock") + T(U.soon) + "</p></div></li>";
-      var n = counts(ch);
-      return '<li class="chap live"><span class="cn">' + num(x.n) + '</span><div class="cb"><h3>' + T(x.t) + "</h3>" + (ch.blurb ? "<p>" + T(ch.blurb) + "</p>" : "") +
-        '<p class="chips">' + ["games", "labs", "code"].filter(function (z) { return n[z]; }).map(function (z) { return "<span>" + esc(fill(U.cnt[z], {n: num(n[z])})) + "</span>"; }).join("") + "<span>" + I("clock") + num(ch.mins) + " " + T(U.min) + "</span>" + (started ? "<span>" + ART.star() + num(stars(k)) + "</span>" : "") + (dn ? '<span class="ok">' + I("check") + T(U.done) + "</span>" : "") + "</p>" +
+    var nowK = (pl.filter(function (x) { return x.live && ANS[x.k] && !DONE[x.k]; })[0] || pl.filter(function (x) { return x.live && !DONE[x.k]; })[0] || {}).k;
+    var rows = pl.map(function (x, idx) {
+      var k = x.k, ch = chOf(k), dn = DONE[k], started = ANS[k], p = x.live ? progress(k) : 0, side = idx % 2 ? " lr" : " ll";
+      if (!x.live) return '<li class="chap lv soon' + side + '"><span class="lvnode"><span class="cn">' + num(x.n) + '</span></span><div class="lvcard"><div class="cb"><p class="lvl">' + T(U.chapter) + " " + num(x.n) + "</p><h3>" + T(x.t) + '</h3><p class="soonl">' + I("clock") + T(U.soon) + "</p></div></div></li>";
+      var n = counts(ch), st = dn ? " done" : (k === nowK ? " now" : (started ? " going" : " new"));
+      return '<li class="chap live lv' + st + side + '"><span class="lvnode">' + (k === nowK ? ART.tuni("hi", "lvtuni") : "") + '<span class="cn">' + (dn ? I("check") : num(x.n)) + "</span>" + (started ? '<span class="lvstar">' + ART.star() + num(stars(k)) + "</span>" : "") + '</span><div class="lvcard"><div class="cb"><p class="lvl">' + T(U.chapter) + " " + num(x.n) + "</p><h3>" + T(x.t) + "</h3>" + (ch.blurb ? "<p>" + T(ch.blurb) + "</p>" : "") +
+        '<p class="chips">' + ["games", "labs", "code"].filter(function (z) { return n[z]; }).map(function (z) { return "<span>" + esc(fill(U.cnt[z], {n: num(n[z])})) + "</span>"; }).join("") + "<span>" + I("clock") + num(ch.mins) + " " + T(U.min) + "</span>" + (dn ? '<span class="ok">' + I("check") + T(U.done) + "</span>" : "") + "</p>" +
         (p ? '<span class="meter"><i style="width:' + p + '%"></i></span>' : "") + "</div>" +
         '<div class="foot"><button class="btn" data-go="#/ch/' + k + "/" + (started && !dn ? (started._i || 0) : 0) + '">' + T(dn ? U.again : (started ? U.resume : U.start)) + I("next") + "</button>" +
-        (mode === "teacher" ? '<button class="btn sun" data-act="present" data-k="' + k + '">' + I("full") + T(U.present) + '</button><button class="btn ghost small" data-go="#/ws/' + k + '">' + I("print") + T(U.worksheet) + "</button>" : "") + "</div></li>";
+        (mode === "teacher" ? '<button class="btn sun" data-act="present" data-k="' + k + '">' + I("full") + T(U.present) + '</button><button class="btn ghost small" data-go="#/ws/' + k + '">' + I("print") + T(U.worksheet) + "</button>" : "") + "</div></div></li>";
     }).join("");
     return '<section class="chead k' + col + '"><div class="wrap chead-in"><div><button class="crumbb" data-go="#/">' + I("back") + T(U.allCls) + '</button><h1><span class="tnum">' + T(c.short) + "</span>" + T(c.t) + "</h1><p>" + T(c.d) + "</p>" + (c.book ? '<p class="cbook">' + I("book") + T(c.book) + "</p>" : "") + '<p class="tstate">' + esc(fill(U.nCh, {n: num(live)})) + "</p></div>" +
       '<span class="chead-ic">' + I(c.ic) + "</span></div></section>" +
-      '<main class="band"><div class="wrap">' + (c.note ? '<p class="trnote">' + I("book") + "<span>" + R(c.note) + "</span></p>" : "") + '<ol class="chapters k' + col + '">' + rows + "</ol></div></main>";
+      '<main class="band"><div class="wrap">' + (c.note ? '<p class="trnote">' + I("book") + "<span>" + R(c.note) + "</span></p>" : "") + '<ol class="chapters lvmap k' + col + '">' + rows + '</ol><div class="lvgoal k' + col + '" aria-hidden="true">' + I("trophy") + "</div></div></main>";
   }
 
   /* ---------- worksheet (print) ---------- */
