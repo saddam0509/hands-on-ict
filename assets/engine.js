@@ -1,7 +1,8 @@
 /* ICT, Hands On: lesson engine.
    Words live in /data. This file only knows how to show screens.
+   Teacher mode: class pages list ready lessons; #/t/<key> is a printable lesson plan and #/sl/<key>/<n> projector slides.
    Screen types: lesson, choice, sort, order, lab, game, trace, code, mcq, cq, end.
-   Routes: #/  #/c/<class>  #/ch/<key>/<step>  #/ws/<key>
+   Routes: #/  #/c/<class>  #/ch/<key>/<step>  #/ws/<key>  #/t/<key> (lesson plan)  #/sl/<key>/<slide>
    Nothing is sent anywhere: progress is kept in this browser's localStorage only. */
 (function () {
   "use strict";
@@ -18,7 +19,7 @@
   var big = get("big", false);
   var ANS = get("ans", {}), DONE = get("done", {});
   var reveal = {};               // teacher "show all answers" per screen, not saved
-  var present = false, presFs = false;   // teacher focus mode (full screen, one step at a time), not saved
+  var present = false, presFs = false, presBack = "";   // presBack: the slide to return to after an activity   // teacher focus mode (full screen, one step at a time), not saved
   var cleanups = [];
   var track = get("track", "gen"), ctx = get("ctx", "");
   if (!(C.tracks || []).some(function (x) { return x.id === track; })) track = "gen";
@@ -57,6 +58,8 @@
     if (h[0] === "c" && clsOf(h[1])) return {v: "class", c: h[1]};
     if (h[0] === "ch" && chOf(h[1])) return {v: "ch", k: h[1], i: Math.max(0, parseInt(h[2], 10) || 0)};
     if (h[0] === "ws" && chOf(h[1])) return {v: "ws", k: h[1]};
+    if (h[0] === "t" && chOf(h[1])) return {v: "t", k: h[1]};
+    if (h[0] === "sl" && chOf(h[1])) return {v: "sl", k: h[1], i: Math.max(0, Math.min(slidesOf(h[1]).length - 1, parseInt(h[2], 10) || 0))};
     return {v: "home"};
   }
   function nav(hash) { if (location.hash === hash) render(); else location.hash = hash; }
@@ -299,6 +302,7 @@
   function planV(c) {
     var t = c.teacher || {};
     return '<p class="tag">' + T(U.planH) + "</p><h2>" + T(c.title) + '</h2><p class="cap">' + T(U.planP) + "</p>" +
+      '<div class="row"><button class="btn sun" data-go="#/t/' + route.k + '">' + I("teacher") + T(U.desk.fullPlan) + "</button></div>" +
       '<div class="learn"><h3>' + T(U.objectives) + "</h3>" + points(c.outcomes) + "</div>" +
       (t.flow ? '<div class="card"><h3>' + T(U.flow) + '</h3><ol class="flow">' + t.flow.map(function (f) { return "<li><b>" + num(f.m) + " " + T(U.min) + "</b> · " + R(f.t) + "</li>"; }).join("") + "</ol></div>" : "") +
       (t.discuss ? '<div class="card"><h3>' + T(U.discuss) + "</h3>" + points(t.discuss, true) + "</div>" : "") +
@@ -407,6 +411,125 @@
       '<div class="sheet pb"><h3>' + T(U.answerKey) + '</h3><p class="wkey">' + key + "</p>" + cqKey + "</div></div></main>";
   }
 
+  /* ---------- teacher desk: a standard lesson plan, and projector slides ---------- */
+  var PERIOD = 40;
+  function periods(m) { return Math.max(1, Math.ceil((m || 0) / PERIOD)); }
+  function chFull(k) { return T(clsOf(ctxOf(k)).t) + " · " + T(U.chapter) + " " + num(numOf(k)); }
+  // One slide list per chapter: title, goals, the lesson screens, a slide per MCQ, then summary, discussion and homework.
+  function slidesOf(k) {
+    var c = chOf(k), t = c.teacher || {}, out = [{t: "title"}];
+    if (c.outcomes) out.push({t: "goals"});
+    c.screens.forEach(function (s, si) {
+      var st = si + 1;
+      if (s.type === "lesson") out.push({t: "lesson", s: s, st: st});
+      else if (s.type === "choice") out.push({t: "ask", s: s, st: st});
+      else if (s.type === "mcq") s.qs.forEach(function (q, qi) { out.push({t: "mcq", s: s, q: q, qi: qi, qn: s.qs.length, st: st}); });
+      else if (s.type === "cq") out.push({t: "cq", s: s, st: st});
+      else if (s.type !== "end") out.push({t: "act", s: s, st: st});
+    });
+    if (c.summary) out.push({t: "sum"});
+    if (t.discuss) out.push({t: "disc"});
+    if (t.homework) out.push({t: "hw"});
+    return out;
+  }
+  function slideOfStep(k, st) { var a = slidesOf(k); for (var i = 0; i < a.length; i++) if (a[i].st === st) return i; return 0; }
+  function actText(s) { return s.how || s.task || s.p || s.after; }
+  function kit(c) {
+    var n = counts(c), code = c.screens.some(function (s) { return s.type === "code"; }), m = U.kit;
+    return [m.screen, m.board].concat(n.games + n.labs ? [m.devices] : []).concat(code ? [m.lab] : []).concat([m.sheet]);
+  }
+  function deskV(k) {
+    var c = chOf(k), t = c.teacher || {}, cc = ctxOf(k), cls = clsOf(cc), sl = slidesOf(k), D = U.desk;
+    var info = [[D.subject, L(D.ict)], [D.cls, L(cls.t)], [D.ch, num(numOf(k)) + ". " + L(c.title)], [D.time, fill(D.timeV, {m: num(c.mins), p: num(periods(c.mins))})], [D.teacher, "________________"], [D.date, "____________"]];
+    var at = 0, lastP = 0;
+    var flow = (t.flow || []).map(function (f) {
+      var from = at; at += f.m; var p = Math.floor(from / PERIOD) + 1, row = "";
+      if (periods(c.mins) > 1 && p !== lastP) { row = '<tr class="per"><td colspan="3">' + esc(fill(D.period, {n: num(p)})) + "</td></tr>"; lastP = p; }
+      return row + '<tr><td class="tm">' + num(from) + "–" + num(at) + " " + T(U.min) + "</td><td>" + R(f.t) + "</td><td class=\"tm\">" + num(f.m) + " " + T(U.min) + "</td></tr>";
+    }).join("");
+    var terms = [];
+    c.screens.forEach(function (s) { if (s.type === "lesson" && s.terms) terms = terms.concat(s.terms); });
+    var acts = c.screens.map(function (s, si) {
+      if (["choice", "sort", "order", "game", "lab", "trace", "code"].indexOf(s.type) < 0) return "";
+      return '<li><span class="dot">' + I(TYPEIC[s.type] || "game") + '</span><div><b>' + T(s.h || U.types[s.type]) + '</b> <small>' + T(U.types[s.type]) + "</small>" + (actText(s) ? '<p>' + R(actText(s)) + "</p>" : "") + '</div><button class="btn ghost small noprint" data-go="#/sl/' + k + "/" + slideOfStep(k, si + 1) + '">' + I("full") + T(D.onSlide) + "</button></li>";
+    }).join("");
+    var mc = []; c.screens.forEach(function (s) { if (s.type === "mcq") mc = mc.concat(s.qs); });
+    var quick = mc.slice(0, 3).map(function (q) { return "<li>" + R(q.q) + ' <span class="ans">' + T(U.answer) + ": " + R(q.o[q.a]) + "</span></li>"; }).join("");
+    var tips = c.screens.filter(function (s) { return s.tnote; }).map(function (s) { return "<li><b>" + T(s.h || U.types[s.type]) + ":</b>" + paras(s.tnote) + "</li>"; }).join("");
+    function sec(h, body, cls) { return body ? '<section class="dsec' + (cls ? " " + cls : "") + '"><h2>' + T(h) + "</h2>" + body + "</section>" : ""; }
+    return '<main class="band desk k' + colOf(cc) + '"><div class="wrap">' +
+      '<div class="dtools noprint"><button class="crumbb" data-go="#/c/' + cc + '">' + I("back") + T(cls.t) + '</button><span class="sp"></span>' +
+      '<button class="btn sun" data-go="#/sl/' + k + '/0">' + I("full") + T(D.slides) + " (" + num(sl.length) + ')</button><button class="btn ghost" data-go="#/ws/' + k + '">' + I("print") + T(U.worksheet) + '</button><button class="btn ghost" data-act="print">' + I("print") + T(D.printPlan) + "</button></div>" +
+      '<article class="paper"><header class="phead"><p class="tag">' + T(U.planH) + "</p><h1>" + T(c.title) + "</h1>" + (c.blurb ? '<p class="cap">' + T(c.blurb) + "</p>" : "") + "</header>" +
+      '<table class="dinfo">' + info.map(function (r) { return "<tr><th>" + T(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("") + "</table>" +
+      sec(U.objectives, points(c.outcomes, true)) +
+      sec(D.kitH, points(kit(c))) +
+      sec(D.flowH, flow ? '<table class="dflow"><tr><th>' + T(D.when) + "</th><th>" + T(D.what) + "</th><th>" + T(D.long) + "</th></tr>" + flow + "</table>" : "") +
+      sec(D.boardH, terms.length ? '<p class="cap">' + T(D.boardP) + '</p><dl class="dterms">' + terms.map(function (x) { return "<dt>" + T(x[0]) + "</dt><dd>" + R(x[1]) + "</dd>"; }).join("") + "</dl>" : "") +
+      sec(D.actsH, acts ? '<p class="cap">' + T(D.actsP) + '</p><ol class="dacts">' + acts + "</ol>" : "") +
+      sec(U.discuss, points(t.discuss, true)) +
+      sec(D.checkH, quick ? '<ol class="pts">' + quick + '</ol><p class="cap">' + T(D.checkP) + "</p>" : "") +
+      sec(D.tipsH, tips ? '<ul class="pts">' + tips + "</ul>" : "", "tips") +
+      sec(D.sumH, points(c.summary)) +
+      sec(U.homework, paras(t.homework)) +
+      "</article></div></main>";
+  }
+  function slideV(k, i) {
+    var c = chOf(k), t = c.teacher || {}, sl = slidesOf(k), x = sl[i], s = x.s, D = U.desk, rk = "sl" + k + "/" + i, open = !!reveal[rk], h = "", note = "", can = false;
+    function opts(list, right, why) {
+      return '<ol class="sopts">' + list.map(function (o, oi) { var cl = open ? (oi === right ? " right" : " dim") : ""; return '<li class="' + cl + '"><span class="ol">' + esc(L(U.optL)[oi] || String(oi + 1)) + "</span><span>" + R(o) + "</span></li>"; }).join("") + "</ol>" + (open && why ? '<p class="swhy">' + R(why) + "</p>" : "");
+    }
+    switch (x.t) {
+      case "title":
+        h = '<p class="tag">' + chFull(k) + "</p><h1>" + T(c.title) + "</h1>" + (c.blurb ? '<p class="lead">' + T(c.blurb) + "</p>" : "") + '<p class="schips"><span>' + I("clock") + num(c.mins) + " " + T(U.min) + "</span><span>" + esc(fill(D.nPer, {n: num(periods(c.mins))})) + "</span></p>" + '<div class="sart">' + ART.tuni("hi") + "</div>"; break;
+      case "goals": h = '<p class="tag">' + T(D.todayTag) + "</p><h2>" + T(D.todayH) + "</h2>" + points(c.outcomes, true); break;
+      case "lesson":
+        h = head(s) + mock(s.mock) + fig(s.fig) + paras(s.p2, "cap") + points(s.pts, s.ordered) + (s.terms ? '<dl class="terms">' + s.terms.map(function (y) { return "<dt>" + T(y[0]) + "</dt><dd>" + R(y[1]) + "</dd>"; }).join("") + "</dl>" : "") + box(s.box); break;
+      case "ask":
+        can = true; var best = 0; s.opts.forEach(function (o, oi) { if (o.s > s.opts[best].s) best = oi; });
+        h = '<p class="tag">' + T(D.askTag) + "</p>" + (s.h ? "<h2>" + T(s.h) + "</h2>" : "") + paras(s.p, "cap") + (s.mock ? '<div class="duo"><div class="duo-a">' + mock(s.mock) + '</div><div class="duo-b">' : "") + (s.q ? '<h3 class="q">' + T(s.q) + "</h3>" : "") + opts(s.opts.map(function (o) { return o.t; }), best, s.opts[best].res) + (s.mock ? "</div></div>" : "");
+        note = T(D.askNote); break;
+      case "mcq":
+        can = true; var q = x.q;
+        h = '<p class="tag">' + T(U.mcqH) + " · " + num(x.qi + 1) + " / " + num(x.qn) + '</p><h2 class="q">' + R(q.q) + "</h2>" + (q.code ? codeBlock(q.code) : "") + (q.st ? '<ol class="romans">' + q.st.map(function (y) { return "<li>" + R(y) + "</li>"; }).join("") + "</ol>" : "") + opts(q.o, q.a, q.why);
+        note = T(U.answer) + ": " + esc(L(U.optL)[q.a]) + ". " + R(q.o[q.a]); break;
+      case "cq":
+        can = true;
+        h = '<p class="tag">' + T(U.cqH) + "</p>" + (s.h ? "<h2>" + T(s.h) + "</h2>" : "") + paras(s.stem) + (s.code ? codeBlock(s.code) : "") + mock(s.mock) + '<ol class="scq">' + s.parts.map(function (p, pi) { return "<li><b>" + esc(L(U.parts)[pi]) + ".</b> " + R(p.q) + " <i>(" + num(p.m) + ")</i>" + (open ? '<div class="model">' + (Array.isArray(p.ans) ? p.ans.map(R).join(" ") : R(p.ans)) + "</div>" : "") + "</li>"; }).join("") + "</ol>";
+        note = T(D.cqNote); break;
+      case "act":
+        h = '<p class="tag">' + T(D.actTag) + " · " + T(U.types[s.type]) + '</p><div class="sact"><span class="sic">' + I(TYPEIC[s.type] || "game") + "</span><div><h2>" + T(s.h || U.types[s.type]) + "</h2>" + (actText(s) ? '<p class="lead">' + R(actText(s)) + "</p>" : "") + "</div></div>" +
+          '<div class="row"><button class="btn big sun" data-act="slOpen" data-st="' + x.st + '">' + I("play") + T(D.openAct) + '</button></div><p class="cap">' + T(D.actP) + "</p>"; break;
+      case "sum": h = '<p class="tag">' + T(D.endTag) + "</p><h2>" + T(D.sumH) + "</h2>" + points(c.summary); break;
+      case "disc": h = '<p class="tag">' + T(D.endTag) + "</p><h2>" + T(U.discuss) + "</h2>" + points(t.discuss, true); break;
+      case "hw": h = '<p class="tag">' + T(D.endTag) + "</p><h2>" + T(U.homework) + "</h2>" + paras(t.homework, "lead") + '<div class="sart">' + ART.tuni("happy") + "</div>"; break;
+    }
+    if (s && s.tnote) note = (note ? note + "<br>" : "") + paras(s.tnote).replace(/<\/?p>/g, " ");
+    var pct = Math.round(100 * (i + 1) / sl.length), last = i === sl.length - 1;
+    return '<main class="slides k' + colOf(ctxOf(k)) + '"><div class="sl-top"><span>' + chFull(k) + " · " + T(c.title) + '</span><span class="sn">' + num(i + 1) + " / " + num(sl.length) + "</span></div>" +
+      '<div class="sl-body" data-step="' + k + "/" + i + '"><div class="slide st-' + x.t + '">' + h + "</div></div>" +
+      '<div class="sl-notes"><b>' + T(U.presNoteH) + "</b> " + (note || T(D.noNote)) + "</div>" +
+      '<div class="sl-prog"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="presbar"><button class="btn ghost" data-nav="back"' + (i ? ' data-go="#/sl/' + k + "/" + (i - 1) + '"' : " disabled") + ">" + I("back") + '<span class="tl">' + T(U.back) + "</span></button>" +
+      '<span class="pres-tools">' + (can ? '<button class="hbtn' + (open ? " on" : "") + '" data-act="slReveal" aria-pressed="' + open + '">' + I("eye") + "<span>" + T(open ? D.hideAns : D.showAns) + " <kbd>A</kbd></span></button>" : "") +
+      '<button class="hbtn" data-act="presNotes">' + I("teacher") + "<span>" + T(U.presNotes) + ' <kbd>N</kbd></span></button><button class="hbtn" data-act="slFull">' + I("full") + "<span>" + T(D.full) + ' <kbd>F</kbd></span></button><button class="hbtn" data-act="slExit">' + I("x") + "<span>" + T(U.presExit) + " <kbd>Esc</kbd></span></button></span>" +
+      (last ? '<button class="btn" data-go="#/t/' + k + '">' + I("check") + '<span class="tl">' + T(D.done) + "</span></button>" : '<button class="btn" data-nav="next" data-go="#/sl/' + k + "/" + (i + 1) + '"><span class="tl">' + T(U.next) + "</span>" + I("next") + "</button>") + "</div>" +
+      '<div class="blankscr" data-act="presUnblank"><p>' + T(U.blankMsg) + "</p></div></main>";
+  }
+  // Teacher mode class page: a plain list of ready lessons, not the student level map.
+  function deskListV(id) {
+    var c = clsOf(id), pl = livePlan(id), col = colOf(id), D = U.desk;
+    var rows = pl.map(function (x) {
+      if (!x.live) return '<li class="drow soon"><span class="dn">' + num(x.n) + '</span><div><h3>' + T(x.t) + '</h3><p class="soonl">' + I("clock") + T(U.soon) + "</p></div></li>";
+      var ch = chOf(x.k), n = counts(ch), sl = slidesOf(x.k).length;
+      return '<li class="drow"><span class="dn">' + num(x.n) + "</span><div class=\"db\"><h3>" + T(x.t) + "</h3>" + (ch.blurb ? "<p>" + T(ch.blurb) + "</p>" : "") +
+        '<p class="chips"><span>' + I("clock") + num(ch.mins) + " " + T(U.min) + "</span><span>" + esc(fill(D.nPer, {n: num(periods(ch.mins))})) + "</span><span>" + esc(fill(D.nSl, {n: num(sl)})) + "</span>" + (n.games + n.labs ? "<span>" + esc(fill(D.nAct, {n: num(n.games + n.labs + n.code)})) + "</span>" : "") + "</p></div>" +
+        '<div class="dbtn"><button class="btn" data-go="#/t/' + x.k + '">' + I("teacher") + T(U.planH) + '</button><button class="btn sun" data-go="#/sl/' + x.k + '/0">' + I("full") + T(D.slides) + '</button><button class="btn ghost small" data-act="present" data-k="' + x.k + '">' + I("game") + T(D.steps) + '</button><button class="btn ghost small" data-go="#/ws/' + x.k + '">' + I("print") + T(U.worksheet) + "</button></div></li>";
+    }).join("");
+    return '<section class="chead k' + col + '"><div class="wrap chead-in"><div><button class="crumbb" data-go="#/">' + I("back") + T(U.allCls) + '</button><p class="tag">' + T(D.deskTag) + '</p><h1><span class="tnum">' + T(c.short) + "</span>" + T(c.t) + "</h1><p>" + T(D.deskP) + "</p>" + (c.book ? '<p class="cbook">' + I("book") + T(c.book) + "</p>" : "") + '</div><span class="chead-ic">' + I("teacher") + "</span></div></section>" +
+      '<main class="band"><div class="wrap">' + (c.note ? '<p class="trnote">' + I("book") + "<span>" + R(c.note) + "</span></p>" : "") + '<ol class="chapters dlist">' + rows + "</ol></div></main>";
+  }
+
   /* ---------- chapter screen ---------- */
   function steps(k) {
     var c = chOf(k), a = c.screens.slice();
@@ -436,6 +559,7 @@
     root.classList.toggle("big", !!big);
     root.classList.toggle("teach", mode === "teacher");
     root.classList.toggle("present", present);
+    root.classList.remove("slmode");
     if (!present) root.classList.remove("notes", "blank");
     document.title = L(U.site);
     var top = '<header class="top noprint"><button class="brand" data-go="#/">' + ART.tuni("hi", "logo") + "<span>" + T(U.site) + '</span></button><div class="tools">' +
@@ -444,8 +568,16 @@
       '<button class="hbtn reset" data-act="clear" title="' + T(U.clearData) + '" aria-label="' + T(U.clearData) + '">' + I("redo") + '<span class="tl">' + T(U.resetTop) + "</span></button>" +
       '<button class="hbtn" data-act="lang" lang="' + (lang === "bn" ? "en" : "bn") + '">' + I("globe") + "<span>" + T(U.lang) + "</span></button></div></header>";
     var body;
-    if (route.v === "class") body = classV(route.c);
+    if (route.v === "class") body = mode === "teacher" ? deskListV(route.c) : classV(route.c);
     else if (route.v === "ws") body = wsV(route.k);
+    else if (route.v === "t") body = deskV(route.k);
+    else if (route.v === "sl") {
+      root.classList.add("present", "slmode");
+      var sb0 = document.querySelector(".sl-body"), keep0 = sb0 && sb0.getAttribute("data-step") === route.k + "/" + route.i ? sb0.scrollTop : 0;
+      app.innerHTML = slideV(route.k, route.i);
+      var sb1 = document.querySelector(".sl-body"); if (sb1 && keep0) sb1.scrollTop = keep0;
+      return;
+    }
     else if (route.v === "ch") {
       var k = route.k, c = chOf(k), all = steps(k), cc = ctxOf(k), cn = numOf(k), col = colOf(cc);
       var i = Math.min(route.i, all.length - 1), s = all[i], off = mode === "teacher" ? 1 : 0;
@@ -586,7 +718,11 @@
       case "toClasses": toClasses(); return;
       case "track": track = b.getAttribute("data-t"); save(); render(); toClasses(); return;
       case "present": startPresent(b.getAttribute("data-k")); return;
-      case "presExit": stopPresent(); render(); return;
+      case "presExit": leavePresent(); return;
+      case "slReveal": reveal["sl" + route.k + "/" + route.i] = !reveal["sl" + route.k + "/" + route.i]; render(); return;
+      case "slFull": slFull(); return;
+      case "slExit": slExit(); return;
+      case "slOpen": presBack = "#/sl/" + route.k + "/" + route.i; present = true; reveal = {}; nav("#/ch/" + route.k + "/" + b.getAttribute("data-st")); window.scrollTo(0, 0); return;
       case "presNotes": document.documentElement.classList.toggle("notes"); return;
       case "presBlank": document.documentElement.classList.add("blank"); return;
       case "presUnblank": document.documentElement.classList.remove("blank"); return;
@@ -636,6 +772,21 @@
     if (k) nav("#/ch/" + k + "/1"); else render();
     window.scrollTo(0, 0);
   }
+  function leavePresent() {
+    var back = presBack; presBack = "";
+    if (back) { present = false; document.documentElement.classList.remove("notes", "blank"); nav(back); } else { stopPresent(); render(); }
+  }
+  function slFull() {
+    var root = document.documentElement;
+    if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen().catch(function () {}); }
+    else if (root.requestFullscreen) root.requestFullscreen().catch(function () {});
+  }
+  function slExit() {
+    var k = route.k; presBack = "";
+    document.documentElement.classList.remove("present", "slmode", "notes", "blank");
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    nav("#/t/" + k);
+  }
   function stopPresent(quiet) {
     present = false; presFs = false;
     document.documentElement.classList.remove("present", "notes", "blank");
@@ -643,6 +794,7 @@
   }
   document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && present && presFs) { stopPresent(); render(); } });
   document.addEventListener("keydown", function (e) {
+    if (route.v === "sl" && !e.altKey && !e.ctrlKey && !e.metaKey) { slKey(e); return; }
     if (route.v !== "ch" || e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target, tag = (t && t.tagName) || "";
     if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT" || (t && t.isContentEditable)) return;
@@ -650,7 +802,7 @@
     if (present) {
       if (root.classList.contains("blank")) { e.preventDefault(); root.classList.remove("blank"); return; }
       var key = e.key.toLowerCase();
-      if (key === "escape") { e.preventDefault(); stopPresent(); render(); return; }
+      if (key === "escape") { e.preventDefault(); leavePresent(); return; }
       if (key === "n") { e.preventDefault(); root.classList.toggle("notes"); return; }
       if (key === "b" || key === ".") { e.preventDefault(); root.classList.add("blank"); return; }
       if (key === "a") { var rv = document.querySelector('[data-act="reveal"]'); if (rv) { e.preventDefault(); rv.click(); } return; }
@@ -660,6 +812,20 @@
     var b = document.querySelector('[data-nav="' + dir + '"]');
     if (b && !b.disabled) { e.preventDefault(); b.click(); }
   });
+
+  function slKey(e) {
+    var t = e.target, tag = (t && t.tagName) || "", root = document.documentElement, key = e.key.toLowerCase();
+    if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT") return;
+    if (root.classList.contains("blank")) { e.preventDefault(); root.classList.remove("blank"); return; }
+    if (key === "escape") { e.preventDefault(); slExit(); return; }
+    if (key === "n") { e.preventDefault(); root.classList.toggle("notes"); return; }
+    if (key === "b" || key === ".") { e.preventDefault(); root.classList.add("blank"); return; }
+    if (key === "f") { e.preventDefault(); slFull(); return; }
+    if (key === "a") { var rv = document.querySelector('[data-act="slReveal"]'); if (rv) { e.preventDefault(); rv.click(); } return; }
+    var dir = (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && tag !== "BUTTON")) ? "next" : ((e.key === "ArrowLeft" || e.key === "PageUp") ? "back" : "");
+    var b = dir && document.querySelector('[data-nav="' + dir + '"]');
+    if (b && !b.disabled) { e.preventDefault(); b.click(); }
+  }
 
   /* ---------- offline ---------- */
   if ("serviceWorker" in navigator && location.protocol !== "file:") {

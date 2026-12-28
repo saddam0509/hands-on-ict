@@ -256,6 +256,31 @@ for (const lang of ["bn", "en"]) { setLangP(lang);
 key("Escape"); await wait(20);
 if (d.documentElement.classList.contains("present") || q1(".pres")) fails.push("present did not exit");
 function setLangP(l) { if (d.documentElement.lang !== l) { const was = d.documentElement.classList.contains("present"); key("Escape"); click(q1('[data-act="lang"]')); if (was) { go("#/c/910"); click(q1('[data-act="present"][data-k="910-2"]')); } } }
+// Teacher desk: class list, lesson plan and slides for every chapter
+go("#/");
+setMode("teacher");
+for (const lang of ["bn", "en"]) { go("#/"); setLang(lang);
+  go("#/c/910"); if (!q1(".dlist") || q1(".lvmap")) fails.push("teacher class page is not the desk list " + lang);
+  if (!q1('.drow [data-go="#/t/910-2"]') || !q1('.drow [data-go="#/sl/910-2/0"]')) fails.push("desk row buttons " + lang);
+  for (const k of keys) {
+    go("#/t/" + k); screens++;
+    const pp = q1(".paper"); if (!pp || pp.textContent.trim().length < 200) fails.push("plan empty " + k + " " + lang);
+    if (!q1(".dinfo") || !q1(".dflow")) fails.push("plan tables " + k);
+    const ptxt = d.getElementById("app").innerHTML.replace(/<[^>]+>/g, " "); if (/undefined|\[object Object\]|NaN/.test(ptxt)) fails.push("plan bad text " + k + " " + lang);
+    for (let i = 0; ; i++) { go("#/sl/" + k + "/" + i); screens++;
+      const sb = q1(".slide"); if (!sb || sb.textContent.trim().length < 10) { fails.push("slide empty " + k + "/" + i + " " + lang); break; }
+      if (q1(".top")) fails.push("slide shows header " + k);
+      const st = d.getElementById("app").innerHTML.replace(/<[^>]+>/g, " "); if (/undefined|\[object Object\]|NaN/.test(st)) fails.push("slide bad text " + k + "/" + i + " " + lang);
+      const rv = q1('[data-act="slReveal"]'); if (rv) { if (rv.getAttribute("aria-pressed") !== "true") click(rv); if ((q1(".st-mcq") || q1(".st-ask")) && !q1(".sopts li.right")) fails.push("slide reveal " + k + "/" + i); if (q1(".st-cq") && !q1(".scq .model")) fails.push("cq reveal " + k + "/" + i); }
+      if (!q1('[data-nav="next"]')) { if (i < 4) fails.push("too few slides " + k); break; } } } }
+go("#/"); setLang("bn"); go("#/sl/910-2/0"); key("ArrowRight"); await wait(20); if (!/#\/sl\/910-2\/1$/.test(w.location.hash)) fails.push("slide next key " + w.location.hash);
+key("n"); if (!d.documentElement.classList.contains("notes")) fails.push("slide N"); key("n");
+const act = Array.from({length: 40}, (_, i) => i).find((i) => { go("#/sl/910-2/" + i); return !!q1('[data-act="slOpen"]'); });
+if (act == null) fails.push("no activity slide in 910-2");
+else { click(q1('[data-act="slOpen"]')); await wait(20); if (!q1(".pres") || !/#\/ch\/910-2\//.test(w.location.hash)) fails.push("activity did not open " + w.location.hash);
+  key("Escape"); await wait(20); if (w.location.hash !== "#/sl/910-2/" + act) fails.push("Esc did not return to slide " + w.location.hash); }
+key("Escape"); await wait(20); if (w.location.hash !== "#/t/910-2" || d.documentElement.classList.contains("slmode")) fails.push("slides Esc to plan " + w.location.hash);
+go("#/ch/910-2/0"); if (!q1('[data-go="#/t/910-2"]')) fails.push("plan step links to desk");
 setMode("student");
 go("#/"); click(q1('[data-act="clear"]')); click(q1('[data-act="clear"]'));
 if (w.localStorage && Object.keys(JSON.parse(w.localStorage.getItem("ict1.ans") || "{}")).length) fails.push("clear data");
