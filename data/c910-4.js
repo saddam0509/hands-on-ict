@@ -1,11 +1,12 @@
 /* Class 9-10, Chapter 4: Writing and accounts (word processing and spreadsheets).
+   2027 additions (reading graphs carefully, writing a report from data) built from news reports of the book's plan; check against the printed book once NCTB posts it.
    Original teaching text written for this site, following the chapter's learning outcomes. Not copied from the NCTB book. */
 (function () {
   function b(bn, en) { return {bn: bn, en: en}; }
   var I2 = [b("i ও ii", "i and ii"), b("i ও iii", "i and iii"), b("ii ও iii", "ii and iii"), b("i, ii ও iii", "i, ii and iii")];
 
   window.ICT.chapters["910-4"] = {
-    cls: "910", n: 4, mins: 90,
+    cls: "910", n: 4, mins: 105,
     title: b("আমার লেখালেখি ও হিসাব", "My writing and accounts"),
     blurb: b("প্রেসে গিয়ে বাংলা লেখা কেন হিজিবিজি হয়ে যায়, লোডশেডিংয়ে তিন পাতা হারানো কীভাবে ঠেকাবে, আর একটা সূত্র লিখে পুরো ক্লাসের ফলাফল কীভাবে বের করবে।", "Why Bangla text turns to gibberish at the print shop, how to stop a power cut eating three pages, and how one formula works out a whole class's results."),
     outcomes: [
@@ -15,7 +16,9 @@
       b("স্প্রেডশিটের সারি, কলাম, সেল ও সেল ঠিকানা চিনতে পারবে", "Identify rows, columns, cells and cell addresses in a spreadsheet"),
       b("সূত্র আর SUM, AVERAGE, MAX, MIN, IF ফাংশন ব্যবহার করে হিসাব করতে পারবে", "Calculate with formulas and the SUM, AVERAGE, MAX, MIN and IF functions"),
       b("সূত্র কপি করলে রেফারেন্স কীভাবে বদলায়, বুঝিয়ে বলতে পারবে", "Explain how references change when a formula is copied"),
-      b("তথ্যের ধরন দেখে উপযুক্ত চার্ট বাছাই করতে পারবে", "Choose a suitable chart for the data")
+      b("তথ্যের ধরন দেখে উপযুক্ত চার্ট বাছাই করতে পারবে", "Choose a suitable chart for the data"),
+      b("বিভ্রান্তিকর চার্ট চিনতে পারবে", "Spot a misleading chart"),
+      b("জরিপের তথ্য থেকে সারণি ও চার্টসহ প্রতিবেদন লিখতে পারবে", "Write a report from survey data with tables and charts")
     ],
     summary: [
       b("ওয়ার্ড প্রসেসর হলো লেখা তৈরি, সাজানো, সংরক্ষণ আর প্রিন্টের সফটওয়্যার। যেমন MS Word, LibreOffice Writer, Google Docs।", "A word processor is software for writing, formatting, saving and printing text, such as MS Word, LibreOffice Writer or Google Docs."),
@@ -24,7 +27,9 @@
       b("স্প্রেডশিটে কলাম অক্ষরে (A, B, C) আর সারি সংখ্যায় (১, ২, ৩) চেনা হয়। দুটো মিলে সেল ঠিকানা, যেমন C4।", "In a spreadsheet, columns are letters (A, B, C) and rows are numbers (1, 2, 3). Together they give a cell address such as C4."),
       b("সূত্র সবসময় = দিয়ে শুরু হয়। হাতে হিসাব করে সংখ্যা না বসিয়ে সূত্র লিখলে নম্বর বদলালে ফলও নিজে থেকে বদলায়।", "A formula always starts with =. Use formulas instead of typing answers, so results update when the numbers change."),
       b("সূত্র নিচে কপি করলে সারির নম্বর নিজে থেকে বদলায় (আপেক্ষিক রেফারেন্স)। $ চিহ্ন দিলে ঠিকানা আটকে থাকে (পরম রেফারেন্স)।", "Copy a formula down and its row numbers change by themselves (relative reference). A $ sign locks the address (absolute reference)."),
-      b("তুলনায় কলাম চার্ট, সময়ের সাথে পরিবর্তনে লাইন চার্ট, আর পুরোটার ভাগ দেখাতে পাই চার্ট।", "Column charts compare, line charts show change over time, and pie charts show the parts of a whole.")
+      b("তুলনায় কলাম চার্ট, সময়ের সাথে পরিবর্তনে লাইন চার্ট, আর পুরোটার ভাগ দেখাতে পাই চার্ট।", "Column charts compare, line charts show change over time, and pie charts show the parts of a whole."),
+      b("বার চার্টের খাড়া অক্ষ ০ থেকে শুরু করতে হয়, নইলে ছোট পার্থক্য বড় দেখায়।", "A bar chart's vertical axis should start at 0, or small differences look big."),
+      b("প্রতিবেদনের অংশ: শিরোনাম, ভূমিকা, পদ্ধতি, ফলাফল (সারণি ও চার্ট), উপসংহার ও সুপারিশ।", "The parts of a report: title, introduction, method, findings (tables and charts), conclusion and recommendation.")
     ],
     teacher: {
       flow: [
@@ -34,6 +39,7 @@
         {m: 10, t: b("লোডশেডিংয়ের ঘটনা আর জরুরি শর্টকাট।", "The power cut situation and the key shortcuts.")},
         {m: 25, t: b("স্প্রেডশিট, সূত্র আর ফলাফলের খাতার ল্যাব। জোড়ায় জোড়ায় করান, এক জন লিখবে, অন্য জন যাচাই করবে।", "Spreadsheets, formulas and the result-sheet lab. Pair students: one types, the other checks.")},
         {m: 5, t: b("চার্ট বাছাই খেলা।", "The chart sorting game.")},
+        {m: 15, t: b("চার্টের ফাঁকি আর প্রতিবেদন লেখা: চালের দামের চার্টটা প্রজেক্টরে দেখিয়ে ভোট নিন। তারপর ক্লাসের ছোট একটা জরিপ (কে কীভাবে স্কুলে আসে) নিয়ে প্রতিবেদনের অংশগুলো বোর্ডে সাজান। বাড়ির কাজ হিসেবে পুরো প্রতিবেদনটা লিখতে দিন।", "Chart tricks and report writing: show the rice price chart on the projector and take a vote. Then run a quick class survey (how everyone gets to school) and lay out the report parts on the board. Set the full report as homework.")},
         {m: 15, t: b("বহুনির্বাচনি প্রশ্ন একসাথে, সৃজনশীল প্রশ্ন বাড়ির কাজ।", "MCQs together; the creative question as homework.")}
       ],
       discuss: [
@@ -233,8 +239,50 @@
           {t: b("ক্লাসের ছাত্রছাত্রীদের কত ভাগ সাইকেলে, কত ভাগ হেঁটে, কত ভাগ বাসে আসে", "What share of the class comes by bicycle, on foot or by bus"), b: 2, why: b("সবাই মিলে ১০০ ভাগ, প্রশ্নটা ভাগের। তাই পাই চার্ট।", "Everyone together is 100 percent and the question is about shares, so a pie chart.")}
         ]},
 
+      {id: "graphTrick", type: "choice", tag: b("চোখের ফাঁকি", "A trick of the eye"),
+        h: b("দাম কি সত্যিই তিন গুণ বাড়ল?", "Did the price really triple?"),
+        p: b("একটা পেজ বার চার্ট দিয়েছে: জানুয়ারিতে চালের কেজি ৬০ টাকা, জুনে ৬৬ টাকা। কিন্তু জুনের বারটা জানুয়ারির বারের তিন গুণ উঁচু দেখাচ্ছে। খেয়াল করে দেখা গেল, খাড়া অক্ষ শুরু হয়েছে ০ থেকে না, ৫৭ থেকে।",
+          "A page posts a bar chart: rice was 60 taka a kilo in January and 66 in June. But the June bar looks three times taller than January's. Looking closely, the vertical axis starts at 57, not 0."),
+        q: b("চার্টটা নিয়ে কী বলবে?", "What do you say about the chart?"),
+        opts: [
+          {t: b("দাম তিন গুণ হয়েছে, বার দেখেই বোঝা যায়", "The price tripled; the bars show it"), s: 0,
+            res: b("সংখ্যা দেখো: ৬০ থেকে ৬৬ মানে ১০% বৃদ্ধি। অক্ষ ৫৭ থেকে শুরু হওয়ায় ছোট পার্থক্য বিশাল দেখাচ্ছে।", "Check the numbers: 60 to 66 is a 10% rise. Starting the axis at 57 makes a small difference look huge.")},
+          {t: b("দাম ১০% বেড়েছে; অক্ষ ০ থেকে না শুরু হওয়ায় চার্টটা বাড়িয়ে দেখাচ্ছে", "The price rose 10%; the chart exaggerates because the axis doesn't start at 0"), s: 2,
+            res: b("ঠিক। বার চার্টের খাড়া অক্ষ ০ থেকে শুরু করা উচিত। নিজে রিপোর্ট লেখার সময়ও এই নিয়ম মানবে, আর অন্যের চার্টে প্রথমে অক্ষের সংখ্যা দেখবে।", "Right. A bar chart's vertical axis should start at 0. Follow this rule in your own reports, and check the axis numbers first on anyone else's chart.")},
+          {t: b("চার্টে ভুল থাকতেই পারে, ওটা নিয়ে ভাবার দরকার নেই", "Charts can be wrong; no need to think about it"), s: 0,
+            res: b("ভুল বা চালাকির চার্ট দেখে মানুষ ভুল সিদ্ধান্ত নেয়। তাই চার্ট পড়তে জানা জরুরি।", "People make wrong decisions from wrong or tricky charts. That's why reading charts matters.")}
+        ]},
+
+      {id: "report", type: "lesson", tag: b("প্রতিবেদন লেখা", "Writing a report"),
+        h: b("তথ্য থেকে প্রতিবেদন", "From data to a report"),
+        p: b("নবম শ্রেণির ৪০ জন শিক্ষার্থী জরিপ করল, কে কীভাবে স্কুলে আসে। স্প্রেডশিটে হিসাব আর চার্ট বানানোর পর এবার দরকার একটা **প্রতিবেদন** (রিপোর্ট), যেটা পড়ে প্রধান শিক্ষক বুঝবেন কী পাওয়া গেল আর কী করা উচিত।",
+          "Forty Class 9 students surveyed how everyone gets to school. After the sums and chart in a spreadsheet, the next step is a **report** that tells the head teacher what was found and what should be done."),
+        mock: {type: "table", cols: [b("অংশ", "Part"), b("কী থাকে", "What goes in it"), b("জরিপের উদাহরণ", "Survey example")], rows: [
+          [b("শিরোনাম", "Title"), b("এক লাইনে বিষয়", "The topic in one line"), b("শিক্ষার্থীরা কীভাবে স্কুলে আসে", "How students get to school")],
+          [b("ভূমিকা", "Introduction"), b("কেন এই কাজ", "Why this was done"), b("ছুটির সময় গেটে ভিড় কমানোর উপায় খোঁজা", "To find a way to ease the crowd at the gate after school")],
+          [b("পদ্ধতি", "Method"), b("কীভাবে তথ্য নেওয়া হলো", "How the data was collected"), b("৪০ জনকে প্রশ্নপত্র, গুগল শিটে হিসাব", "A questionnaire for 40 students, totals in Google Sheets")],
+          [b("ফলাফল", "Findings"), b("সারণি আর চার্টসহ মূল তথ্য", "Key facts with a table and chart"), b("৫০% রিকশায়, ৩০% হেঁটে, ২০% বাসে", "50% by rickshaw, 30% on foot, 20% by bus")],
+          [b("উপসংহার ও সুপারিশ", "Conclusion and recommendation"), b("এর মানে কী, কী করা উচিত", "What it means and what to do"), b("রিকশার জন্য আলাদা গেট খোলা যায়", "A separate gate could open for rickshaws")]]},
+        box: {t: b("ফলাফলে শুধু সংখ্যা না, সংখ্যার মানে লেখো। প্রতিটা চার্টের নিচে এক লাইনে বলো চার্টটা কী দেখাচ্ছে, আর তথ্যের উৎস উল্লেখ করো।", "In the findings, write what the numbers mean, not just the numbers. Under each chart, say in one line what it shows, and name where the data came from.")}},
+
+      {id: "reportOrder", type: "order", tag: b("ধাপ মেলাও", "Put in order"),
+        h: b("প্রতিবেদনের অংশগুলো ঠিক ক্রমে সাজাও", "Put the parts of a report in order"),
+        steps: [
+          b("শিরোনাম", "Title"),
+          b("ভূমিকা: কেন এই কাজ", "Introduction: why this was done"),
+          b("পদ্ধতি: কীভাবে তথ্য নেওয়া হলো", "Method: how the data was collected"),
+          b("ফলাফল: সারণি আর চার্ট", "Findings: tables and charts"),
+          b("উপসংহার ও সুপারিশ", "Conclusion and recommendation")],
+        after: b("ওয়ার্ড প্রসেসরে লেখার সময় প্রতিটা অংশকে হেডিং স্টাইলে রাখলে এক ক্লিকে সূচিপত্র তৈরি হয়, আর স্প্রেডশিটের চার্ট কপি করে সরাসরি বসানো যায়।", "In a word processor, putting each part in a heading style builds a table of contents in one click, and spreadsheet charts can be copied straight in.")},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("বার চার্টের খাড়া অক্ষ ০ থেকে শুরু না হলে কী হয়?", "What happens if a bar chart's vertical axis doesn't start at 0?"),
+            o: [b("চার্ট আরও নির্ভুল হয়", "The chart becomes more accurate"), b("ছোট পার্থক্য বড় দেখায়", "Small differences look big"), b("রং বদলে যায়", "The colours change"), b("কিছুই হয় না", "Nothing happens")], a: 1,
+            why: b("বারের উচ্চতার অনুপাত আর সংখ্যার অনুপাত মেলে না।", "The bar heights stop matching the numbers.")},
+          {q: b("প্রতিবেদনের কোন অংশে তথ্য কীভাবে সংগ্রহ হলো তা লেখা হয়?", "Which part of a report says how the data was collected?"),
+            o: [b("ভূমিকা", "Introduction"), b("পদ্ধতি", "Method"), b("ফলাফল", "Findings"), b("শিরোনাম", "Title")], a: 1,
+            why: b("পদ্ধতি পড়ে পাঠক বোঝেন তথ্য কতটা ভরসার।", "The method tells the reader how far to trust the data.")},
           {q: b("নিচের কোনটি স্প্রেডশিট প্রোগ্রাম?", "Which of these is a spreadsheet program?"),
             o: ["MS Word", "MS Excel", "Google Chrome", "Adobe Photoshop"], a: 1,
             why: b("Excel হিসাবের জন্য, Word লেখার জন্য।", "Excel is for calculations; Word is for writing.")},

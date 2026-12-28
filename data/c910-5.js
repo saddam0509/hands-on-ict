@@ -1,11 +1,12 @@
 /* Class 9-10, Chapter 5: Multimedia and graphics.
+   2027 additions (Canva and design rules, AI image editing, screen-recorded tutorials with Camtasia) built from news reports of the book's plan; check against the printed book once NCTB posts it.
    Original teaching text written for this site, following the chapter's learning outcomes. Not copied from the NCTB book. */
 (function () {
   function b(bn, en) { return {bn: bn, en: en}; }
   var I2 = [b("i ও ii", "i and ii"), b("i ও iii", "i and iii"), b("ii ও iii", "ii and iii"), b("i, ii ও iii", "i, ii and iii")];
 
   window.ICT.chapters["910-5"] = {
-    cls: "910", n: 5, mins: 80,
+    cls: "910", n: 5, mins: 110,
     title: b("মাল্টিমিডিয়া ও গ্রাফিক্স", "Multimedia and graphics"),
     blurb: b("ভালো স্লাইড কেমন হয়, পতাকার ছবি কেন খোপ খোপ হয়ে যায়, লোগো কেন ভেক্টরে বানাতে হয়, আর অন্যের ছবি কখন ব্যবহার করা যায়।", "What makes a good slide, why a flag picture turns blocky, why logos are made as vectors, and when you may use someone else's picture."),
     outcomes: [
@@ -15,7 +16,10 @@
       b("রাস্টার আর ভেক্টর ছবির পার্থক্য বলতে পারবে", "Tell raster and vector images apart"),
       b("ছবি, শব্দ ও ভিডিওর প্রচলিত ফাইল ফরম্যাট চিনতে পারবে", "Recognise common image, audio and video file formats"),
       b("অ্যানিমেশন কীভাবে তৈরি হয়, বুঝিয়ে বলতে পারবে", "Explain how animation works"),
-      b("অন্যের ছবি বা লেখা ব্যবহারে কপিরাইট মেনে চলতে পারবে", "Respect copyright when using other people's pictures and work")
+      b("অন্যের ছবি বা লেখা ব্যবহারে কপিরাইট মেনে চলতে পারবে", "Respect copyright when using other people's pictures and work"),
+      b("ক্যানভায় নকশার মূল নিয়ম মেনে পোস্টার বানাতে পারবে", "Make a poster in Canva that follows the basic design rules"),
+      b("এআই দিয়ে ছবি সম্পাদনার সুবিধা আর দায়িত্ব ব্যাখ্যা করতে পারবে", "Explain what AI image editing can do and the responsibility it carries"),
+      b("স্ক্রিন রেকর্ড করে টিউটোরিয়াল ভিডিও বানানোর ধাপ বলতে পারবে", "List the steps of making a tutorial video from a screen recording")
     ],
     summary: [
       b("লেখা, ছবি, শব্দ, ভিডিও আর অ্যানিমেশন একসাথে মিলিয়ে তথ্য উপস্থাপনকে মাল্টিমিডিয়া বলে।", "Multimedia combines text, pictures, sound, video and animation to present information."),
@@ -24,7 +28,10 @@
       b("রাস্টার ছবি বড় করলে খোপ খোপ হয়। ভেক্টর ছবি রেখা ও আকৃতির গাণিতিক বর্ণনা, তাই যত বড়ই করো ঝকঝকে থাকে।", "Raster images turn blocky when enlarged. Vector images describe lines and shapes mathematically, so they stay sharp at any size."),
       b("ছবি: JPG, PNG, GIF, SVG। শব্দ: MP3, WAV। ভিডিও: MP4।", "Images: JPG, PNG, GIF, SVG. Sound: MP3, WAV. Video: MP4."),
       b("অ্যানিমেশন হলো একটু একটু আলাদা অনেকগুলো ছবি দ্রুত পরপর দেখানো।", "Animation is many slightly different pictures shown quickly one after another."),
-      b("ইন্টারনেটে পাওয়া মানেই যেকোনোভাবে ব্যবহারের অনুমতি নয়। উন্মুক্ত লাইসেন্সের ছবি নাও বা নিজে তোলো, আর কৃতজ্ঞতা জানাও।", "Found online doesn't mean free to use. Use openly licensed pictures or your own, and give credit.")
+      b("ইন্টারনেটে পাওয়া মানেই যেকোনোভাবে ব্যবহারের অনুমতি নয়। উন্মুক্ত লাইসেন্সের ছবি নাও বা নিজে তোলো, আর কৃতজ্ঞতা জানাও।", "Found online doesn't mean free to use. Use openly licensed pictures or your own, and give credit."),
+      b("নকশার চার নিয়ম: বৈসাদৃশ্য, সারিবদ্ধতা, পুনরাবৃত্তি আর নৈকট্য; ক্যানভায় টেমপ্লেট দিয়ে সহজে এগুলো মানা যায়।", "Four design rules: contrast, alignment, repetition and proximity; Canva's templates make them easy to follow."),
+      b("এআই পটভূমি মোছে, ছবি বড় করে, জিনিস সরায় আর লেখা থেকে ছবি আঁকে; এআই-বদলানো ছবি জানিয়ে দিতে হয়, আর অন্যের মুখ অনুমতি ছাড়া বদলানো যায় না।", "AI removes backgrounds, upscales, removes objects and draws from text; AI-altered images should be labelled, and no one's face should be changed without permission."),
+      b("টিউটোরিয়াল ভিডিও: স্ক্রিপ্ট, রেকর্ড, কাটা, জুম-ক্যাপশন, এক্সপোর্ট।", "A tutorial video: script, record, cut, add zooms and captions, export.")
     ],
     teacher: {
       flow: [
@@ -33,6 +40,9 @@
         {m: 20, t: b("পিক্সেল ও রেজোলিউশন ল্যাব, তারপর রাস্টার বনাম ভেক্টর বাছাই খেলা।", "The pixel and resolution lab, then the raster vs vector sorting game.")},
         {m: 15, t: b("শব্দ, ভিডিও, ফাইলের আকার আর অ্যানিমেশন। চাইলে খাতার কোণে ফ্লিপবুক বানাতে দিন।", "Sound, video, file size and animation. Let students draw a flip book in a notebook corner if there's time.")},
         {m: 10, t: b("কপিরাইটের ঘটনা।", "The copyright situation.")},
+        {m: 12, t: b("ক্যানভা: প্রজেক্টরে একটা টেমপ্লেট থেকে স্কুলের অনুষ্ঠানের পোস্টার বানিয়ে দেখান, তারপর নকশার নিয়ম মেলানো।", "Canva: on the projector, make a poster for a school event from a template, then the design rules matching game.")},
+        {m: 10, t: b("এআই দিয়ে ছবি: চারটা কাজ দেখিয়ে স্কুল ম্যাগাজিনের ঘটনায় ভোট নিন; কোথায় সম্পাদনা শেষ আর প্রতারণা শুরু, আলোচনা করুন।", "AI images: show the four jobs, then vote on the magazine situation; discuss where editing ends and cheating begins.")},
+        {m: 8, t: b("ক্যামটেশিয়া বা ওবিএস দিয়ে স্ক্রিন রেকর্ডিং: ধাপ সাজানো, সম্ভব হলে এক মিনিটের রেকর্ডিং দেখান।", "Screen recording with Camtasia or OBS: the ordering game, and a one-minute recording demo if possible.")},
         {m: 15, t: b("বহুনির্বাচনি প্রশ্ন একসাথে, সৃজনশীল প্রশ্ন বাড়ির কাজ।", "MCQs together; the creative question as homework.")}
       ],
       discuss: [
@@ -193,8 +203,81 @@
         ],
         box: {t: b("নিজের লেখা, আঁকা, তোলা ছবি বা বানানো গানের ওপর অধিকারকে **কপিরাইট** বলে। তুমি নিজে যা বানাও, তার কপিরাইটও তোমার।", "The right over your own writing, drawings, photos or songs is called **copyright**. What you make is your copyright too.")}},
 
+      {id: "canva", type: "lesson", tag: b("ক্যানভা", "Canva"),
+        h: b("ক্যানভায় পোস্টার", "A poster in Canva"),
+        p: b("**ক্যানভা** (canva.com) ব্রাউজারে বা অ্যাপে চলা একটা গ্রাফিক ডিজাইনের সেবা। তৈরি টেমপ্লেট বেছে লেখা, ছবি আর আইকন বসিয়ে কয়েক মিনিটে পোস্টার, কার্ড, প্রেজেন্টেশন বা সোশ্যাল মিডিয়ার ছবি বানানো যায়। শিক্ষক আর স্কুলের শিক্ষার্থীদের জন্য এর শিক্ষা সংস্করণ বিনা মূল্যে।",
+          "**Canva** (canva.com) is a graphic design service that runs in a browser or app. Pick a ready template, add text, photos and icons, and in minutes you have a poster, card, presentation or social media image. Its education version is free for teachers and school students."),
+        terms: [
+          [b("বৈসাদৃশ্য", "Contrast"), b("হালকা পটভূমিতে গাঢ় লেখা, যাতে দূর থেকেও পড়া যায়।", "Dark text on a light background, so it reads from far away.")],
+          [b("সারিবদ্ধতা", "Alignment"), b("লেখা আর ছবি একই রেখা ধরে সাজানো, এলোমেলো না।", "Text and pictures lined up along the same edges, not scattered.")],
+          [b("পুনরাবৃত্তি", "Repetition"), b("পুরো নকশায় একই দুই-তিনটা রং আর ফন্ট বারবার।", "The same two or three colours and fonts used throughout.")],
+          [b("নৈকট্য", "Proximity"), b("সম্পর্কিত তথ্য কাছাকাছি, যেমন তারিখ-সময়-স্থান একসাথে।", "Related information kept close, like date, time and place together.")]
+        ],
+        box: {t: b("কাজ শেষে Share → Download চাপলে ছাপার জন্য PDF বা অনলাইনে দেওয়ার জন্য PNG নামানো যায়। অন্যের ছবি ব্যবহার করলে ক্যানভার নিজের লাইব্রেরি বা অনুমতি থাকা ছবি নাও।", "When you're done, Share → Download gives a PDF for printing or a PNG for posting online. If you use other people's photos, take them from Canva's own library or from sources that allow it.")}},
+
+      {id: "designMatch", type: "game", game: "match", tag: b("খেলা", "Game"),
+        h: b("নকশার নিয়ম: জোড়া মেলাও", "Design rules: match the pairs"),
+        how: b("প্রতিটা নিয়মের সাথে পোস্টারে তার ঠিক উদাহরণ মেলাও।", "Match each rule to the right example on a poster."),
+        pairs: [
+          [b("বৈসাদৃশ্য", "Contrast"), b("সাদা পটভূমিতে গাঢ় নীল শিরোনাম", "A dark blue title on a white background")],
+          [b("সারিবদ্ধতা", "Alignment"), b("সব লেখা বাঁ দিকের একই রেখা থেকে শুরু", "All text starts from the same left edge")],
+          [b("পুনরাবৃত্তি", "Repetition"), b("প্রতিটা হেডিং একই ফন্ট আর রঙে", "Every heading in the same font and colour")],
+          [b("নৈকট্য", "Proximity"), b("তারিখ, সময় আর স্থান এক জায়গায়", "Date, time and place in one spot")],
+          [b("ফাঁকা জায়গা", "White space"), b("চারপাশে খালি জায়গা রেখে লেখা না ঠাসা", "Room left around text instead of cramming it")]
+        ]},
+
+      {id: "aiImg", type: "lesson", tag: b("এআই দিয়ে ছবি", "Images with AI"),
+        h: b("এআই দিয়ে ছবি সম্পাদনা", "Editing images with AI"),
+        p: b("আগে যে কাজ করতে ঘণ্টার পর ঘণ্টা লাগত, এআই এখন সেকেন্ডে করে। তবে যত সহজ, তত দায়িত্ব।", "Jobs that once took hours, AI now does in seconds. But the easier it gets, the more responsibility comes with it."),
+        terms: [
+          [b("পটভূমি মোছা", "Background removal"), b("এক চাপে ছবির মানুষ বা জিনিস রেখে পেছনটা মুছে ফেলা।", "One tap keeps the person or object and removes the background.")],
+          [b("রেজোলিউশন বাড়ানো", "Upscaling"), b("ছোট বা ঝাপসা ছবি থেকে এআই আন্দাজ করে বড় আর পরিষ্কার ছবি বানায়।", "AI guesses the missing detail to make a small or blurry photo larger and sharper.")],
+          [b("অবাঞ্ছিত জিনিস মোছা", "Object removal"), b("ছবি থেকে বৈদ্যুতিক তার বা অচেনা মানুষ সরিয়ে ফাঁকা জায়গা ভরাট করা।", "Removing a power line or a stranger and filling in the gap.")],
+          [b("লেখা থেকে ছবি", "Text to image"), b("\"বর্ষায় গ্রামের নৌকা, জলরং\" লিখলে এআই নতুন ছবি এঁকে দেয়।", "Type \"a village boat in the monsoon, watercolour\" and AI draws a new picture.")]
+        ],
+        pts: [
+          b("এআই দিয়ে বানানো বা বড় করে বদলানো ছবি কোথাও দিলে লিখে দাও \"এআই দিয়ে তৈরি\"।", "If you share an image made or heavily changed with AI, say it was made with AI."),
+          b("অন্যের মুখ বা ছবি তার অনুমতি ছাড়া বদলাবে না, ছড়াবেও না।", "Don't alter or share someone else's face or photo without their permission."),
+          b("খবর বা প্রমাণ হিসেবে এআই-বদলানো ছবি দেওয়া প্রতারণা।", "Passing off an AI-altered photo as news or evidence is cheating.")
+        ]},
+
+      {id: "aiChoice", type: "choice", tag: b("কী করবে?", "What would you do?"),
+        h: b("স্কুল ম্যাগাজিনের ছবি", "The school magazine photo"),
+        p: b("স্কুল ম্যাগাজিনের প্রচ্ছদে বিজ্ঞান মেলার একটা ছবি যাবে। ছবিতে পেছনে একটা ময়লার ঝুড়ি দেখা যাচ্ছে, আর এক বন্ধুর চোখ বন্ধ। নিশাত বলল, এআই দিয়ে ঝুড়ি মুছে বন্ধুর খোলা চোখ বসিয়ে দেবে।", "A science fair photo is going on the school magazine cover. A rubbish bin shows in the background, and one friend has their eyes shut. Nishat says she'll use AI to remove the bin and put in open eyes."),
+        q: b("কোনটা ঠিক মনে হয়?", "Which seems right?"),
+        opts: [
+          {t: b("দুটোই করে দেওয়া, কেউ টের পাবে না", "Do both; nobody will notice"), s: 0,
+            res: b("ঝুড়ি সরানো সাধারণ সম্পাদনা, কিন্তু কারও মুখ বদলানো তার অনুমতি ছাড়া ঠিক না। কেউ টের না পেলেও কাজটা অসৎ।", "Removing the bin is ordinary editing, but changing someone's face without their permission isn't right. Even if no one notices, it's dishonest.")},
+          {t: b("ঝুড়ি মোছা যায়; চোখের জন্য বন্ধুকে জিজ্ঞেস করে আরেকটা ছবি বাছা বা নতুন তোলা ভালো", "Removing the bin is fine; for the eyes, ask the friend and pick or take another photo"), s: 2,
+            res: b("ঠিক। পটভূমির ছোট জিনিস সরানো সাধারণ ছবি সম্পাদনা। কিন্তু মানুষের চেহারা বদলানোর আগে তার মত নাও, আর সম্ভব হলে আসল ছবিই ব্যবহার করো।", "Right. Removing small background objects is normal photo editing. But ask before changing how a person looks, and use a real photo where you can.")},
+          {t: b("এআই ব্যবহারই করা যাবে না", "AI shouldn't be used at all"), s: 1,
+            res: b("এআই নিজে খারাপ না; প্রশ্ন হলো কীভাবে ব্যবহার করছ। সৎ আর অনুমতি নিয়ে করা সম্পাদনায় সমস্যা নেই।", "AI isn't bad in itself; what matters is how you use it. Honest edits made with permission are fine.")}
+        ]},
+
+      {id: "tutOrder", type: "order", tag: b("ধাপ মেলাও", "Put in order"),
+        h: b("স্ক্রিন রেকর্ড করে টিউটোরিয়াল ভিডিও", "A tutorial video from a screen recording"),
+        p: b("**ক্যামটেশিয়া** দিয়ে কম্পিউটারের পর্দা আর নিজের কণ্ঠ একসাথে রেকর্ড করে সম্পাদনা করা যায়। এটা কেনা সফটওয়্যার, চেষ্টা করার জন্য কিছুদিন বিনা মূল্যে চালানো যায়। বিনা মূল্যের বিকল্প **ওবিএস স্টুডিও** দিয়ে রেকর্ড করে অন্য সম্পাদকে কাটাছেঁড়া করা যায়। ধাপগুলো সাজাও।",
+          "**Camtasia** records the computer screen and your voice together and lets you edit them. It's paid software with a free trial. The free **OBS Studio** can record, and another editor can do the cutting. Put the steps in order."),
+        steps: [
+          b("কী দেখাবে আর বলবে, ছোট একটা স্ক্রিপ্ট লেখো", "Write a short script of what to show and say"),
+          b("পর্দা আর মাইক্রোফোন একসাথে রেকর্ড করো", "Record the screen and microphone together"),
+          b("ভুল আর অপ্রয়োজনীয় অংশ কেটে ফেলো", "Cut out mistakes and unneeded parts"),
+          b("জুম, তীরচিহ্ন আর ক্যাপশন যোগ করো", "Add zooms, arrows and captions"),
+          b("এমপি৪ হিসেবে এক্সপোর্ট করে শেয়ার করো", "Export as MP4 and share it")],
+        after: b("ভিডিও ছোট রাখো: একটা ভিডিওতে একটা কাজ। ক্যাপশন দিলে যারা শব্দ ছাড়া দেখে বা শুনতে পায় না, তারাও বুঝবে।", "Keep videos short: one task per video. Captions help people who watch without sound or can't hear."),
+        tnote: b("একজন শিক্ষার্থীকে দিয়ে ক্যানভায় কিছু বানানোর দুই মিনিটের টিউটোরিয়াল রেকর্ড করিয়ে ক্লাসে দেখাতে পারেন।", "You could have a student record a two-minute tutorial of making something in Canva and show it to the class.")},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("পোস্টারে তারিখ, সময় আর স্থান এক জায়গায় রাখা নকশার কোন নিয়ম?", "Keeping date, time and place together on a poster follows which design rule?"),
+            o: [b("বৈসাদৃশ্য", "Contrast"), b("নৈকট্য", "Proximity"), b("পুনরাবৃত্তি", "Repetition"), b("সারিবদ্ধতা", "Alignment")], a: 1,
+            why: b("সম্পর্কিত তথ্য কাছাকাছি রাখাই নৈকট্য।", "Keeping related information close is proximity.")},
+          {q: b("এআই দিয়ে বড় করে বদলানো ছবি শেয়ার করার সময় কী করা উচিত?", "What should you do when sharing an image heavily changed with AI?"),
+            o: [b("কাউকে না বলা", "Tell nobody"), b("এআই দিয়ে তৈরি বলে উল্লেখ করা", "Say it was made with AI"), b("আসল বলে দাবি করা", "Claim it's real"), b("রেজোলিউশন কমানো", "Lower the resolution")], a: 1,
+            why: b("সৎভাবে জানালে কেউ বিভ্রান্ত হয় না।", "Being open means no one is misled.")},
+          {q: b("কম্পিউটারের পর্দা রেকর্ড করে টিউটোরিয়াল বানাতে কোনটি ব্যবহার করা যায়?", "Which can be used to record the screen for a tutorial?"),
+            o: [b("ক্যামটেশিয়া", "Camtasia"), b("ক্যালকুলেটর", "Calculator"), b("নোটপ্যাড", "Notepad"), b("পেইন্ট", "Paint")], a: 0,
+            why: b("ক্যামটেশিয়া পর্দা আর কণ্ঠ একসাথে রেকর্ড করে।", "Camtasia records the screen and voice together.")},
           {q: b("নিচের কোনটি প্রেজেন্টেশন সফটওয়্যার?", "Which of these is presentation software?"),
             o: ["MS Excel", "Google Slides", "GIMP", "MS Access"], a: 1, why: b("Google Slides দিয়ে স্লাইড বানানো হয়।", "Google Slides makes slides.")},
           {q: b("ডিজিটাল ছবির ক্ষুদ্রতম একককে কী বলে?", "What is the smallest unit of a digital picture called?"),

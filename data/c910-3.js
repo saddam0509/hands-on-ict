@@ -1,11 +1,12 @@
 /* Class 9-10, Chapter 3: The internet and the web.
+   2027 additions (cloud computing, active and passive digital footprint, digital twin) built from news reports of the book's plan; check against the printed book once NCTB posts it.
    Original teaching text written for this site, following the chapter's learning outcomes. Not copied from the NCTB book. */
 (function () {
   function b(bn, en) { return {bn: bn, en: en}; }
   var I2 = [b("i ও ii", "i and ii"), b("i ও iii", "i and iii"), b("ii ও iii", "ii and iii"), b("i, ii ও iii", "i, ii and iii")];
 
   window.ICT.chapters["910-3"] = {
-    cls: "910", n: 3, mins: 80,
+    cls: "910", n: 3, mins: 105,
     title: b("ইন্টারনেট ও ওয়েব পরিচিতি", "The internet and the web"),
     blurb: b("একটা ভিডিও তোমার ফোনে কোন পথে আসে, ভুয়া ওয়েব ঠিকানা কীভাবে চেনো, কাকে বিশ্বাস করবে আর ৪০ জনকে ইমেইল পাঠাতে কেন BCC।", "The route a video takes to your phone, how to spot a fake web address, which source to trust, and why you BCC forty people."),
     outcomes: [
@@ -15,7 +16,10 @@
       b("ওয়েব ঠিকানার অংশগুলো চিনে ভুয়া ঠিকানা আলাদা করতে পারবে", "Read the parts of a web address and spot fake ones"),
       b("ঠিকভাবে তথ্য খুঁজে উৎস যাচাই করতে পারবে", "Search well and check sources"),
       b("ইমেইল লিখতে আর CC, BCC ঠিকমতো ব্যবহার করতে পারবে", "Write an email and use CC and BCC properly"),
-      b("সামাজিক মাধ্যমে নিজের তথ্য নিরাপদ রাখতে পারবে", "Keep personal information safe on social media")
+      b("সামাজিক মাধ্যমে নিজের তথ্য নিরাপদ রাখতে পারবে", "Keep personal information safe on social media"),
+      b("ক্লাউড কম্পিউটিং কী আর এর সুবিধা-অসুবিধা ব্যাখ্যা করতে পারবে", "Explain what cloud computing is, with its pros and cons"),
+      b("সক্রিয় আর নিষ্ক্রিয় ডিজিটাল ফুটপ্রিন্টের পার্থক্য করতে পারবে", "Tell an active digital footprint from a passive one"),
+      b("ডিজিটাল টুইনের ধারণা উদাহরণসহ বলতে পারবে", "Describe a digital twin with examples")
     ],
     summary: [
       b("ইন্টারনেট হলো সারা পৃথিবীর অসংখ্য নেটওয়ার্ক জুড়ে তৈরি বিশাল নেটওয়ার্ক। আমাদের যুক্ত করে ইন্টারনেট সেবাদাতা (ISP)।", "The internet is a huge network made of countless networks around the world. An internet service provider (ISP) connects us to it."),
@@ -23,7 +27,10 @@
       b("ওয়েব হলো ইন্টারনেটের একটা সেবা: ব্রাউজারে খোলা ওয়েবসাইটের জাল। ইমেইল, ভিডিও কলও ইন্টারনেটের সেবা।", "The web is one internet service: the mesh of websites you open in a browser. Email and video calls are other internet services."),
       b("ওয়েব ঠিকানায় প্রথম একক স্ল্যাশের (/) ঠিক আগের অংশটাই আসল ডোমেইন। ওটা দেখেই সাইট চেনো।", "In a web address, the part just before the first single slash (/) is the real domain. Judge the site by that."),
       b("তথ্য নেওয়ার আগে দেখো: কে লিখেছে, কবে লিখেছে, আর অন্য নির্ভরযোগ্য উৎসও একই কথা বলে কি না।", "Before trusting information, check who wrote it, when, and whether other reliable sources agree."),
-      b("অনেককে একসাথে ইমেইল করলে BCC ব্যবহার করো, যাতে একজনের ঠিকানা আরেকজন না দেখে।", "When emailing many people at once, use BCC so nobody sees anyone else's address.")
+      b("অনেককে একসাথে ইমেইল করলে BCC ব্যবহার করো, যাতে একজনের ঠিকানা আরেকজন না দেখে।", "When emailing many people at once, use BCC so nobody sees anyone else's address."),
+      b("ক্লাউড কম্পিউটিং মানে ইন্টারনেটের মাধ্যমে অন্যের সার্ভারে ফাইল রাখা আর সফটওয়্যার চালানো; এর তিন ধরন সফটওয়্যার, প্ল্যাটফর্ম আর অবকাঠামো সেবা।", "Cloud computing means keeping files and running software on someone else's servers over the internet; its three kinds are software, platform and infrastructure as a service."),
+      b("নিজে পোস্ট করা সক্রিয় ফুটপ্রিন্ট; অ্যাপ বা ওয়েবসাইট অজান্তে যা জমা রাখে তা নিষ্ক্রিয় ফুটপ্রিন্ট।", "What you post yourself is an active footprint; what apps and websites collect without your noticing is a passive one."),
+      b("ডিজিটাল টুইন হলো সেন্সরের তথ্যে হালনাগাদ থাকা আসল জিনিসের ডিজিটাল নকল, যার ওপর ঝুঁকি ছাড়া পরীক্ষা চালানো যায়।", "A digital twin is a digital copy of a real thing, kept up to date by sensor data, that can be tested without risk.")
     ],
     teacher: {
       flow: [
@@ -32,7 +39,10 @@
         {m: 15, t: b("ওয়েব ঠিকানার অংশ, তারপর আসল-ভুয়া ঠিকানা বাছাই। বোর্ডে একটা ঠিকানা লিখে ডান থেকে পড়ে দেখান।", "Parts of a web address, then the real-or-fake sort. Write an address on the board and read the domain from the right.")},
         {m: 10, t: b("ভালোভাবে খোঁজার কৌশল।", "Search techniques.")},
         {m: 15, t: b("ইমেইল, BCC-এর ঘটনা, সামাজিক মাধ্যম আর ডিজিটাল ছাপ।", "Email, the BCC situation, social media and digital footprints.")},
-        {m: 20, t: b("বহুনির্বাচনি প্রশ্ন একসাথে, সৃজনশীল প্রশ্ন বাড়ির কাজ।", "MCQs together; the creative question as homework.")}
+        {m: 12, t: b("ক্লাউড কম্পিউটিং: শিক্ষার্থীদের জিজ্ঞেস করুন ফোন হারালে কোন জিনিস থেকে যায়। তারপর তিন ধরনের সেবা আর ক্লাউড বাছাই খেলা।", "Cloud computing: ask what survives if a phone is lost. Then the three service types and the cloud sorting game.")},
+        {m: 8, t: b("ডিজিটাল ফুটপ্রিন্ট: প্রত্যেকে নিজের নাম লিখে খুঁজলে কী আসতে পারে, ভেবে দেখুক। তারপর বাছাই খেলা।", "Digital footprint: each student thinks about what a search of their name might show. Then the sorting game.")},
+        {m: 10, t: b("ডিজিটাল টুইন: কারখানা, শহর, বন্যা আর চিকিৎসার উদাহরণ, তারপর রেস।", "Digital twins: factory, city, flood and medicine examples, then the race.")},
+        {m: 15, t: b("বহুনির্বাচনি প্রশ্ন একসাথে, সৃজনশীল প্রশ্ন বাড়ির কাজ।", "MCQs together; the creative question as homework.")}
       ],
       discuss: [
         b("তোমার বাসায় ইন্টারনেট কীভাবে আসে? ব্রডব্যান্ড, মোবাইল ডেটা, নাকি অন্য কিছু?", "How does the internet reach your home? Broadband, mobile data or something else?"),
@@ -186,8 +196,83 @@
           {t: b("বইমেলায় কেনা প্রিয় বইয়ের রিভিউ", "A review of a favourite book from the book fair"), b: 0}
         ]},
 
+      {id: "cloud", type: "lesson", tag: b("ক্লাউড কম্পিউটিং", "Cloud computing"),
+        h: b("মেঘে রাখা ফাইল আসলে কোথায়?", "Where do files in the cloud really live?"),
+        p: b("ফোন হারালেও গুগল ড্রাইভের ছবি বা জিমেইলের চিঠি হারায় না। কারণ সেগুলো আছে দূরের বড় বড় **ডেটা সেন্টারের সার্ভারে**। ইন্টারনেটের মাধ্যমে অন্যের সার্ভারে ফাইল রাখা, সফটওয়্যার চালানো বা হিসাব করানোকে বলে **ক্লাউড কম্পিউটিং**। যতটুকু লাগে ততটুকু ব্যবহার, অনেক সময় যতটুকু ব্যবহার ততটুকু খরচ।",
+          "If you lose your phone, your Google Drive photos and Gmail letters aren't lost. They live on **servers in big data centres** far away. Keeping files, running software or doing calculations on someone else's servers over the internet is **cloud computing**. You use as much as you need, and often pay only for what you use."),
+        terms: [
+          [b("সফটওয়্যার সেবা (SaaS)", "Software as a service (SaaS)"), b("পুরো সফটওয়্যার ব্রাউজারে বা অ্যাপে চলে, ইনস্টল লাগে না। যেমন জিমেইল, গুগল ডকস।", "The whole program runs in a browser or app, nothing to install. Like Gmail or Google Docs.")],
+          [b("প্ল্যাটফর্ম সেবা (PaaS)", "Platform as a service (PaaS)"), b("প্রোগ্রামাররা নিজের অ্যাপ বানিয়ে চালানোর জায়গা ভাড়া নেন।", "Programmers rent a place to build and run their own apps.")],
+          [b("অবকাঠামো সেবা (IaaS)", "Infrastructure as a service (IaaS)"), b("সার্ভার, স্টোরেজ আর নেটওয়ার্ক ভাড়া নেওয়া, যেন নিজের কম্পিউটার কেনা না লাগে।", "Renting servers, storage and networks instead of buying your own machines.")]
+        ],
+        pts: [
+          b("**সুবিধা:** যেকোনো যন্ত্র থেকে ব্যবহার, ফাইল একসাথে কয়েকজন মিলে এডিট, যন্ত্র নষ্ট হলেও তথ্য থাকে।", "**Pros:** use from any device, several people edit one file together, data survives if a device breaks."),
+          b("**অসুবিধা:** ইন্টারনেট ছাড়া চলে না, আর তথ্য অন্যের সার্ভারে থাকে, তাই শক্ত পাসওয়ার্ড আর সাবধানে শেয়ার করা জরুরি।", "**Cons:** it needs the internet, and your data sits on someone else's servers, so strong passwords and careful sharing matter.")
+        ]},
+
+      {id: "cloudSort", type: "sort", tag: b("বাছাই খেলা", "Sorting game"),
+        h: b("ক্লাউডে, নাকি নিজের যন্ত্রে?", "In the cloud, or on your own device?"),
+        buckets: [b("ক্লাউডে", "In the cloud"), b("নিজের যন্ত্রে", "On your own device")],
+        items: [
+          {t: b("গুগল ড্রাইভে রাখা অ্যাসাইনমেন্ট", "An assignment saved in Google Drive"), b: 0},
+          {t: b("জিমেইলের ইনবক্স", "A Gmail inbox"), b: 0},
+          {t: b("ইউটিউবে আপলোড করা ভিডিও", "A video uploaded to YouTube"), b: 0},
+          {t: b("কয়েকজন মিলে একসাথে লেখা গুগল ডক", "A Google Doc several people write together"), b: 0},
+          {t: b("পেনড্রাইভে রাখা ছবি", "Photos on a pen drive"), b: 1},
+          {t: b("ইন্টারনেট ছাড়া চলা ক্যালকুলেটর অ্যাপ", "A calculator app that works offline"), b: 1},
+          {t: b("কম্পিউটারের ডেস্কটপে সেভ করা ফাইল", "A file saved on the computer's desktop"), b: 1}
+        ]},
+
+      {id: "footSort", type: "sort", tag: b("বাছাই খেলা", "Sorting game"),
+        h: b("ডিজিটাল ফুটপ্রিন্ট: নিজে রাখা, নাকি অজান্তে?", "Digital footprint: left on purpose, or without knowing?"),
+        p: b("নিজে পোস্ট, কমেন্ট বা লাইক করলে তা **সক্রিয় ফুটপ্রিন্ট**। আর ওয়েবসাইট বা অ্যাপ তোমার না জেনেই যা জমা রাখে (কোথায় ছিলে, কী খুঁজলে, কতক্ষণ দেখলে), তা **নিষ্ক্রিয় ফুটপ্রিন্ট**। ভর্তি বা চাকরির সময় অনেকে প্রার্থীর নাম লিখে অনলাইনে খোঁজে।",
+          "What you post, comment on or like yourself is your **active footprint**. What websites and apps collect without you noticing (where you were, what you searched, how long you watched) is your **passive footprint**. Colleges and employers often search a candidate's name online."),
+        buckets: [b("সক্রিয়", "Active"), b("নিষ্ক্রিয়", "Passive")],
+        items: [
+          {t: b("ফেসবুকে নিজের ছবি পোস্ট", "Posting your photo on Facebook"), b: 0},
+          {t: b("ইউটিউব ভিডিওতে কমেন্ট", "Commenting on a YouTube video"), b: 0},
+          {t: b("অনলাইন ফর্মে নিজের ঠিকানা লেখা", "Typing your address into an online form"), b: 0},
+          {t: b("ফোনের লোকেশন হিস্টোরি", "Your phone's location history"), b: 1},
+          {t: b("কোন ভিডিও কতক্ষণ দেখলে, তার হিসাব", "A record of how long you watched each video"), b: 1},
+          {t: b("খোঁজার শব্দ দেখে আসা বিজ্ঞাপন", "Adverts based on what you searched"), b: 1}
+        ]},
+
+      {id: "twin", type: "lesson", tag: b("ডিজিটাল টুইন", "Digital twin"),
+        h: b("কম্পিউটারে আসল জিনিসের যমজ", "A real thing's twin in the computer"),
+        p: b("**ডিজিটাল টুইন** হলো কোনো আসল যন্ত্র, ভবন, শহর বা এমনকি মানুষের শরীরের অঙ্গের হুবহু ডিজিটাল নকল, যা সেন্সরের তথ্যে প্রতি মুহূর্তে হালনাগাদ হয়। আসল জিনিসে ঝুঁকি না নিয়ে যমজটার ওপর পরীক্ষা চালানো যায়।",
+          "A **digital twin** is an exact digital copy of a real machine, building, city or even a body organ, kept up to date every moment by sensor data. You can run tests on the twin without risking the real thing."),
+        terms: [
+          [b("কারখানা", "Factory"), b("মেশিনের কাঁপুনি আর তাপমাত্রা দেখে যমজটা আগেই জানায় কবে যন্ত্রাংশ বদলাতে হবে।", "From a machine's vibration and temperature, the twin warns in advance when a part needs replacing.")],
+          [b("শহর", "City"), b("রাস্তা আর সিগন্যালের যমজে আগে দেখা যায় নতুন ফ্লাইওভার যানজট কমাবে কি না।", "A twin of roads and signals shows beforehand whether a new flyover will ease traffic.")],
+          [b("নদী ও বন্যা", "Rivers and floods"), b("পানির উচ্চতা আর বৃষ্টির তথ্যে যমজটা আগাম বলে কোন এলাকা ডুবতে পারে।", "From water levels and rainfall, the twin predicts which areas may flood.")],
+          [b("চিকিৎসা", "Medicine"), b("রোগীর হৃৎপিণ্ডের যমজে ডাক্তার আগে দেখে নেন কোন চিকিৎসা কাজ করবে।", "With a twin of a patient's heart, doctors can see first which treatment will work.")]
+        ],
+        box: {t: b("ডিজিটাল টুইন চলে আগে শেখা অনেক কিছুর ওপর: সেন্সর আর আইওটি তথ্য পাঠায়, ক্লাউডে তা জমা থাকে, আর এআই তা থেকে আগাম বলে দেয়।", "A digital twin depends on much you've learned already: sensors and IoT send the data, the cloud stores it, and AI makes predictions from it.")}},
+
+      {id: "cloudRace", type: "game", game: "race", secs: 12, tag: b("খেলা", "Game"),
+        h: b("ক্লাউড আর যমজের রেস", "Cloud and twin race"),
+        how: b("প্রতিটা কথা পড়ে তাড়াতাড়ি বলো ঠিক না ভুল। তিনটা হার্ট আছে।", "Read each statement and say quickly whether it's true or false. You have three hearts."),
+        qs: [
+          {t: b("ক্লাউডের ফাইল আসলে ডেটা সেন্টারের সার্ভারে থাকে।", "Cloud files really live on servers in data centres."), a: true},
+          {t: b("ক্লাউড ইন্টারনেট ছাড়াও পুরোপুরি চলে।", "The cloud works fully without the internet."), a: false, why: b("ক্লাউড ব্যবহার করতে ইন্টারনেট লাগে।", "You need the internet to use it.")},
+          {t: b("গুগল ডকস একটা সফটওয়্যার সেবা (SaaS)।", "Google Docs is software as a service (SaaS)."), a: true},
+          {t: b("মুছে ফেলা পোস্ট আর কেউ কখনো দেখতে পায় না।", "Nobody can ever see a deleted post."), a: false, why: b("আগেই কেউ স্ক্রিনশট নিয়ে রাখতে পারে।", "Someone may already have a screenshot.")},
+          {t: b("লোকেশন হিস্টোরি নিষ্ক্রিয় ডিজিটাল ফুটপ্রিন্ট।", "Location history is a passive digital footprint."), a: true},
+          {t: b("ডিজিটাল টুইন সেন্সরের তথ্যে হালনাগাদ থাকে।", "A digital twin is kept up to date by sensor data."), a: true},
+          {t: b("ডিজিটাল টুইন বানালে আসল মেশিন আর লাগে না।", "Once you have a digital twin, you don't need the real machine."), a: false, why: b("যমজ আসলটার ওপর নজর রাখে আর পরীক্ষা সহজ করে।", "The twin watches the real one and makes testing easier.")}
+        ]},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("গুগল ড্রাইভে ফাইল রাখা কোন প্রযুক্তির উদাহরণ?", "Keeping files in Google Drive is an example of which technology?"),
+            o: [b("ক্লাউড কম্পিউটিং", "Cloud computing"), b("ন্যানোপ্রযুক্তি", "Nanotechnology"), b("ভার্চুয়াল রিয়েলিটি", "Virtual reality"), b("রোবটিক্স", "Robotics")], a: 0,
+            why: b("ফাইল ইন্টারনেটের মাধ্যমে অন্যের সার্ভারে থাকে।", "The files live on someone else's servers over the internet.")},
+          {q: b("সেন্সরের তথ্যে হালনাগাদ থাকা আসল যন্ত্রের ডিজিটাল নকলকে কী বলে?", "What is a digital copy of a real machine, kept up to date by sensors, called?"),
+            o: [b("ডিজিটাল ফুটপ্রিন্ট", "Digital footprint"), b("ডিজিটাল টুইন", "Digital twin"), b("ডিজিটাল সিগনেচার", "Digital signature"), b("ডিজিটাল ক্লাস", "Digital class")], a: 1,
+            why: b("টুইন মানে যমজ।", "Twin, as in identical twin.")},
+          {q: b("নিচের কোনটি নিষ্ক্রিয় ডিজিটাল ফুটপ্রিন্ট?", "Which of these is a passive digital footprint?"),
+            o: [b("নিজের পোস্ট", "Your own post"), b("কমেন্ট", "A comment"), b("অ্যাপের জমা রাখা লোকেশন", "Location stored by an app"), b("আপলোড করা ভিডিও", "An uploaded video")], a: 2,
+            why: b("এটা তোমার না জেনেই জমা হয়।", "It's collected without you noticing.")},
           {q: b("ISP-এর পূর্ণরূপ কী?", "What does ISP stand for?"),
             o: ["Internet Service Provider", "Internal System Program", "Internet Speed Protocol", "Information Service Point"], a: 0,
             why: b("ইন্টারনেট সেবাদাতা প্রতিষ্ঠান।", "The company that provides internet service.")},

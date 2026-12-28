@@ -1,11 +1,12 @@
 /* Class 9-10, Chapter 1: ICT and our Bangladesh.
+   2027 additions (fourth industrial revolution, VR, AR, nanotechnology) built from news reports of the book's plan; check against the printed book once NCTB posts it.
    Original teaching text written for this site, following the chapter's learning outcomes. Not copied from the NCTB book. */
 (function () {
   function b(bn, en) { return {bn: bn, en: en}; }
   var I2 = [b("i ও ii", "i and ii"), b("i ও iii", "i and iii"), b("ii ও iii", "ii and iii"), b("i, ii ও iii", "i, ii and iii")];
 
   window.ICT.chapters["910-1"] = {
-    cls: "910", n: 1, mins: 80,
+    cls: "910", n: 1, mins: 90,
     title: b("তথ্য ও যোগাযোগ প্রযুক্তি ও আমাদের বাংলাদেশ", "ICT and our Bangladesh"),
     blurb: b("দাদুর জমির কাগজ, বাবার টমেটোর দাম, অর্ধেক দামের ফোনের ফাঁদ আর ঘরে বসে আয়ের আসল-নকল। দেখো, আইসিটি কীভাবে দেশ বদলাচ্ছে।", "Grandpa's land papers, Dad's tomato price, the half-price phone trap and real versus fake online work. See how ICT is changing the country."),
     outcomes: [
@@ -14,7 +15,9 @@
       b("শিক্ষা, স্বাস্থ্য আর কৃষিতে আইসিটির ব্যবহারের উদাহরণ দিতে পারবে", "Give examples of ICT in education, health and farming"),
       b("ই-কমার্স আর মোবাইল আর্থিক সেবা নিরাপদে ব্যবহারের নিয়ম বলতে পারবে", "Say how to use e-commerce and mobile money safely"),
       b("আইসিটিতে কাজের সুযোগ আর প্রতারণার ফাঁদ আলাদা করতে পারবে", "Tell real ICT work opportunities apart from scams"),
-      b("ডিজিটাল বৈষম্য কী, আর তা কমাতে কী করা যায়, বলতে পারবে", "Say what the digital divide is and how to narrow it")
+      b("ডিজিটাল বৈষম্য কী, আর তা কমাতে কী করা যায়, বলতে পারবে", "Say what the digital divide is and how to narrow it"),
+      b("চার শিল্পবিপ্লবের মূল প্রযুক্তি ক্রম অনুযায়ী বলতে পারবে", "Name the key technology of each of the four industrial revolutions in order"),
+      b("ভার্চুয়াল রিয়েলিটি, অগমেন্টেড রিয়েলিটি আর ন্যানোপ্রযুক্তির ব্যবহার উদাহরণসহ বলতে পারবে", "Give examples of how virtual reality, augmented reality and nanotechnology are used")
     ],
     summary: [
       b("আইসিটি মানে তথ্য তৈরি, রাখা, খোঁজা আর অন্যের কাছে পাঠানোর সব প্রযুক্তি: কম্পিউটার, মোবাইল, ইন্টারনেট, রেডিও-টিভি সবই।", "ICT means every technology for creating, storing, finding and sending information: computers, phones, the internet, radio and TV."),
@@ -22,7 +25,8 @@
       b("শিক্ষায় অনলাইন ক্লাস ও ডিজিটাল কনটেন্ট, স্বাস্থ্যে টেলিমেডিসিন, কৃষিতে আবহাওয়া আর বাজারদরের খবর।", "Online classes and digital content in education, telemedicine in health, weather and market prices in farming."),
       b("অনলাইনে কেনাকাটায় অগ্রিম টাকা চাওয়া, অস্বাভাবিক কম দাম আর তাড়াহুড়ো, এই তিনটি সতর্ক হওয়ার চিহ্ন।", "When shopping online, advance payment, an unusually low price and pressure to hurry are three warning signs."),
       b("আসল কাজে দক্ষতা লাগে, আর টাকা কাজ শেষে আসে। কাজ পেতে আগে টাকা দিতে বললে সেটা ফাঁদ।", "Real work needs a skill, and the money comes after the work. If you must pay first to get work, it's a trap."),
-      b("সবাই সমানভাবে প্রযুক্তি পায় না। বাংলা কনটেন্ট, সহজ যন্ত্র আর প্রশিক্ষণ এই ফারাক কমায়।", "Not everyone gets technology equally. Bangla content, easy devices and training narrow the gap.")
+      b("সবাই সমানভাবে প্রযুক্তি পায় না। বাংলা কনটেন্ট, সহজ যন্ত্র আর প্রশিক্ষণ এই ফারাক কমায়।", "Not everyone gets technology equally. Bangla content, easy devices and training narrow the gap."),
+      b("প্রথম শিল্পবিপ্লব বাষ্পে, দ্বিতীয়টি বিদ্যুতে, তৃতীয়টি কম্পিউটার আর ইন্টারনেটে; চতুর্থটি চলছে এআই, আইওটি, রোবটিক্স, ভিআর আর ন্যানোপ্রযুক্তি নিয়ে।", "The first industrial revolution ran on steam, the second on electricity, the third on computers and the internet; the fourth is happening now with AI, IoT, robotics, VR and nanotechnology.")
     ],
     teacher: {
       flow: [
@@ -31,7 +35,8 @@
         {m: 15, t: b("শিক্ষা, স্বাস্থ্য, কৃষি: পাঠ, বাছাই খেলা আর টমেটোর দামের ঘটনা।", "Education, health, farming: the lesson, the sorting game and the tomato-price situation.")},
         {m: 15, t: b("ই-কমার্স, অর্ধেক দামের ফোনের ফাঁদ, তারপর কাজের সুযোগ আর আসল-নকল বাছাই।", "E-commerce, the half-price phone trap, then work opportunities and the real-or-scam sort.")},
         {m: 10, t: b("ডিজিটাল বৈষম্য আর ভবিষ্যতের প্রযুক্তি নিয়ে আলোচনা।", "Discuss the digital divide and future technology.")},
-        {m: 20, t: b("বহুনির্বাচনি প্রশ্ন একসাথে, সৃজনশীল প্রশ্ন বাড়ির কাজ।", "MCQs together; the creative question as homework.")}
+        {m: 15, t: b("চতুর্থ শিল্পবিপ্লব: চার বিপ্লবের ছক বোর্ডে, তারপর ক্রম সাজানো আর নতুন প্রযুক্তির জোড়া মেলানো। কারও ফোনে এআর অ্যাপ থাকলে প্রজেক্টরে দেখান।", "The fourth industrial revolution: the table of four revolutions on the board, then the ordering game and the new-technology matching game. If a phone has an AR app, show it on the projector.")},
+        {m: 15, t: b("বহুনির্বাচনি প্রশ্ন একসাথে, সৃজনশীল প্রশ্ন বাড়ির কাজ।", "MCQs together; the creative question as homework.")}
       ],
       discuss: [
         b("তোমার পরিবার গত এক মাসে কোন কোন কাজ মোবাইল বা ইন্টারনেটে করেছে, যা দশ বছর আগে করতে বাইরে যেতে হতো?", "In the last month, what has your family done by phone or internet that ten years ago meant going out?"),
@@ -208,8 +213,53 @@
         ],
         box: {t: b("নতুন প্রযুক্তি কিছু পুরোনো কাজ কমায়, আবার নতুন কাজ তৈরি করে। যে শিখতে থাকে, সে পিছিয়ে পড়ে না।", "New technology removes some old jobs and creates new ones. Whoever keeps learning doesn't fall behind.")}},
 
+      {id: "fourIR", type: "lesson", tag: b("চতুর্থ শিল্পবিপ্লব", "The fourth industrial revolution"),
+        h: b("চার শিল্পবিপ্লবের গল্প", "The story of four industrial revolutions"),
+        p: b("যখন নতুন কোনো প্রযুক্তি মানুষের কাজ, কারখানা আর জীবনযাপন একসাথে বদলে দেয়, তাকে বলে **শিল্পবিপ্লব**। এখন পর্যন্ত এমন চারটা বড় ঢেউ এসেছে। চতুর্থটা চলছে এখনই, আর এর কেন্দ্রে আছে যন্ত্রের বুদ্ধি আর সবকিছুর ইন্টারনেটে যুক্ত হওয়া।",
+          "When a new technology changes work, factories and daily life all at once, we call it an **industrial revolution**. There have been four big waves so far. The fourth is happening now, and at its heart are machines that can think and everything joining the internet."),
+        mock: {type: "table", cols: [b("বিপ্লব", "Revolution"), b("কখন", "When"), b("মূল প্রযুক্তি", "Key technology")], rows: [
+          [b("প্রথম", "First"), b("আঠারো শতকের শেষভাগ", "Late 1700s"), b("বাষ্পীয় ইঞ্জিন, যন্ত্রে কাপড় বোনা", "Steam engines, machine weaving")],
+          [b("দ্বিতীয়", "Second"), b("উনিশ শতকের শেষভাগ", "Late 1800s"), b("বিদ্যুৎ, কারখানায় একসাথে অনেক পণ্য তৈরি", "Electricity, mass production")],
+          [b("তৃতীয়", "Third"), b("বিশ শতকের দ্বিতীয়ার্ধ", "Late 1900s"), b("কম্পিউটার, ইন্টারনেট, স্বয়ংক্রিয় যন্ত্র", "Computers, the internet, automation")],
+          [b("চতুর্থ", "Fourth"), b("এখন", "Now"), b("এআই, আইওটি, রোবটিক্স, ভার্চুয়াল রিয়েলিটি, ন্যানোপ্রযুক্তি", "AI, IoT, robotics, virtual reality, nanotechnology")]]},
+        terms: [
+          [b("ভার্চুয়াল রিয়েলিটি (VR)", "Virtual reality (VR)"), b("বিশেষ চশমা বা হেডসেট পরলে কম্পিউটারে তৈরি একটা পুরো জগৎ চারপাশে দেখা যায়, যেমন ঘরে বসে সুন্দরবনে হাঁটা।", "With a special headset you see a whole computer-made world around you, like walking through the Sundarbans from home.")],
+          [b("অগমেন্টেড রিয়েলিটি (AR)", "Augmented reality (AR)"), b("আসল দৃশ্যের ওপর কম্পিউটারের ছবি বসে যায়, যেমন ফোনের ক্যামেরায় টেবিলের ওপর নতুন সোফা কেমন লাগবে দেখা।", "Computer images appear on top of the real view, like seeing through your phone camera how a new sofa would look in the room.")],
+          [b("ন্যানোপ্রযুক্তি", "Nanotechnology"), b("পরমাণু আর অণুর মাপের অতি ক্ষুদ্র জিনিস নিয়ে কাজ। এক ন্যানোমিটার হলো এক মিটারের একশো কোটি ভাগের এক ভাগ। এর ফলে ফোনের চিপ ছোট আর শক্তিশালী হচ্ছে।", "Working with things as small as atoms and molecules. A nanometre is a billionth of a metre. It is why phone chips keep getting smaller and more powerful.")],
+          [b("বিগ ডেটা", "Big data"), b("এত বিশাল তথ্য যে সাধারণভাবে হিসাব করা যায় না; এআই এর থেকে ধরন খুঁজে বের করে, যেমন কোন এলাকায় ডেঙ্গু বাড়ছে।", "Data so huge that ordinary tools can't handle it; AI finds patterns in it, like where dengue is rising.")]
+        ],
+        box: {t: b("চতুর্থ শিল্পবিপ্লবে কিছু একঘেয়ে কাজ যন্ত্র নিয়ে নেবে, আবার ডেটা বিশ্লেষণ, রোবট চালানো বা অ্যাপ বানানোর মতো নতুন কাজ তৈরি হবে। তাই সবচেয়ে জরুরি দক্ষতা হলো নতুন জিনিস শিখতে থাকা।", "In the fourth industrial revolution machines will take over some repetitive jobs, while new ones appear, like analysing data, running robots or building apps. So the most important skill is to keep learning.")}},
+
+      {id: "irOrder", type: "order", tag: b("ধাপ মেলাও", "Put in order"),
+        h: b("কোন বিপ্লব কখন? আগে থেকে পরে সাজাও", "Which revolution came when? Put them in order"),
+        steps: [
+          b("বাষ্পীয় ইঞ্জিনে রেল আর তাঁত চলল", "Steam engines ran railways and looms"),
+          b("বিদ্যুতে কারখানায় একসাথে অনেক পণ্য তৈরি হলো", "Electricity let factories make goods in bulk"),
+          b("কম্পিউটার আর ইন্টারনেট এলো, যন্ত্র স্বয়ংক্রিয় হলো", "Computers and the internet arrived, and machines became automatic"),
+          b("এআই, আইওটি আর রোবট মিলে যন্ত্র নিজে সিদ্ধান্ত নিতে শিখছে", "AI, IoT and robots together let machines make decisions")],
+        after: b("প্রতিটা বিপ্লব আগেরটার ওপর দাঁড়িয়ে। বিদ্যুৎ না থাকলে কম্পিউটার হতো না, আর ইন্টারনেট না থাকলে আইওটি হতো না।", "Each revolution stands on the one before. Without electricity there'd be no computers, and without the internet no IoT.")},
+
+      {id: "vrMatch", type: "game", game: "match", tag: b("খেলা", "Game"),
+        h: b("নতুন প্রযুক্তি: জোড়া মেলাও", "New technology: match the pairs"),
+        how: b("প্রতিটা প্রযুক্তির সাথে তার ঠিক ব্যবহার মেলাও।", "Match each technology to the right use."),
+        pairs: [
+          [b("ভার্চুয়াল রিয়েলিটি", "Virtual reality"), b("হেডসেট পরে মেডিকেল ছাত্রের অস্ত্রোপচার অনুশীলন", "A medical student practising surgery in a headset")],
+          [b("অগমেন্টেড রিয়েলিটি", "Augmented reality"), b("ফোনের ক্যামেরায় বইয়ের হৃৎপিণ্ডের ছবি ত্রিমাত্রিক হয়ে ওঠা", "A heart in a textbook turning 3D through a phone camera")],
+          [b("ন্যানোপ্রযুক্তি", "Nanotechnology"), b("দাগ না লাগা কাপড় আর আরও ছোট চিপ", "Stain-proof cloth and ever smaller chips")],
+          [b("থ্রিডি প্রিন্টিং", "3D printing"), b("নকশা থেকে স্তরে স্তরে কৃত্রিম হাত তৈরি", "Building an artificial hand layer by layer from a design")],
+          [b("বিগ ডেটা", "Big data"), b("লাখো রোগীর তথ্য থেকে রোগ ছড়ানোর ধরন বোঝা", "Spotting how a disease spreads from millions of patient records")],
+          [b("রোবটিক্স", "Robotics"), b("পোশাক কারখানায় একই কাটাই হাজারবার নিখুঁতভাবে করা", "Making the same cut a thousand times in a garment factory")]
+        ],
+        tnote: b("খেলার পর প্রশ্ন: তোমার এলাকায় কোন কাজে এই প্রযুক্তিগুলোর একটা সবচেয়ে কাজে লাগবে? প্রতিটা দল একটা উদাহরণ বলবে।", "After the game ask: in your area, where would one of these technologies help most? Each group gives one example.")},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("চতুর্থ শিল্পবিপ্লবের মূল প্রযুক্তি কোনটি?", "Which is a key technology of the fourth industrial revolution?"),
+            o: [b("বাষ্পীয় ইঞ্জিন", "Steam engine"), b("কৃত্রিম বুদ্ধিমত্তা", "Artificial intelligence"), b("টেলিগ্রাফ", "Telegraph"), b("ছাপাখানা", "Printing press")], a: 1,
+            why: b("এআই, আইওটি আর রোবটিক্স চতুর্থ শিল্পবিপ্লবের কেন্দ্রে।", "AI, IoT and robotics are at the heart of the fourth revolution.")},
+          {q: b("ফোনের ক্যামেরায় আসল ঘরের ওপর কম্পিউটারের ছবি দেখা কোন প্রযুক্তি?", "Seeing computer images on a real room through a phone camera is which technology?"),
+            o: [b("ভার্চুয়াল রিয়েলিটি", "Virtual reality"), b("ন্যানোপ্রযুক্তি", "Nanotechnology"), b("অগমেন্টেড রিয়েলিটি", "Augmented reality"), b("ক্লাউড", "Cloud")], a: 2,
+            why: b("অগমেন্টেড মানে বাড়ানো; আসল দৃশ্যের সাথে বাড়তি ছবি যোগ হয়।", "Augmented means added to: extra images join the real view.")},
           {q: b("সরকারি সেবা ইন্টারনেটের মাধ্যমে মানুষের কাছে পৌঁছে দেওয়াকে কী বলে?", "What is delivering government services to people through the internet called?"),
             o: [b("ই-কমার্স", "E-commerce"), b("ই-গভর্ন্যান্স", "E-governance"), b("টেলিমেডিসিন", "Telemedicine"), b("আউটসোর্সিং", "Outsourcing")], a: 1,
             why: b("গভর্ন্যান্স মানে শাসন বা সরকার পরিচালনা।", "Governance means running government.")},

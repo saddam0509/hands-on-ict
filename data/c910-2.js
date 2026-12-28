@@ -1,11 +1,12 @@
 /* Class 9-10, Chapter 2: Computer care and cyber security.
+   2027 additions (phishing and hacking, online gambling, media literacy and deepfakes, cyber law) built from news reports of the book's plan; the law is kept general until the book names it. Check against the printed book once NCTB posts it.
    Original teaching text written for this site, following the chapter's learning outcomes. Not copied from the NCTB book. */
 (function () {
   function b(bn, en) { return {bn: bn, en: en}; }
   var I2 = [b("i ও ii", "i and ii"), b("i ও iii", "i and iii"), b("ii ও iii", "ii and iii"), b("i, ii ও iii", "i, ii and iii")];
 
   window.ICT.chapters["910-2"] = {
-    cls: "910", n: 2, mins: 80,
+    cls: "910", n: 2, mins: 112,
     title: b("কম্পিউটার রক্ষণাবেক্ষণ ও সাইবার নিরাপত্তা", "Computer care and cyber security"),
     blurb: b("ভুয়া ভাইরাস সতর্কতা, প্রতারণার এসএমএস, পাসওয়ার্ড ল্যাব, সমস্যা খোঁজার খেলা আর পাইরেসির আসল দাম।", "Fake virus alerts, scam texts, a password lab, a troubleshooting game and the real cost of piracy."),
     outcomes: [
@@ -15,7 +16,10 @@
       b("সাইবার ঝুঁকি চিনতে এবং আক্রান্ত হলে কী করতে হয় বলতে পারবে", "Recognise cyber risks and say what to do if attacked"),
       b("ইন্টারনেট আর গেমের অতিরিক্ত ব্যবহারের ক্ষতি চিনতে পারবে", "Recognise the harm of overusing the internet and games"),
       b("সফটওয়্যার পাইরেসি আর কপিরাইটের গুরুত্ব ব্যাখ্যা করতে পারবে", "Explain software piracy and why copyright matters"),
-      b("তথ্যের অবাধ প্রবাহের পাশাপাশি নিরাপত্তা কেন দরকার, যুক্তি দিতে পারবে", "Argue why information needs security as well as free flow")
+      b("তথ্যের অবাধ প্রবাহের পাশাপাশি নিরাপত্তা কেন দরকার, যুক্তি দিতে পারবে", "Argue why information needs security as well as free flow"),
+      b("ফিশিং মেসেজের লক্ষণ চিনে নিজেকে রক্ষা করতে পারবে", "Recognise the signs of a phishing message and protect yourself"),
+      b("অনলাইন জুয়ার ঝুঁকি ব্যাখ্যা করতে পারবে", "Explain the risks of online gambling"),
+      b("খবর, ছবি বা ভিডিও শেয়ারের আগে যাচাই করতে পারবে", "Check a story, photo or video before sharing it")
     ],
     summary: [
       b("হার্ডওয়্যারের যত্ন মানে ধুলো, পানি, তাপ আর বিদ্যুতের ওঠানামা থেকে বাঁচানো। সফটওয়্যারের যত্ন মানে আপডেট, অ্যান্টিভাইরাস আর অপ্রয়োজনীয় প্রোগ্রাম সরানো।", "Hardware care means protecting against dust, water, heat and power swings. Software care means updates, antivirus and removing what you don't use."),
@@ -23,7 +27,10 @@
       b("ট্রাবলশুটিংয়ে আগে সহজ আর বিনা খরচের জিনিস দেখো, একবারে একটা জিনিস বদলাও।", "When troubleshooting, check the simple, free things first and change one thing at a time."),
       b("ভুয়া সতর্কবার্তা, প্রতারণার মেসেজ আর ম্যালওয়্যার সবচেয়ে সাধারণ ঝুঁকি। PIN বা OTP কাউকে দেবে না।", "Fake alerts, scam messages and malware are the most common risks. Never give anyone your PIN or OTP."),
       b("আক্রান্ত হলে: থামো, প্রমাণ রাখো, বিশ্বস্ত বড় কাউকে জানাও, ব্লক ও রিপোর্ট করো। বিপদে ৯৯৯।", "If attacked: stop, keep evidence, tell a trusted adult, block and report. In danger, call 999."),
-      b("পাইরেটেড সফটওয়্যার বেআইনি, নির্মাতার প্রতি অন্যায়, আর প্রায়ই ম্যালওয়্যার নিয়ে আসে। বিনামূল্যের বৈধ বিকল্প আছে।", "Pirated software is illegal, unfair to its makers and often carries malware. Free legal alternatives exist.")
+      b("পাইরেটেড সফটওয়্যার বেআইনি, নির্মাতার প্রতি অন্যায়, আর প্রায়ই ম্যালওয়্যার নিয়ে আসে। বিনামূল্যের বৈধ বিকল্প আছে।", "Pirated software is illegal, unfair to its makers and often carries malware. Free legal alternatives exist."),
+      b("ফিশিংয়ে তাড়া দেওয়া, ভুয়া ঠিকানা, গোপন তথ্য চাওয়া আর অবিশ্বাস্য অফার থাকে; আসল প্রতিষ্ঠান পিন বা ওটিপি চায় না।", "Phishing rushes you, uses fake addresses, asks for secrets and makes unbelievable offers; real organisations never ask for a PIN or OTP."),
+      b("বাংলাদেশে জুয়া আইনত নিষিদ্ধ; বেটিং অ্যাপ শুরুতে জিতিয়ে আসক্ত করে।", "Gambling is illegal in Bangladesh; betting apps let you win at first to get you hooked."),
+      b("মিডিয়া লিটারেসি: কে বলছে, কবে, আর কে বলছে, ছবি আসল কি না, আর খবরটা রাগ বা ভয় জাগাচ্ছে কি না, দেখে তবেই শেয়ার।", "Media literacy: check who says it, when, who else says it, whether the photo is real, and whether it stirs anger or fear, before you share.")
     ],
     teacher: {
       flow: [
@@ -32,6 +39,9 @@
         {m: 15, t: b("ট্রাবলশুটিং খেলা। প্রতিটি ধাপে ক্লাস থেকে উত্তর নিন, ভুল উত্তরের ব্যাখ্যাও পড়ুন।", "Troubleshooting game. Take answers from the class at each step and read out the explanation for wrong ones.")},
         {m: 20, t: b("সাইবার ঝুঁকি, প্রতারণার এসএমএস আর পাসওয়ার্ড ল্যাব। বোর্ডে বানানো পাসওয়ার্ড লিখে তুলনা করুন।", "Cyber risks, the scam text and the password lab. Compare made-up passwords on the board.")},
         {m: 15, t: b("আক্রান্ত হলে করণীয়, সাইবারবুলিং, অতিরিক্ত ব্যবহার আর পাইরেসি।", "What to do if attacked, cyberbullying, overuse and piracy.")},
+        {m: 12, t: b("হ্যাকিং ও ফিশিং: প্রজেক্টরে ভুয়া এসএমএসটা দেখিয়ে লক্ষণ খুঁজতে বলুন, তারপর ফিশিং ধরার খেলা।", "Hacking and phishing: show the fake SMS on the projector and ask students to find the signs, then the phishing catch game.")},
+        {m: 8, t: b("বেটিং অ্যাপের ঘটনা: ভোট নিন, তারপর আলোচনা কেন এসব অ্যাপ শুরুতে জিততে দেয়।", "The betting app situation: take a vote, then discuss why these apps let you win at first.")},
+        {m: 12, t: b("মিডিয়া লিটারেসি: সাম্প্রতিক একটা ভাইরাল খবর নিয়ে পাঁচ প্রশ্নে যাচাই করুন, তারপর বাছাই খেলা আর আইনের রেস।", "Media literacy: check a recent viral story with the five questions, then the sorting game and the law race.")},
         {m: 10, t: b("বহুনির্বাচনি প্রশ্ন একসাথে, সৃজনশীল প্রশ্ন বাড়ির কাজ।", "MCQs together; the creative question as homework.")}
       ],
       discuss: [
@@ -214,8 +224,102 @@
           {t: b("স্কুলের লাইসেন্সে শিক্ষকের ইনস্টল করা সফটওয়্যার", "Software installed by the teacher under the school's licence"), b: 0}
         ]},
 
+      {id: "phish", type: "lesson", tag: b("হ্যাকিং ও ফিশিং", "Hacking and phishing"),
+        h: b("টোপ দিয়ে পাসওয়ার্ড ধরা", "Catching passwords with bait"),
+        p: b("অনুমতি ছাড়া অন্যের কম্পিউটার, অ্যাকাউন্ট বা নেটওয়ার্কে ঢোকাকে বলে **হ্যাকিং**। হ্যাকারেরা প্রায়ই যন্ত্র ভাঙে না, মানুষকে ঠকায়। সবচেয়ে চেনা কৌশল **ফিশিং**: মাছ ধরার মতো টোপ ফেলে, ভুয়া মেসেজ বা ওয়েবসাইট দিয়ে পাসওয়ার্ড, ওটিপি বা পিন চেয়ে নেওয়া।",
+          "Getting into someone else's computer, account or network without permission is **hacking**. Hackers often don't break machines; they trick people. The best-known trick is **phishing**: like fishing with bait, a fake message or website asks for a password, OTP or PIN."),
+        mock: {type: "code", file: "এসএমএস", src: "প্রিয় গ্রাহক, আপনার অ্যাকাউন্ট ২৪ ঘণ্টার মধ্যে বন্ধ হয়ে যাবে!\nএখনই যাচাই করুন: http://bank-verify-bd.xyz/login\nআপনার পিন আর ওটিপি দিন।"},
+        pts: [
+          b("**তাড়া দেয়:** \"২৪ ঘণ্টার মধ্যে\", \"এখনই\"। ভয় পেলে মানুষ ভাবে কম।", "**It rushes you:** \"within 24 hours\", \"right now\". Scared people think less."),
+          b("**ঠিকানা ভুয়া:** আসল প্রতিষ্ঠানের নাম থাকলেও ডোমেইন অচেনা, যেমন .xyz।", "**The address is fake:** it may use a real name, but the domain is strange, like .xyz."),
+          b("**গোপন তথ্য চায়:** কোনো আসল ব্যাংক বা মোবাইল ব্যাংকিং সেবা পিন বা ওটিপি চায় না।", "**It asks for secrets:** no real bank or mobile banking service asks for your PIN or OTP."),
+          b("**বেশি ভালো অফার:** \"আপনি আইফোন জিতেছেন\"। যা অবিশ্বাস্য, তা সাধারণত সত্য না।", "**The offer is too good:** \"You've won an iPhone\". What sounds unbelievable usually isn't true.")
+        ],
+        box: {t: b("সন্দেহ হলে লিংকে চাপ দিয়ো না। প্রতিষ্ঠানের অফিশিয়াল অ্যাপ বা কার্ডের পেছনের নম্বরে নিজে যোগাযোগ করো। দুই ধাপের যাচাই (টু-ফ্যাক্টর) চালু রাখলে পাসওয়ার্ড চুরি হলেও অ্যাকাউন্ট সহজে খোলা যায় না।", "If in doubt, don't tap the link. Contact the organisation yourself through its official app or the number on your card. With two-step verification on, a stolen password alone won't easily open your account.")}},
+
+      {id: "phishCatch", type: "game", game: "catch", need: 5, tag: b("খেলা", "Game"),
+        h: b("ফিশিংয়ের লক্ষণ ধরো!", "Catch the signs of phishing!"),
+        how: b("ওপর থেকে মেসেজের টুকরো পড়ছে। যেগুলো ফিশিংয়ের লক্ষণ, শুধু সেগুলোতে চাপ দাও। ৫টা ধরলেই জয়!", "Pieces of messages are falling. Tap only the ones that are signs of phishing. Catch 5 to win!"),
+        target: b("ফিশিংয়ের লক্ষণ", "Signs of phishing"),
+        items: [
+          {t: b("\"আপনার ওটিপি কোডটা আমাদের পাঠান\"", "\"Send us your OTP code\""), ok: true},
+          {t: b("\"১ ঘণ্টার মধ্যে না করলে অ্যাকাউন্ট বন্ধ\"", "\"Act within 1 hour or your account closes\""), ok: true},
+          {t: b("free-gift-bd.xyz লিংক", "A free-gift-bd.xyz link"), ok: true},
+          {t: b("\"লটারিতে ৫০ লাখ টাকা জিতেছেন\"", "\"You've won 5 million taka in a lottery\""), ok: true},
+          {t: b("অচেনা নম্বর থেকে \"আমি তোমার মামা, জরুরি টাকা পাঠাও\"", "An unknown number: \"I'm your uncle, send money urgently\""), ok: true},
+          {t: b("\"পাসওয়ার্ড দিন, পুরস্কার পাবেন\"", "\"Enter your password to claim a prize\""), ok: true},
+          {t: b("স্কুলের অফিশিয়াল পেজে পরীক্ষার রুটিন", "The exam routine on the school's official page"), ok: false},
+          {t: b("নিজে খোলা অ্যাপে বিল পরিশোধের রসিদ", "A bill receipt in an app you opened yourself"), ok: false},
+          {t: b("বন্ধুর মুখে শোনা ক্লাসের সময় বদল", "A friend telling you the class time changed"), ok: false},
+          {t: b("পাসওয়ার্ড বদলের পর নিজের পাঠানো নিশ্চিতকরণ", "A confirmation after you changed your own password"), ok: false}
+        ],
+        tnote: b("খেলার পর শিক্ষার্থীদের জিজ্ঞেস করুন, তাদের পরিবারের কেউ এমন মেসেজ পেয়েছেন কি না, তখন কী করেছিলেন।", "After the game, ask whether anyone in their family has had a message like this and what they did.")},
+
+      {id: "bet", type: "choice", tag: b("কী করবে?", "What would you do?"),
+        h: b("১০০ টাকায় ১০ হাজার?", "Ten thousand for a hundred?"),
+        p: b("খেলা দেখার সময় একটা বিজ্ঞাপন: \"বেটিং অ্যাপে ১০০ টাকা দাও, ঠিক দল বাছলে ১০,০০০ টাকা! প্রথমবার বোনাস।\" বন্ধু রিয়াদ বলছে, সে নাকি দুবার জিতেছে।", "During a match an advert pops up: \"Put 100 taka in this betting app, pick the right team and win 10,000! Bonus on your first bet.\" Your friend Riyad says he has won twice."),
+        q: b("তুমি কী করবে?", "What do you do?"),
+        opts: [
+          {t: b("একবার ছোট করে চেষ্টা করে দেখব", "Try it once, with a small amount"), s: 0,
+            res: b("এই অ্যাপগুলো শুরুতে জিততে দেয়, যাতে তুমি বারবার ফিরে আসো। হিসাব এমনভাবে বানানো যে শেষ পর্যন্ত লাভ হয় অ্যাপ মালিকের। অনেকে এভাবে ধার করে, পরিবারের টাকা নেয় আর আসক্ত হয়ে পড়ে।", "These apps let you win at first so you keep coming back. The maths is built so the owner wins in the end. Many people end up borrowing, taking family money and getting hooked.")},
+          {t: b("খেলব না, রিয়াদকেও ঝুঁকিটা বুঝিয়ে বলব", "Not play, and explain the risk to Riyad too"), s: 2,
+            res: b("ঠিক সিদ্ধান্ত। বাংলাদেশে জুয়া আইনত নিষিদ্ধ, অনলাইনেও। এসব অ্যাপে টাকা দিলে আইনের ঝামেলার সাথে ব্যাংক বা মোবাইল অ্যাকাউন্টের তথ্য চুরির ভয়ও থাকে। রিয়াদ যদি নিয়মিত খেলে, কোনো বড়কে জানানো দরকার।", "Good call. Gambling is illegal in Bangladesh, online too. Putting money in these apps risks trouble with the law and theft of your bank or mobile account details. If Riyad plays often, an adult needs to know.")},
+          {t: b("অ্যাপটা ডাউনলোড করে রাখব, পরে ভাবব", "Download the app and decide later"), s: 1,
+            res: b("এমন অ্যাপ নামালেই অনেক সময় ফোনের তথ্য চেয়ে নেয় আর বারবার লোভনীয় নোটিফিকেশন পাঠায়। না নামানোই নিরাপদ।", "Just installing such an app often lets it collect phone data and send tempting notifications. It's safer not to install it at all.")}
+        ]},
+
+      {id: "mediaLit", type: "lesson", tag: b("মিডিয়া লিটারেসি", "Media literacy"),
+        h: b("খবরটা শেয়ার করার আগে পাঁচ প্রশ্ন", "Five questions before you share a story"),
+        p: b("**মিডিয়া লিটারেসি** মানে খবর, ছবি বা ভিডিও দেখে বুঝতে পারা কে বানিয়েছে, কেন বানিয়েছে আর কতটা বিশ্বাস করা যায়। এখন এআই দিয়ে বানানো নকল ছবি বা কণ্ঠও (ডিপফেক) দেখা যায়, তাই এই দক্ষতা আগের চেয়ে বেশি দরকার।",
+          "**Media literacy** means looking at a story, photo or video and working out who made it, why, and how far to trust it. Fake photos and even voices made with AI (deepfakes) are around now, so this skill matters more than ever."),
+        pts: [
+          b("**কে বলছে?** পরিচিত সংবাদমাধ্যম না নাম-পরিচয়হীন পেজ?", "**Who's saying it?** A known news outlet or a nameless page?"),
+          b("**কবে?** পুরোনো ছবি অনেক সময় নতুন খবর বলে চালানো হয়।", "**When?** Old photos are often passed off as new news."),
+          b("**আর কে বলছে?** বড় খবর হলে একাধিক নির্ভরযোগ্য সূত্রে থাকবে।", "**Who else says so?** Real big news appears in several reliable sources."),
+          b("**ছবিটা আসল?** ছবি দিয়ে গুগল লেন্সের মতো উল্টো খোঁজ করলে আগের ব্যবহার ধরা পড়ে।", "**Is the photo real?** A reverse image search, such as with Google Lens, shows where it was used before."),
+          b("**আমার রাগ বা ভয় হচ্ছে কেন?** খুব রাগ বা ভয় জাগানো খবর থেমে যাচাই করার সংকেত।", "**Why am I angry or scared?** A story that stirs strong anger or fear is a signal to stop and check.")
+        ],
+        box: {t: b("যাচাই করতে না পারলে শেয়ার করবে না। ভুল খবর ছড়ালে মানুষের ক্ষতি হয়, আর আইনেও শাস্তি হতে পারে।", "If you can't check it, don't share it. Spreading false news harms people and can be punished by law too.")}},
+
+      {id: "newsSort", type: "sort", tag: b("বাছাই খেলা", "Sorting game"),
+        h: b("ভরসা করা যায়, নাকি আগে যাচাই?", "Trustworthy, or check first?"),
+        buckets: [b("ভরসার লক্ষণ", "A sign of trust"), b("আগে যাচাই করো", "Check first")],
+        items: [
+          {t: b("একাধিক পরিচিত সংবাদমাধ্যমে একই খবর", "The same story in several known outlets"), b: 0},
+          {t: b("খবরে তারিখ আর প্রতিবেদকের নাম আছে", "The story has a date and a reporter's name"), b: 0},
+          {t: b("সরকারি ওয়েবসাইটে (gov.bd) দেওয়া নোটিশ", "A notice on a government website (gov.bd)"), b: 0},
+          {t: b("\"সবাইকে শেয়ার করুন, নইলে বিপদ!\"", "\"Share with everyone or something bad will happen!\""), b: 1},
+          {t: b("নাম-পরিচয়হীন পেজের ঝাপসা ভিডিও", "A blurry video from a nameless page"), b: 1},
+          {t: b("শিরোনাম পুরো বড় হাতের আর ভরা বিস্ময়চিহ্নে", "A headline in capitals, full of exclamation marks"), b: 1},
+          {t: b("বিখ্যাত কারও মুখে অদ্ভুত কথা, কোথাও আর নেই", "A famous person saying something odd, found nowhere else"), b: 1, why: b("এমন ভিডিও এআই দিয়ে বানানো ডিপফেক হতে পারে।", "A video like this may be an AI-made deepfake.")}
+        ]},
+
+      {id: "lawRace", type: "game", game: "race", secs: 12, tag: b("খেলা", "Game"),
+        h: b("সাইবার আইন আর নিরাপত্তার রেস", "Cyber law and safety race"),
+        how: b("প্রতিটা কথা পড়ে তাড়াতাড়ি বলো ঠিক না ভুল। তিনটা হার্ট আছে।", "Read each statement and say quickly whether it's true or false. You have three hearts."),
+        qs: [
+          {t: b("অনুমতি ছাড়া অন্যের অ্যাকাউন্টে ঢোকা অপরাধ।", "Getting into someone else's account without permission is a crime."), a: true},
+          {t: b("মজা করে বন্ধুর ছবি বিকৃত করে ছড়ালে কোনো সমস্যা নেই।", "Editing a friend's photo as a joke and spreading it is fine."), a: false, why: b("এটা হয়রানি, আইনেও শাস্তিযোগ্য হতে পারে।", "It's harassment and can be punished by law.")},
+          {t: b("আসল ব্যাংক কখনো ফোনে পিন জানতে চায় না।", "A real bank never asks for your PIN on the phone."), a: true},
+          {t: b("অনলাইনে হুমকি পেলে চুপ থাকাই সবচেয়ে ভালো।", "If threatened online, it's best to stay quiet."), a: false, why: b("প্রমাণ রেখে বড়কে জানাও, দরকারে পুলিশে বা ৯৯৯-এ।", "Keep evidence and tell an adult, or the police or 999 if needed.")},
+          {t: b("দুই ধাপের যাচাই অ্যাকাউন্টকে বেশি নিরাপদ রাখে।", "Two-step verification keeps an account safer."), a: true},
+          {t: b("বাংলাদেশে অনলাইন জুয়া বৈধ।", "Online gambling is legal in Bangladesh."), a: false, why: b("জুয়া আইনত নিষিদ্ধ।", "Gambling is illegal.")},
+          {t: b("যাচাই না করা খবর শেয়ার না করাই ভালো।", "It's best not to share news you haven't checked."), a: true},
+          {t: b("ডিপফেক হলো এআই দিয়ে বানানো নকল ছবি, ভিডিও বা কণ্ঠ।", "A deepfake is a fake photo, video or voice made with AI."), a: true}
+        ],
+        tnote: b("বাংলাদেশের সাইবার আইনের নাম আর ধারা নতুন বইয়ে যেভাবে দেওয়া, ক্লাসে সেভাবেই বলুন; আইন সম্প্রতি বদলেছে।", "Name Bangladesh's cyber law and its sections in class exactly as the new book gives them; the law has changed recently.")},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("ভুয়া মেসেজ বা ওয়েবসাইট দিয়ে পাসওয়ার্ড চুরির কৌশলকে কী বলে?", "What is the trick of stealing passwords with a fake message or website called?"),
+            o: [b("ফিশিং", "Phishing"), b("ক্লাউডিং", "Clouding"), b("স্ট্রিমিং", "Streaming"), b("ব্রাউজিং", "Browsing")], a: 0,
+            why: b("টোপ দিয়ে মাছ ধরার মতো, তাই নাম ফিশিং।", "Like fishing with bait, hence the name.")},
+          {q: b("কোনো খবর শেয়ার করার আগে প্রথমে কী দেখা উচিত?", "What should you check first before sharing a story?"),
+            o: [b("কতজন লাইক দিয়েছে", "How many likes it has"), b("খবরের সূত্র আর তারিখ", "Its source and date"), b("ছবিটা কতটা সুন্দর", "How nice the photo is"), b("শিরোনাম কতটা বড়", "How big the headline is")], a: 1,
+            why: b("লাইক দেখে সত্য-মিথ্যা বোঝা যায় না।", "Likes don't tell you whether it's true.")},
+          {q: b("এআই দিয়ে বানানো কারও নকল ভিডিও বা কণ্ঠকে কী বলে?", "What is a fake video or voice of someone made with AI called?"),
+            o: [b("ব্লগ", "Blog"), b("ডিপফেক", "Deepfake"), b("পডকাস্ট", "Podcast"), b("মিম", "Meme")], a: 1,
+            why: b("ডিপ লার্নিং দিয়ে বানানো নকল, তাই ডিপফেক।", "A fake made with deep learning, hence deepfake.")},
           {q: b("কম্পিউটারের অপ্রয়োজনীয় প্রোগ্রাম সঠিকভাবে সরানোর উপায় কোনটি?", "What is the proper way to remove an unused program?"),
             o: [b("ফোল্ডার ডিলিট করা", "Deleting its folder"), b("আনইনস্টল করা", "Uninstalling it"), b("শর্টকাট মুছে ফেলা", "Deleting the shortcut"), b("রিস্টার্ট করা", "Restarting")], a: 1,
             why: b("আনইনস্টল প্রোগ্রামের ফাইল, সেটিংস, সার্ভিস আর শর্টকাট সব সরায়।", "Uninstalling removes the program's files, settings, services and shortcuts.")},

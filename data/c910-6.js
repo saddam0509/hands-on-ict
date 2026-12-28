@@ -1,4 +1,5 @@
 /* Class 9-10, Chapter 6: Solving problems with programming (Python).
+   2027 additions (database tables, fields, records, primary key, a first query) built from news reports of the book's plan; check against the printed book once NCTB posts it.
    Original teaching text and exercises written for this site, following the chapter's topics. Not copied from the NCTB book.
    Code and program output stay in English; explanations are in Bangla or English. */
 (function () {
@@ -7,7 +8,7 @@
   var I2 = [b("i ও ii", "i and ii"), b("i ও iii", "i and iii"), b("ii ও iii", "ii and iii"), b("i, ii ও iii", "i, ii and iii")];
 
   window.ICT.chapters["910-6"] = {
-    cls: "910", n: 6, mins: 120,
+    cls: "910", n: 6, mins: 130,
     title: b("প্রোগ্রামিংয়ের মাধ্যমে সমস্যার সমাধান", "Solving problems with programming"),
     blurb: b("অ্যালগরিদম আর ফ্লোচার্ট থেকে শুরু করে ব্রাউজারেই আসল পাইথন কোড লেখা, চালানো আর ভুল ধরা।", "From algorithms and flowcharts to writing, running and debugging real Python right in the browser."),
     outcomes: [
@@ -16,14 +17,17 @@
       b("প্রোগ্রামিং ভাষার স্তর ও অনুবাদক প্রোগ্রাম ব্যাখ্যা করতে পারবে", "Explain the levels of programming languages and translator programs"),
       b("পাইথনে ইনপুট, আউটপুট, চলক ও অপারেটর ব্যবহার করতে পারবে", "Use input, output, variables and operators in Python"),
       b("if, elif, else দিয়ে সিদ্ধান্ত নেওয়ার প্রোগ্রাম লিখতে পারবে", "Write programs that make decisions with if, elif and else"),
-      b("for ও while লুপ দিয়ে পুনরাবৃত্তির প্রোগ্রাম লিখতে পারবে", "Write programs that repeat with for and while loops")
+      b("for ও while লুপ দিয়ে পুনরাবৃত্তির প্রোগ্রাম লিখতে পারবে", "Write programs that repeat with for and while loops"),
+      b("ডেটাবেজের ফিল্ড, রেকর্ড আর প্রাইমারি কি চিনতে পারবে", "Identify fields, records and the primary key in a database"),
+      b("শর্ত দিয়ে রেকর্ড খোঁজার সহজ প্রোগ্রাম লিখতে পারবে", "Write a simple program that finds records by a condition")
     ],
     summary: [
       b("সমস্যা বোঝো, ভাগ করো, উপায় বাছো, অ্যালগরিদম লেখো, তারপর কোড আর পরীক্ষা।", "Understand the problem, break it down, pick a method, write the algorithm, then code and test."),
       b("`input()` সবসময় লেখা (string) দেয়। সংখ্যা চাইলে `int()` বা `float()` লাগবে।", "`input()` always gives text (a string). Use `int()` or `float()` to get a number."),
       b("`%` ভাগশেষ দেয়: `n % 2 == 0` হলে সংখ্যাটা জোড়।", "`%` gives the remainder: if `n % 2 == 0`, the number is even."),
       b("`if` এর ভেতরের লাইন চার ঘর ডানে (ইনডেন্ট) সরাতে হয়। পাইথনে ইনডেন্ট মানেই ব্লক।", "Lines inside an `if` are indented by four spaces. In Python, indentation is the block."),
-      b("`for` জানা সংখ্যকবার ঘোরে; `while` শর্ত সত্য থাকা পর্যন্ত ঘোরে, তাই শর্ত একসময় মিথ্যা হতেই হবে।", "`for` repeats a known number of times; `while` repeats while a condition is true, so the condition must become false at some point.")
+      b("`for` জানা সংখ্যকবার ঘোরে; `while` শর্ত সত্য থাকা পর্যন্ত ঘোরে, তাই শর্ত একসময় মিথ্যা হতেই হবে।", "`for` repeats a known number of times; `while` repeats while a condition is true, so the condition must become false at some point."),
+      b("ডেটাবেজে তথ্য থাকে সারণিতে; কলাম হলো ফিল্ড, সারি হলো রেকর্ড, আর যে ফিল্ডের মান প্রতিটা রেকর্ডে আলাদা তা প্রাইমারি কি।", "A database keeps data in tables; columns are fields, rows are records, and a field with a different value in every record is the primary key.")
     ],
     teacher: {
       flow: [
@@ -32,7 +36,8 @@
         {m: 25, t: b("প্রথম পাইথন প্রোগ্রাম, চলক, input() আর int()। \"৫০১০০\" ভুলটা প্রজেক্টরে চালিয়ে দেখান।", "First Python program, variables, input() and int(). Run the \"50100\" bug live on the projector.")},
         {m: 25, t: b("অপারেটর, if/elif/else, জোড়-বিজোড় আর বড় সংখ্যা।", "Operators, if/elif/else, odd-even and the largest number.")},
         {m: 30, t: b("লুপ: ট্রেসার ধাপে ধাপে চালিয়ে দেখান, তারপর নামতা আর while-এর ভুল।", "Loops: step through the tracer, then the times table and the while bug.")},
-        {m: 15, t: b("বহুনির্বাচনি প্রশ্ন, সৃজনশীল প্রশ্ন বাড়ির কাজ।", "MCQs; the creative question as homework.")}
+        {m: 15, t: b("ডেটাবেজ: ক্লাসের চারজনের তথ্য দিয়ে বোর্ডে সারণি বানান, ফিল্ড আর রেকর্ড দেখান, প্রাইমারি কি নিয়ে ভোট নিন। শেষে পাইথনে ৮০-র ওপরে নম্বরের কোয়েরি।", "Databases: build a table on the board with four students' details, point out fields and records, and vote on the primary key. Finish with the over-80 query in Python.")},
+        {m: 10, t: b("বহুনির্বাচনি প্রশ্ন, সৃজনশীল প্রশ্ন বাড়ির কাজ।", "MCQs; the creative question as homework.")}
       ],
       discuss: [
         b("সকালে স্কুলে আসার কাজটাকে একটা অ্যালগরিদম হিসেবে লেখো। কোথায় সিদ্ধান্ত (if) আর কোথায় পুনরাবৃত্তি (loop) আছে?", "Write getting to school in the morning as an algorithm. Where are the decisions (if) and the repeats (loops)?"),
@@ -223,8 +228,64 @@
         solution: code('n = int(input("n: "))', "i = 1", "total = 0", "while i <= n:", "    total = total + i", "    i = i + 1", 'print("Sum:", total)'),
         box: {t: b("while লেখার পর নিজেকে জিজ্ঞেস করো: শর্তটা কীভাবে একসময় মিথ্যা হবে?", "After writing a while loop, ask yourself: how will the condition become false?")}},
 
+      {id: "db", type: "lesson", tag: b("ডেটাবেজ", "Databases"),
+        h: b("হাজার শিক্ষার্থীর তথ্য কোথায় থাকে?", "Where do a thousand students' details live?"),
+        p: b("স্কুলের ফলাফল, হাসপাতালের রোগীর তালিকা বা জাতীয় পরিচয়পত্রের তথ্য সাজিয়ে রাখা হয় **ডেটাবেজে**, যাতে দরকারি তথ্য সেকেন্ডে খুঁজে পাওয়া, যোগ করা বা বদলানো যায়। ডেটাবেজের তথ্য থাকে সারণিতে (টেবিল)।",
+          "School results, hospital patient lists and national ID details are kept in a **database**, so the right information can be found, added or changed in seconds. A database keeps its data in tables."),
+        mock: {type: "table", cols: [b("রোল", "Roll"), b("নাম", "Name"), b("শ্রেণি", "Class"), b("নম্বর", "Marks")], rows: [
+          [b("১", "1"), b("মিতু", "Mitu"), b("নবম", "9"), b("৮৫", "85")],
+          [b("২", "2"), b("রাফি", "Rafi"), b("নবম", "9"), b("৬২", "62")],
+          [b("৩", "3"), b("নাদিয়া", "Nadia"), b("নবম", "9"), b("৯১", "91")],
+          [b("৪", "4"), b("তানভীর", "Tanvir"), b("নবম", "9"), b("৭৪", "74")]]},
+        terms: [
+          [b("ফিল্ড", "Field"), b("একটা কলাম, একই ধরনের তথ্য: যেমন নাম বা নম্বর।", "A column holding one kind of data, like name or marks.")],
+          [b("রেকর্ড", "Record"), b("একটা সারি, একজনের সব তথ্য একসাথে: যেমন রোল ৩, নাদিয়া, নবম, ৯১।", "A row with all of one person's data together, like roll 3, Nadia, Class 9, 91.")],
+          [b("প্রাইমারি কি", "Primary key"), b("যে ফিল্ডের মান প্রতিটা রেকর্ডে আলাদা, তাই একে দিয়ে নির্দিষ্ট রেকর্ড চেনা যায়: যেমন রোল।", "A field whose value is different in every record, so it picks out exactly one record, like roll.")],
+          [b("কোয়েরি", "Query"), b("ডেটাবেজের কাছে প্রশ্ন: যেমন \"৮০-র বেশি নম্বর কারা পেয়েছে?\"", "A question put to the database, like \"Who scored more than 80?\"")]
+        ],
+        box: {t: b("একই নামের দুজন থাকতে পারে, কিন্তু একই রোল দুজনের হয় না। তাই নাম প্রাইমারি কি হিসেবে ভালো না। এমএস অ্যাক্সেস, গুগল শিটস বা মাইএসকিউএল দিয়ে ডেটাবেজ বানানো যায়।", "Two people can share a name, but not a roll number. That's why a name makes a poor primary key. Databases can be built with MS Access, Google Sheets or MySQL.")}},
+
+      {id: "dbSort", type: "sort", tag: b("বাছাই খেলা", "Sorting game"),
+        h: b("ফিল্ড, নাকি রেকর্ড?", "Field or record?"),
+        buckets: [b("ফিল্ড (কলাম)", "Field (column)"), b("রেকর্ড (সারি)", "Record (row)")],
+        items: [
+          {t: b("নাম", "Name"), b: 0},
+          {t: b("জন্মতারিখ", "Date of birth"), b: 0},
+          {t: b("মোবাইল নম্বর", "Mobile number"), b: 0},
+          {t: b("রোল ২, রাফি, নবম, ৬২", "Roll 2, Rafi, Class 9, 62"), b: 1},
+          {t: b("একজন রোগীর নাম, বয়স আর রক্তের গ্রুপ একসাথে", "One patient's name, age and blood group together"), b: 1},
+          {t: b("একটা বইয়ের নাম, লেখক আর প্রকাশের সাল", "One book's title, author and year"), b: 1}
+        ]},
+
+      {id: "keyChoice", type: "choice", tag: b("কোনটা বাছবে?", "Which would you pick?"),
+        h: b("কোন ফিল্ডকে প্রাইমারি কি বানাবে?", "Which field should be the primary key?"),
+        p: b("স্কুলের লাইব্রেরির সদস্যদের জন্য ডেটাবেজ হচ্ছে। ফিল্ডগুলো: নাম, শ্রেণি, সদস্য নম্বর, মোবাইল নম্বর।", "A database is being made for the school library's members. The fields are: name, class, member number, mobile number."),
+        q: b("কোনটা প্রাইমারি কি হওয়া উচিত?", "Which should be the primary key?"),
+        opts: [
+          {t: b("নাম", "Name"), s: 0, res: b("একই নামের একাধিক শিক্ষার্থী থাকতে পারে, তখন কোন রেকর্ড কার, বোঝা যাবে না।", "Several students can share a name, and then you can't tell whose record is whose.")},
+          {t: b("সদস্য নম্বর", "Member number"), s: 2, res: b("ঠিক। প্রতিটা সদস্যকে আলাদা নম্বর দেওয়া হয়, আর তা বদলায় না। প্রাইমারি কি-তে মান আলাদা আর স্থির থাকা দরকার।", "Right. Each member gets a different number that doesn't change. A primary key needs values that are unique and stable.")},
+          {t: b("মোবাইল নম্বর", "Mobile number"), s: 1, res: b("প্রায় আলাদা, কিন্তু ভাইবোন একই নম্বর দিতে পারে, আর নম্বর বদলায়ও। তাই নিরাপদ না।", "Nearly unique, but siblings may give the same number, and numbers change. So it isn't safe.")},
+          {t: b("শ্রেণি", "Class"), s: 0, res: b("একই শ্রেণিতে অনেকে পড়ে; এটা দিয়ে একজনকে আলাদা করা যায় না।", "Many students share a class; it can't pick out one person.")}
+        ]},
+
+      {id: "dbCode", type: "code", tag: b("হাতে-কলমে", "Hands on"), noInput: true,
+        h: b("পাইথনে রেকর্ড থেকে খোঁজা", "Searching records in Python"),
+        task: b("নিচে চারজনের রেকর্ড পাইথনে রাখা। প্রতিটা রেকর্ড একটা ডিকশনারি, যেখানে ফিল্ডের নাম দিয়ে মান পাওয়া যায়, যেমন `s[\"marks\"]`। এখন প্রোগ্রাম সবার নাম দেখাচ্ছে। বদলে দাও, যাতে শুধু **৮০ বা তার বেশি** নম্বর পাওয়াদের নাম দেখায়। এটাই একটা ছোট কোয়েরি।",
+          "Below, four records are stored in Python. Each record is a dictionary, where a field's name gets its value, like `s[\"marks\"]`. Right now the program shows every name. Change it to show only those with **80 or more** marks. That's a small query."),
+        starter: code("students = [", '    {"roll": 1, "name": "Mitu", "marks": 85},', '    {"roll": 2, "name": "Rafi", "marks": 62},', '    {"roll": 3, "name": "Nadia", "marks": 91},', '    {"roll": 4, "name": "Tanvir", "marks": 74},', "]", "", "for s in students:", '    print(s["name"])', ""),
+        tests: [{in: [], want: ["Mitu", "Nadia"], not: ["Rafi", "Tanvir"]}], must: ["if", "for"],
+        hint: b("`print`-এর আগে একটা শর্ত বসাও: `if s[\"marks\"] >= 80:` আর `print` লাইনটা আরও চার ঘর ডানে সরাও।", "Put a condition before `print`: `if s[\"marks\"] >= 80:`, and move the `print` line four more spaces right."),
+        solution: code("students = [", '    {"roll": 1, "name": "Mitu", "marks": 85},', '    {"roll": 2, "name": "Rafi", "marks": 62},', '    {"roll": 3, "name": "Nadia", "marks": 91},', '    {"roll": 4, "name": "Tanvir", "marks": 74},', "]", "", "for s in students:", '    if s["marks"] >= 80:', '        print(s["name"])'),
+        box: {t: b("আসল ডেটাবেজে এই প্রশ্ন লেখা হয় এসকিউএল ভাষায়: `SELECT name FROM students WHERE marks >= 80;` ভাবনাটা একই: কোন ফিল্ড চাই, কোন সারণি থেকে, কোন শর্তে।", "In a real database this question is written in SQL: `SELECT name FROM students WHERE marks >= 80;` The idea is the same: which field, from which table, under which condition.")}},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("ডেটাবেজের সারণিতে একজনের সব তথ্য নিয়ে একটা সারিকে কী বলে?", "In a database table, what is a row holding all of one person's data called?"),
+            o: [b("ফিল্ড", "Field"), b("রেকর্ড", "Record"), b("কোয়েরি", "Query"), b("ফাইল", "File")], a: 1,
+            why: b("কলাম হলো ফিল্ড, সারি হলো রেকর্ড।", "Columns are fields; rows are records.")},
+          {q: b("প্রাইমারি কি হিসেবে কোনটি সবচেয়ে উপযুক্ত?", "Which makes the best primary key?"),
+            o: [b("শিক্ষার্থীর নাম", "Student's name"), b("পিতার নাম", "Father's name"), b("রোল নম্বর", "Roll number"), b("গ্রামের নাম", "Village name")], a: 2,
+            why: b("রোল প্রতিজনের আলাদা।", "Each student's roll is different.")},
           {q: b("ফ্লোচার্টে সিদ্ধান্ত বোঝাতে কোন চিহ্ন ব্যবহার হয়?", "Which flowchart symbol shows a decision?"),
             o: [b("আয়তক্ষেত্র", "Rectangle"), b("রম্বস", "Diamond"), b("ডিম্বাকার", "Oval"), b("সামান্তরিক", "Parallelogram")], a: 1, why: b("রম্বস হ্যাঁ/না প্রশ্নের জন্য।", "The diamond is for yes/no questions.")},
           {q: b("যে অনুবাদক পুরো প্রোগ্রাম একবারে মেশিন ভাষায় রূপান্তর করে—", "The translator that converts a whole program to machine language at once is a:"),

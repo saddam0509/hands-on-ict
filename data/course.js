@@ -82,7 +82,7 @@ window.ICT.course = {
         {bn: "স্প্রেডশিটের ব্যবহার", en: "Using spreadsheets"},
         {bn: "শিক্ষা ও দৈনন্দিন জীবনে ইন্টারনেটের ব্যবহার", en: "The internet in study and daily life"},
         {bn: "প্রোগ্রামিংয়ের মাধ্যমে সমস্যা সমাধান", en: "Solving problems through programming"}]},
-    {id: "910", short: {bn: "৯-১০", en: "9-10"}, ic: "shield", t: {bn: "নবম-দশম শ্রেণি", en: "Classes 9-10"}, d: {bn: "সাইবার নিরাপত্তা, ওয়েব, অফিস সফটওয়্যার, মাল্টিমিডিয়া আর পাইথন প্রোগ্রামিং", en: "Cyber security, the web, office tools, multimedia and Python programming"},
+    {id: "910", short: {bn: "৯-১০", en: "9-10"}, ic: "shield", t: {bn: "নবম-দশম শ্রেণি", en: "Classes 9-10"}, d: {bn: "চতুর্থ শিল্পবিপ্লব, সাইবার নিরাপত্তা ও মিডিয়া লিটারেসি, ক্লাউড ও ওয়েব, প্রতিবেদন লেখা, ক্যানভা ও এআই ছবি, পাইথন আর ডেটাবেজ", en: "The fourth industrial revolution, cyber safety and media literacy, the cloud and the web, report writing, Canva and AI images, Python and databases"},
       ch: [
         {bn: "তথ্য ও যোগাযোগ প্রযুক্তি ও আমাদের বাংলাদেশ", en: "ICT and our Bangladesh"},
         {bn: "কম্পিউটার রক্ষণাবেক্ষণ ও সাইবার নিরাপত্তা", en: "Computer care and cyber security"},
