@@ -483,6 +483,85 @@
     }
   };
 
+  /* ================= Paint lab: draw the flag with paint tools ================= */
+  var PNT = {
+    intro: b("এটা একটা ছোট পেইন্ট প্রোগ্রাম। প্রতিটা ঘর একটা পিক্সেল। টুল আর রং বেছে ঘরে চাপ দাও বা আঙুল টেনে আঁকো। কাজ: আমাদের জাতীয় পতাকা আঁকা।", "This is a small paint program. Each square is a pixel. Pick a tool and a colour, then tap squares or drag to draw. Your job: draw our national flag."),
+    tools: b("টুল", "Tools"), colours: b("রং", "Colours"),
+    pen: b("✏️ পেনসিল", "✏️ Pencil"), fill: b("🪣 রং ঢালা", "🪣 Fill"), eraser: b("🧽 রবার", "🧽 Eraser"),
+    ghost: b("আবছা ছবি দেখাও", "Show a faint guide"), clear: b("সব মুছে ফেলো", "Clear all"), undo: b("↶ আনডু", "↶ Undo"),
+    tip: b("কৌশল: আগে রং ঢালা টুলে সবুজ নিয়ে একবার চাপ দাও, পুরো পটভূমি একসাথে সবুজ হবে। তারপর পেনসিলে লাল দিয়ে বৃত্ত আঁকো। বৃত্তটা মাঝখানের একটু বাঁয়ে।", "Tip: take green with the Fill tool and tap once to colour the whole background. Then draw the circle in red with the Pencil. The circle sits a little left of centre."),
+    match: b("মিলেছে", "Match"),
+    win: b("দারুণ, পতাকা তৈরি! তুমি পেইন্টের আসল কৌশলগুলো ব্যবহার করলে: রং ঢালা দিয়ে বড় জায়গা এক চাপে, পেনসিল দিয়ে খুঁটিনাটি, ভুল হলে রবার বা আনডু।", "Great, the flag is done! You used the real tricks of a paint program: Fill for big areas in one tap, Pencil for details, and Eraser or Undo for mistakes.")
+  };
+  var PNTW = 20, PNTH = 12, PNTCOL = ["#006a4e", "#f42a41", "#ffffff", "#ffd23f", "#2f6fdf", "#222222", "#ff8a3d", "#8b5a2b"];
+  var PNTNAME = [b("সবুজ", "Green"), b("লাল", "Red"), b("সাদা", "White"), b("হলুদ", "Yellow"), b("নীল", "Blue"), b("কালো", "Black"), b("কমলা", "Orange"), b("বাদামি", "Brown")];
+  function ptTarget() { var t = []; for (var y = 0; y < PNTH; y++) for (var x = 0; x < PNTW; x++) t.push(flagAt((x + 0.5) / PNTW, (y + 0.5) / PNTH)[0] === 244 ? 1 : 0); return t; }
+  var paint = {
+    html: function (s, H) {
+      var cells = ""; for (var i = 0; i < PNTW * PNTH; i++) cells += '<button type="button" class="pc" data-c="' + i + '" aria-label="' + H.num(i % PNTW + 1) + ", " + H.num(Math.floor(i / PNTW) + 1) + '"></button>';
+      return "<p>" + H.R(PNT.intro) + '</p><div class="row" role="group" aria-label="' + H.esc(H.L(PNT.tools)) + '">' +
+        ["pen", "fill", "eraser"].map(function (t) { return '<button type="button" class="chip" data-pt="' + t + '" aria-pressed="false">' + H.T(PNT[t]) + "</button>"; }).join("") +
+        '<button type="button" class="chip" data-pt="undo">' + H.T(PNT.undo) + "</button></div>" +
+        '<div class="row pal" role="group" aria-label="' + H.esc(H.L(PNT.colours)) + '">' + PNTCOL.map(function (c, i) { return '<button type="button" class="sw" data-pcol="' + i + '" style="background:' + c + '" aria-label="' + H.esc(H.L(PNTNAME[i])) + '" aria-pressed="false"></button>'; }).join("") + "</div>" +
+        '<div class="pgrid" id="pgrid" style="grid-template-columns:repeat(' + PNTW + ',1fr)">' + cells + "</div>" +
+        '<div class="row"><button type="button" class="btn ghost small" data-pt="ghost" aria-pressed="false">' + H.T(PNT.ghost) + '</button><button type="button" class="btn ghost small" data-pt="clear">' + H.T(PNT.clear) + "</button></div>" +
+        '<p class="hint">' + H.T(PNT.tip) + '</p><div id="ptwin" aria-live="polite"></div>';
+    },
+    init: function (el, s, H, saved, save) {
+      var T = ptTarget(), g = (saved.g && saved.g.length === PNTW * PNTH) ? saved.g.slice() : [], done = !!saved.done, tool = "fill", col = 0, ghost = false, down = false, hist = [];
+      for (var i = g.length; i < PNTW * PNTH; i++) g.push(-1);
+      var grid = el.querySelector("#pgrid"), win = el.querySelector("#ptwin"), cells = el.querySelectorAll(".pc");
+      function score() { var ok = 0; for (var i = 0; i < g.length; i++) if ((T[i] ? 1 : 0) === g[i]) ok++; return Math.round(ok * 100 / g.length); }
+      function draw() {
+        cells.forEach(function (c, i) { c.style.background = g[i] < 0 ? "" : PNTCOL[g[i]]; c.classList.toggle("gh", ghost && !!T[i]); });
+        el.querySelectorAll("[data-pt]").forEach(function (bt) { var t = bt.getAttribute("data-pt"); if (t === "pen" || t === "fill" || t === "eraser") { bt.classList.toggle("on", t === tool); bt.setAttribute("aria-pressed", t === tool ? "true" : "false"); } if (t === "ghost") bt.setAttribute("aria-pressed", ghost ? "true" : "false"); });
+        el.querySelectorAll("[data-pcol]").forEach(function (bt) { var on = +bt.getAttribute("data-pcol") === col; bt.classList.toggle("on", on); bt.setAttribute("aria-pressed", on ? "true" : "false"); });
+        var sc = score();
+        if (!done && sc >= 92) { done = true; }
+        win.innerHTML = done ? '<p class="win">' + H.T(PNT.win) + "</p>" : '<p class="hint"><b>' + H.T(PNT.match) + ":</b> " + H.num(sc) + "%</p>";
+      }
+      function keep() { save({g: g, done: done}); }
+      function fillAt(i) {
+        var from = g[i], to = col; if (from === to) return;
+        var st = [i], seen = {};
+        while (st.length) { var j = st.pop(); if (seen[j] || g[j] !== from) continue; seen[j] = 1; g[j] = to; var x = j % PNTW, y = Math.floor(j / PNTW);
+          if (x > 0) st.push(j - 1); if (x < PNTW - 1) st.push(j + 1); if (y > 0) st.push(j - PNTW); if (y < PNTH - 1) st.push(j + PNTW); }
+      }
+      function act(i, first) {
+        if (first) { hist.push(g.slice()); if (hist.length > 30) hist.shift(); }
+        if (tool === "fill") { if (first) fillAt(i); }
+        else g[i] = tool === "eraser" ? -1 : col;
+        draw(); keep();
+      }
+      function cellOf(e) { var t = e.target && e.target.closest ? e.target.closest(".pc") : null; return t ? +t.getAttribute("data-c") : -1; }
+      function onDown(e) { var i = cellOf(e); if (i < 0) return; down = true; act(i, true); if (e.preventDefault && e.pointerType === "touch") e.preventDefault(); }
+      function onMove(e) {
+        if (!down || tool === "fill") return;
+        var t = document.elementFromPoint ? document.elementFromPoint(e.clientX, e.clientY) : null; var c = t && t.closest ? t.closest(".pc") : null;
+        if (c && grid.contains(c)) act(+c.getAttribute("data-c"), false);
+      }
+      function onUp() { down = false; }
+      function onClick(e) {
+        var bt = e.target.closest("[data-pt]");
+        if (bt) { var t = bt.getAttribute("data-pt");
+          if (t === "undo") { if (hist.length) g = hist.pop(); }
+          else if (t === "ghost") ghost = !ghost;
+          else if (t === "clear") { hist.push(g.slice()); for (var i = 0; i < g.length; i++) g[i] = -1; }
+          else tool = t;
+          draw(); keep(); return; }
+        var cb = e.target.closest("[data-pcol]"); if (cb) { col = +cb.getAttribute("data-pcol"); if (tool === "eraser") tool = "pen"; draw(); return; }
+        if (e.detail === 0) { var k = cellOf(e); if (k >= 0) act(k, true); }
+      }
+      var hasPtr = typeof window.PointerEvent === "function";
+      if (hasPtr) { grid.addEventListener("pointerdown", onDown); window.addEventListener("pointermove", onMove); window.addEventListener("pointerup", onUp); }
+      else grid.addEventListener("mousedown", onDown);
+      if (!hasPtr) window.addEventListener("mouseup", onUp);
+      el.addEventListener("click", onClick);
+      draw();
+      return function () { el.removeEventListener("click", onClick); grid.removeEventListener("pointerdown", onDown); grid.removeEventListener("mousedown", onDown); window.removeEventListener("pointermove", onMove); window.removeEventListener("pointerup", onUp); window.removeEventListener("mouseup", onUp); };
+    }
+  };
+
   /* ================= Binary switches lab ================= */
   var BS = {
     intro: b("প্রতিটি সুইচ একটা বিট। চালু (১) করলে ওপরে লেখা স্থানীয় মান যোগ হয়। সুইচ টিপে লক্ষ্যের সংখ্যাটা বানাও।", "Each switch is one bit. Turning it on (1) adds the place value shown above it. Flip switches to make the target number."),
@@ -1240,5 +1319,5 @@
     }
   };
 
-  window.ICT_LABS = {uninstall: uninstall, trouble: trouble, password: password, sheet: sheet, pixel: pixel, binary: binary, gates: gates, html: htmlLab, sql: sqlLab, topology: topology, word: word, email: email, figs: figs, dbms: dbLab};
+  window.ICT_LABS = {uninstall: uninstall, trouble: trouble, password: password, sheet: sheet, pixel: pixel, binary: binary, gates: gates, html: htmlLab, sql: sqlLab, topology: topology, word: word, email: email, figs: figs, dbms: dbLab, paint: paint};
 })();

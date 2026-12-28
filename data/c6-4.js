@@ -1,18 +1,20 @@
 /* Class 6, Chapter 4: Word processing.
+   2027 addition (drawing with paint tools, for the renamed chapter "My drawing and writing") built from news reports of the book's plan; check against the printed book once NCTB posts it.
    Original teaching text written for this site, following the chapter's learning outcomes. Not copied from the NCTB book. */
 (function () {
   function b(bn, en) { return {bn: bn, en: en}; }
 
   window.ICT.chapters["6-4"] = {
-    cls: "6", n: 4, mins: 90,
+    cls: "6", n: 4, mins: 100,
     title: b("আমার আঁকাআঁকি ও লেখালেখি", "My drawing and writing"),
-    blurb: b("ওয়ার্ড প্রসেসর কী, তার পর্দার অংশ, বাংলা টাইপ, ফাইল সেভ করা, কপি-পেস্ট আর লেখা সাজানো। হাতে-কলমে একটা নোটিশও সাজাবে।", "What a word processor is, the parts of its screen, typing in Bangla, saving files, copy and paste, and formatting. You'll lay out a real notice too."),
+    blurb: b("কম্পিউটারে আঁকার টুল দিয়ে পতাকা আঁকা, আর ওয়ার্ড প্রসেসরে লেখা: পর্দার অংশ, বাংলা টাইপ, ফাইল সেভ, কপি-পেস্ট আর লেখা সাজানো। হাতে-কলমে একটা নোটিশও সাজাবে।", "Drawing a flag with a computer's drawing tools, and writing in a word processor: the parts of the screen, Bangla typing, saving files, copy and paste, and formatting. You'll lay out a notice too."),
     outcomes: [
       b("ওয়ার্ড প্রসেসর কী আর কেন ব্যবহার হয় বলতে পারবে", "Say what a word processor is and why it's used"),
       b("ওয়ার্ড প্রসেসরের পর্দার প্রধান অংশ চিনতে পারবে", "Recognise the main parts of a word processor's screen"),
       b("ফাইল খোলা, লেখা আর সেভ করার ধাপ বলতে পারবে", "Describe how to open, type and save a file"),
       b("কপি, কাট, পেস্ট আর আনডু ব্যবহার করতে পারবে", "Use copy, cut, paste and undo"),
-      b("লেখা মোটা, বাঁকা, বড় আর মাঝখানে করে সাজাতে পারবে", "Format text: bold, italic, size and alignment")
+      b("লেখা মোটা, বাঁকা, বড় আর মাঝখানে করে সাজাতে পারবে", "Format text: bold, italic, size and alignment"),
+      b("আঁকার সফটওয়্যারের পেনসিল, আকৃতি, রং ঢালা, রবার আর লেখা টুল ব্যবহার করে ছবি আঁকতে পারবে", "Draw a picture using the pencil, shapes, fill, eraser and text tools of a drawing program")
     ],
     summary: [
       b("ওয়ার্ড প্রসেসর হলো লেখা টাইপ, সংশোধন, সাজানো আর ছাপানোর সফটওয়্যার।", "A word processor is software for typing, correcting, formatting and printing text."),
@@ -20,7 +22,8 @@
       b("বাংলা লেখার জন্য বিজয় বা অভ্রর মতো কি-বোর্ড সফটওয়্যার লাগে।", "Typing Bangla needs keyboard software such as Bijoy or Avro."),
       b("কাজ হারানো এড়াতে বারবার সেভ করো (Ctrl+S)।", "Save often (Ctrl+S) so you don't lose your work."),
       b("Ctrl+C কপি, Ctrl+X কাট, Ctrl+V পেস্ট, Ctrl+Z আগের অবস্থায় ফেরা।", "Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes, Ctrl+Z undoes."),
-      b("ফরম্যাটিং মানে লেখা মোটা, বাঁকা, বড়-ছোট বা বাঁয়ে-ডানে-মাঝখানে সাজানো।", "Formatting means making text bold, italic, bigger or smaller, or aligning it left, right or centre.")
+      b("ফরম্যাটিং মানে লেখা মোটা, বাঁকা, বড়-ছোট বা বাঁয়ে-ডানে-মাঝখানে সাজানো।", "Formatting means making text bold, italic, bigger or smaller, or aligning it left, right or centre."),
+      b("আঁকার সফটওয়্যারে পেনসিল দিয়ে হাতে আঁকা, আকৃতি দিয়ে নিখুঁত গোল বা চৌকো, রং ঢালা দিয়ে ঘেরা জায়গা ভরাট, রবার দিয়ে মোছা আর আনডু দিয়ে ভুল ফেরানো যায়; ছবি সেভ হয় PNG বা JPG হিসেবে।", "In a drawing program, the pencil draws freehand, shapes make perfect circles and boxes, fill colours a closed area, the eraser rubs out and undo reverses a mistake; pictures save as PNG or JPG.")
     ],
     teacher: {
       flow: [
@@ -29,7 +32,8 @@
         {m: 12, t: b("বাংলা টাইপ আর ফাইল সেভ করা; ক্রম মেলানো।", "Typing Bangla and saving a file; the ordering game.")},
         {m: 10, t: b("কপি, কাট, পেস্ট, আনডু; বাছাই খেলা।", "Copy, cut, paste and undo; the sorting game.")},
         {m: 18, t: b("ফরম্যাটিং আর নোটিশ সাজানোর ল্যাব। দলে দলে কাজ করাতে পারেন।", "Formatting and the notice lab. This works well in groups.")},
-        {m: 30, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন জোড়ায়।", "MCQs together; the creative question in pairs.")}
+        {m: 15, t: b("আঁকাআঁকি: পেইন্ট খুলে টুলগুলো দেখান, টুল মেলানোর খেলা, তারপর পতাকা আঁকার ল্যাব। কম্পিউটার কম থাকলে প্রজেক্টরে পালা করে।", "Drawing: open Paint and show the tools, play the tool-matching game, then the flag lab. With few computers, take turns on the projector.")},
+        {m: 25, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন জোড়ায়।", "MCQs together; the creative question in pairs.")}
       ],
       discuss: [
         b("হাতে লেখা আর কম্পিউটারে লেখার মধ্যে কোনটার কী সুবিধা?", "What are the advantages of handwriting and of typing?"),
@@ -149,8 +153,43 @@
             res: b("সমস্যাটা কম্পিউটারের নয়, সেভ না করার। খাতাও তো হারায় বা ভেজে!", "The problem wasn't the computer, it was not saving. Notebooks get lost or soaked too!")}
         ]},
 
+      {id: "paint", type: "lesson", tag: b("আঁকাআঁকি", "Drawing"),
+        h: b("কম্পিউটারে আঁকার খাতা", "A drawing book on the computer"),
+        p: b("খাতায় আঁকতে লাগে পেনসিল, রং আর রবার। কম্পিউটারে একই কাজ করা যায় **আঁকার সফটওয়্যার** দিয়ে। উইন্ডোজের সাথে আসে **পেইন্ট** (Paint)। ছোটদের জন্য বিনা মূল্যের **টাক্স পেইন্ট** (Tux Paint) আছে, আর ফোন বা ট্যাবেও আঁকার অ্যাপ পাওয়া যায়। ভুল হলে খাতার মতো পাতা নষ্ট হয় না, এক চাপে ফিরে যাওয়া যায়।",
+          "Drawing in a notebook needs a pencil, colours and an eraser. On a computer you do the same with **drawing software**. Windows comes with **Paint**. For younger children there's the free **Tux Paint**, and phones and tablets have drawing apps too. A mistake doesn't spoil the page: one tap takes you back."),
+        terms: [
+          [b("✏️ পেনসিল ও ব্রাশ", "✏️ Pencil and brush"), b("হাতে আঁকার মতো রেখা টানা; ব্রাশের রেখা মোটা আর নরম।", "Draw lines freehand; a brush makes thicker, softer lines.")],
+          [b("⬛ আকৃতি", "⬛ Shapes"), b("বৃত্ত, আয়তক্ষেত্র, তারা বা তীর এক টানে নিখুঁত।", "Perfect circles, rectangles, stars or arrows in one drag.")],
+          [b("🪣 রং ঢালা", "🪣 Fill"), b("ঘেরা জায়গার ভেতরে চাপ দিলে পুরোটা একসাথে রঙিন।", "Tap inside a closed area to colour all of it at once.")],
+          [b("🧽 রবার", "🧽 Eraser"), b("ভুল অংশ মোছা।", "Rub out a mistake.")],
+          [b("🅰️ লেখা", "🅰️ Text"), b("ছবির ভেতরে লেখা বসানো, যেমন কার্ডে \"শুভ নববর্ষ\"।", "Put words in the picture, like \"Happy New Year\" on a card.")],
+          [b("↶ আনডু", "↶ Undo"), b("শেষ কাজটা বাতিল; কিবোর্ডে Ctrl + Z।", "Cancel the last action; Ctrl + Z on the keyboard.")]
+        ],
+        box: {t: b("আঁকা শেষে File → Save as চেপে ছবিটা **PNG** বা **JPG** হিসেবে সেভ করো, আর ফাইলের এমন নাম দাও যাতে পরে খুঁজে পাও, যেমন \"আমার-পতাকা\"।", "When you're done, use File → Save as to save the picture as **PNG** or **JPG**, with a name you'll find later, like \"my-flag\".")}},
+
+      {id: "toolMatch", type: "game", game: "match", tag: b("খেলা", "Game"),
+        h: b("কোন কাজে কোন টুল? জোড়া মেলাও", "Which tool for which job? Match the pairs"),
+        how: b("প্রতিটা কাজের সাথে ঠিক টুলটা মেলাও।", "Match each job to the right tool."),
+        pairs: [
+          [b("আকাশটা এক চাপে নীল করা", "Make the whole sky blue in one tap"), b("🪣 রং ঢালা", "🪣 Fill")],
+          [b("নিখুঁত গোল সূর্য আঁকা", "Draw a perfectly round sun"), b("⬛ আকৃতি", "⬛ Shapes")],
+          [b("বাঁকা নদীর রেখা টানা", "Draw a winding river"), b("✏️ পেনসিল", "✏️ Pencil")],
+          [b("ভুল দাগ মুছে ফেলা", "Rub out a wrong mark"), b("🧽 রবার", "🧽 Eraser")],
+          [b("ছবিতে \"আমার গ্রাম\" লেখা", "Write \"My village\" on the picture"), b("🅰️ লেখা", "🅰️ Text")]
+        ]},
+
+      {id: "paintLab", type: "lab", lab: "paint", gate: true, tag: b("ল্যাব", "Lab"),
+        h: b("পতাকা আঁকো", "Draw the flag"),
+        tnote: b("প্রজেক্টরে আগে আপনি রং ঢালা দিয়ে পটভূমি সবুজ করে দেখান, তারপর শিক্ষার্থীদের পালা করে লাল বৃত্ত আঁকতে দিন। কঠিন লাগলে \"আবছা ছবি দেখাও\" চালু করুন। পরে নিজের খাতায় বা পেইন্টে নিজের পছন্দের ছবি আঁকতে উৎসাহ দিন।", "On the projector, first fill the background green yourself, then let students take turns drawing the red circle. If it's hard, turn on the faint guide. Afterwards encourage them to draw a picture of their choice in Paint or on paper.")},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("ঘেরা জায়গা এক চাপে রঙিন করতে আঁকার সফটওয়্যারের কোন টুল লাগে?", "Which drawing tool colours a closed area in one tap?"),
+            o: [b("পেনসিল", "Pencil"), b("রং ঢালা", "Fill"), b("রবার", "Eraser"), b("লেখা", "Text")], a: 1,
+            why: b("রং ঢালা টুল ঘেরা জায়গার ভেতরটা পুরো ভরে দেয়।", "The fill tool floods the whole closed area.")},
+          {q: b("আঁকা ছবি কোন ফরম্যাটে সেভ করা যায়?", "Which format can a drawing be saved in?"),
+            o: [b("PNG", "PNG"), b("MP3", "MP3"), b("DOCX", "DOCX"), b("EXE", "EXE")], a: 0,
+            why: b("PNG আর JPG ছবির ফরম্যাট।", "PNG and JPG are picture formats.")},
           {q: b("নিচের কোনটি ওয়ার্ড প্রসেসর?", "Which of these is a word processor?"),
             o: [b("লিব্রেঅফিস রাইটার", "LibreOffice Writer"), b("অ্যান্টিভাইরাস", "Antivirus"), b("ওয়েবক্যাম", "Webcam"), b("পেনড্রাইভ", "Pen drive")], a: 0,
             why: b("এটি লেখা লেখার সফটওয়্যার।", "It's software for writing documents.")},

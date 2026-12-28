@@ -122,6 +122,18 @@ for (const lang of ["bn", "en"]) for (const mode of ["student", "teacher"]) {
           if (!lab.querySelector(".win")) fails.push("pixel not won " + label);
           if (!/৫৪০০০|54000/.test(lab.querySelector("#pxinfo").textContent)) fails.push("pixel info " + label + ": " + lab.querySelector("#pxinfo").textContent);
         }
+        if (s.lab === "paint") {
+          click(lab.querySelector('[data-pt="fill"]')); click(lab.querySelector('[data-pcol="0"]')); click(lab.querySelector('[data-c="0"]'));
+          if (lab.querySelector(".win")) fails.push("paint won too early " + label);
+          click(lab.querySelector('[data-pt="ghost"]'));
+          const reds = Array.from(lab.querySelectorAll(".pc.gh")).map(c => c.getAttribute("data-c"));
+          if (reds.length !== 52) fails.push("paint guide " + label + ": " + reds.length);
+          click(lab.querySelector('[data-pt="pen"]')); click(lab.querySelector('[data-pcol="1"]'));
+          reds.forEach(i => click(lab.querySelector('[data-c="' + i + '"]')));
+          if (!lab.querySelector(".win")) fails.push("paint not won " + label + ": " + lab.querySelector("#ptwin").textContent);
+          click(lab.querySelector('[data-pt="undo"]'));
+          if (lab.querySelector('[data-c="' + reds[reds.length - 1] + '"]').style.background.indexOf("244") < 0 && lab.querySelector('[data-c="' + reds[reds.length - 1] + '"]').style.background.indexOf("f42a41") < 0) {} else fails.push("paint undo " + label);
+        }
         if (s.lab === "binary") {
           const flip = v => { for (let i = 0; i < 8; i++) if ((v >> i) & 1) click(lab.querySelector('[data-bit="' + i + '"]')); };
           [45, 200, 7].forEach(v => { click(lab.querySelector('[data-bs="clear"]')); flip(v); });

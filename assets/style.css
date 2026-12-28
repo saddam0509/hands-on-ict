@@ -975,3 +975,10 @@ body {
 .trophy .tuni.big { animation: hop .8s ease-out 2; }
 @media (prefers-reduced-motion: reduce) { .hero::before, .hero-art, .lvtuni, .lv.now .lvnode .cn, .chead-ic .ic, .cheer, .trophy .tuni.big { animation: none; } }
 html.present .hero::before { animation: none; }
+
+/* paint lab */
+.lab .pal .sw { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
+.lab .pal .sw.on { outline: 3px solid var(--ink); outline-offset: 2px; }
+.lab .pgrid { display: grid; gap: 1px; background: var(--line); border: 2px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 620px; touch-action: none; user-select: none; margin: 10px 0; }
+.lab .pgrid .pc { aspect-ratio: 1; border: 0; padding: 0; background: #fff; cursor: crosshair; min-width: 0; }
+.lab .pgrid .pc.gh { box-shadow: inset 0 0 0 2px rgba(244, 42, 65, .45); }
