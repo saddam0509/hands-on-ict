@@ -6,12 +6,13 @@
   window.ICT.chapters["7-1"] = {
     cls: "7", n: 1, mins: 80,
     title: b("প্রাত্যহিক জীবনে তথ্য ও যোগাযোগ প্রযুক্তি", "ICT in everyday life"),
-    blurb: b("ঘরে বসে সরকারি সেবা, মোবাইলে টাকা পাঠানো, অনলাইনে টিকিট কাটা, মানচিত্রে পথ খোঁজা, দূর থেকে চিকিৎসা, আর এসব ব্যবহারে কী কী সাবধানতা লাগে।", "Public services from home, sending money by phone, buying tickets online, finding the way with maps, healthcare at a distance, and the care each of these needs."),
+    blurb: b("ঘরে বসে সরকারি সেবা, মোবাইলে টাকা পাঠানো, অনলাইনে টিকিট কাটা, মানচিত্রে পথ খোঁজা, দূর থেকে চিকিৎসা, রোবট, আইওটি আর এআই, আর এসব ব্যবহারে কী কী সাবধানতা লাগে।", "Public services from home, sending money by phone, buying tickets online, finding the way with maps, healthcare at a distance, robots, IoT and AI, and the care each of these needs."),
     outcomes: [
       b("দৈনন্দিন জীবনের নানা খাতে আইসিটির ব্যবহার ব্যাখ্যা করতে পারবে", "Explain how ICT is used across everyday life"),
       b("ই-সেবা, ই-কমার্স ও মোবাইল ব্যাংকিং কী তা বলতে পারবে", "Say what e-services, e-commerce and mobile banking are"),
       b("অনলাইনে একটা সেবা নেওয়ার ধাপ সাজাতে পারবে", "Put the steps of using an online service in order"),
       b("মোবাইল ব্যাংকিংয়ে প্রতারণা চিনতে পারবে", "Recognise mobile banking fraud"),
+      b("রোবট, আইওটি আর এআই কী, উদাহরণসহ বলতে পারবে", "Say what robots, IoT and AI are, with examples"),
       b("সবাই কেন সমানভাবে আইসিটির সুবিধা পায় না, ব্যাখ্যা করতে পারবে", "Explain why not everyone benefits equally from ICT")
     ],
     summary: [
@@ -20,6 +21,7 @@
       b("মোবাইল ব্যাংকিংয়ে ফোন দিয়ে টাকা পাঠানো, তোলা আর বিল দেওয়া যায়; পিন বা ওটিপি কাউকে দিতে নেই।", "Mobile banking lets you send money, cash out and pay bills by phone; never share your PIN or one-time code."),
       b("জিপিএস আর ডিজিটাল মানচিত্র পথ দেখায় আর যানজটের খবর দেয়।", "GPS and digital maps show the way and warn of traffic."),
       b("টেলিমেডিসিন দূরের রোগীকে বিশেষজ্ঞের পরামর্শ পৌঁছে দেয়।", "Telemedicine brings specialist advice to distant patients."),
+      b("রোবট নিজে নিজে কাজ করে, আইওটি জিনিসপত্রকে ইন্টারনেটে জোড়ে, আর এআই উদাহরণ দেখে শেখে; এআইয়ের উত্তরও যাচাই করে নিতে হয়।", "Robots work on their own, IoT joins things to the internet, and AI learns from examples; AI's answers still need checking."),
       b("সংযোগ, যন্ত্র বা দক্ষতার অভাবে যারা পিছিয়ে, তাদের কথা ভাবাও আইসিটির অংশ; একে ডিজিটাল বৈষম্য বলে।", "Thinking about people left behind for lack of a connection, a device or skills is part of ICT too; this gap is called the digital divide.")
     ],
     teacher: {
@@ -28,8 +30,9 @@
         {m: 15, t: b("ই-সেবা, ই-কমার্স, মোবাইল ব্যাংকিং। শিক্ষার্থীদের পরিবারে কে কোন সেবা ব্যবহার করেন, জিজ্ঞেস করুন।", "E-services, e-commerce, mobile banking. Ask which services students' families use.")},
         {m: 10, t: b("অনলাইনে সেবা নেওয়ার ধাপ; ক্রম মেলানো।", "Steps of using an online service; the ordering game.")},
         {m: 10, t: b("মোবাইল ব্যাংকিংয়ের প্রতারণা: সিদ্ধান্তের প্রশ্ন।", "Mobile banking fraud: the decision question.")},
-        {m: 12, t: b("মানচিত্র, চিকিৎসা, কৃষি; বাছাই খেলা আর ডিজিটাল বৈষম্য।", "Maps, health, farming; the sorting game and the digital divide.")},
-        {m: 25, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
+        {m: 12, t: b("মানচিত্র, চিকিৎসা, কৃষি; বাছাই খেলা।", "Maps, health, farming; the sorting game.")},
+        {m: 12, t: b("রোবট, আইওটি, এআই: জোড়া মেলানোর খেলা, তারপর এআইয়ের উত্তর যাচাইয়ের প্রশ্ন। শেষে ডিজিটাল বৈষম্য।", "Robots, IoT, AI: the matching game, then the question on checking AI answers. Finish with the digital divide.")},
+        {m: 13, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
       ],
       discuss: [
         b("অনলাইনে কেনাকাটার সুবিধা কী, আর কোন ঝুঁকি আছে?", "What are the benefits of shopping online, and what are the risks?"),
@@ -116,6 +119,42 @@
           {t: b("এসএমএসে বৃষ্টির পূর্বাভাস পেয়ে ফসল কাটা", "Harvesting early after a rain forecast by text"), b: 1}
         ]},
 
+      {id: "smart", type: "lesson", tag: b("নতুন প্রযুক্তি", "New technology"),
+        h: b("রোবট, আইওটি আর এআই", "Robots, IoT and AI"),
+        p: b("চারপাশে এখন এমন যন্ত্রও আছে যেগুলো নিজে নিজে কাজ করে, একে অন্যের সাথে কথা বলে, এমনকি উদাহরণ দেখে শিখে নেয়। এদের তিনটা নাম প্রায়ই শুনবে।", "Some machines around us now work on their own, talk to each other, and even learn from examples. You'll hear three names for them often."),
+        terms: [
+          [b("রোবট", "Robot"), b("প্রোগ্রাম মেনে নিজে নিজে কাজ করা যন্ত্র। কারখানায় গাড়ি জোড়া দেয়, ঘর ঝাড়ু দেয়, আগুন বা ধ্বংসস্তূপের ভেতরে মানুষ খোঁজে।", "A machine that works on its own by following a program. It assembles cars in factories, sweeps floors, and searches fires or rubble for people.")],
+          [b("আইওটি (IoT)", "IoT"), b("ইন্টারনেট অব থিংস, মানে ইন্টারনেটে জোড়া সাধারণ জিনিস। মাটির সেন্সর কৃষকের ফোনে জানিয়ে দেয় জমি শুকিয়ে গেছে; স্মার্ট মিটার জানায় কত বিদ্যুৎ খরচ হলো।", "The Internet of Things: everyday things joined to the internet. A soil sensor tells a farmer's phone the field is dry; a smart meter shows how much electricity was used.")],
+          [b("এআই (AI)", "AI"), b("কৃত্রিম বুদ্ধিমত্তা। অনেক উদাহরণ দেখে যন্ত্র নিজে নিয়ম খুঁজে নেয়। মুখ দেখে ফোনের লক খোলা, কথা শুনে লেখা বানানো, এক ভাষা থেকে আরেক ভাষায় অনুবাদ এআই দিয়ে হয়।", "Artificial intelligence. By seeing many examples, a machine finds the rules itself. Unlocking a phone by your face, turning speech into text and translating between languages all use AI.")]
+        ],
+        box: {t: b("এআই অনেক কাজে দারুণ সাহায্য করে, কিন্তু ভুলও করে। এআই চ্যাটবট আত্মবিশ্বাসের সাথে ভুল তথ্য বলতে পারে। তাই জরুরি কিছু হলে বই, শিক্ষক বা নির্ভরযোগ্য ওয়েবসাইটে মিলিয়ে নিতে হয়।", "AI helps a lot, but it also makes mistakes. An AI chatbot can state wrong facts with full confidence. So for anything important, check it against your book, your teacher or a reliable website.")}},
+
+      {id: "smartMatch", type: "game", game: "match", tag: b("খেলা", "Game"),
+        h: b("কে কোন কাজ করে?", "Who does which job?"),
+        how: b("দুটো কার্ড উল্টাও। প্রযুক্তি আর তার কাজ মিললে কার্ড খোলা থাকবে।", "Flip two cards. When a technology and its job match, they stay open."),
+        pairs: [
+          [b("রোবট", "Robot"), b("কারখানায় গাড়ি জোড়া দেয়", "Assembles cars in a factory")],
+          [b("মাটির সেন্সর", "Soil sensor"), b("জমি শুকালে কৃষককে জানায়", "Tells the farmer when the field is dry")],
+          [b("এআই", "AI"), b("মুখ চিনে ফোনের লক খোলে", "Recognises a face to unlock a phone")],
+          [b("স্মার্ট মিটার", "Smart meter"), b("বিদ্যুৎ খরচ ফোনে দেখায়", "Shows electricity use on a phone")],
+          [b("ড্রোন", "Drone"), b("ওপর থেকে ফসলে ওষুধ ছিটায়", "Sprays crops from above")],
+          [b("চ্যাটবট", "Chatbot"), b("লিখে প্রশ্ন করলে উত্তর দেয়", "Answers questions you type")]
+        ],
+        tnote: b("খেলার পরে জিজ্ঞেস করুন: তোমার বাড়িতে বা এলাকায় এর কোনটা দেখেছ? মোবাইলের মুখ চেনা লক অনেকেই দেখেছে।", "After the game, ask: which of these have you seen at home or around you? Many will have seen face unlock on a phone.")},
+
+      {id: "aiCheck", type: "choice", tag: b("ভেবে দেখো", "Think it through"),
+        h: b("এআই যা বলল, তা-ই কি ঠিক?", "Is whatever the AI said right?"),
+        p: b("তানভীর একটা এআই চ্যাটবটকে জিজ্ঞেস করল, \"বাংলাদেশের সবচেয়ে উঁচু পাহাড় কোনটা?\" চ্যাটবট সুন্দর করে একটা নাম আর উচ্চতা লিখে দিল। কাল তার পরীক্ষা।", "Tanvir asked an AI chatbot, \"What is the highest hill in Bangladesh?\" It wrote back a neat answer with a name and a height. His exam is tomorrow."),
+        q: b("তানভীর এখন কী করলে সবচেয়ে ভালো হয়?", "What's the best thing for Tanvir to do now?"),
+        opts: [
+          {t: b("উত্তরটা মুখস্থ করে ফেলা, এআই তো সব জানে", "Learn the answer by heart; AI knows everything"), s: 0,
+            res: b("এআই সব জানে না। এমন প্রশ্নে সে মাঝে মাঝে ভুল নাম বা ভুল সংখ্যা বানিয়েও বলে।", "AI doesn't know everything. On questions like this it sometimes makes up a wrong name or number.")},
+          {t: b("পাঠ্যবই বা নির্ভরযোগ্য ওয়েবসাইটে মিলিয়ে দেখা", "Check it in the textbook or on a reliable website"), s: 2,
+            res: b("ঠিক। এআই ভালো সহকারী, কিন্তু শেষ কথা নয়। জরুরি তথ্য সবসময় নির্ভরযোগ্য জায়গায় মিলিয়ে নাও।", "Right. AI is a good helper, not the final word. Always check important facts somewhere reliable.")},
+          {t: b("এআই ব্যবহার একদম বাদ দেওয়া", "Stop using AI completely"), s: 1,
+            res: b("এতটা দরকার নেই। বুঝিয়ে বলা বা ধারণা দেওয়ায় এআই কাজে লাগে। শুধু যাচাই করে নিতে হয়।", "No need to go that far. AI is useful for explaining things and giving ideas. You just have to check.")}
+        ]},
+
       {id: "divide", type: "lesson", tag: b("সবার জন্য কি সমান?", "Is it equal for everyone?"),
         h: b("ডিজিটাল বৈষম্য", "The digital divide"),
         p: b("আইসিটির সুবিধা সবাই সমানভাবে পায় না। কারও এলাকায় নেটওয়ার্ক দুর্বল, কারও স্মার্টফোন কেনার সামর্থ্য নেই, আবার কেউ পড়তে বা যন্ত্র চালাতে জানেন না। যারা আইসিটি ব্যবহার করতে পারে আর যারা পারে না, তাদের মধ্যের এই ফারাককে ডিজিটাল বৈষম্য বলে।", "Not everyone gets ICT's benefits equally. Some areas have weak networks, some families can't afford a smartphone, and some people can't read or use the devices. This gap between those who can use ICT and those who can't is called the digital divide."),
@@ -129,6 +168,12 @@
 
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("ইন্টারনেটে যুক্ত হয়ে নিজে তথ্য পাঠায় এমন সাধারণ জিনিসের প্রযুক্তিকে কী বলে?", "What do we call everyday things that join the internet and send information by themselves?"),
+            o: [b("ই-কমার্স", "E-commerce"), b("আইওটি", "IoT"), b("জিপিএস", "GPS"), b("টেলিমেডিসিন", "Telemedicine")], a: 1,
+            why: b("আইওটি মানে ইন্টারনেট অব থিংস।", "IoT means the Internet of Things.")},
+          {q: b("মুখ দেখে মোবাইলের লক খোলায় কোন প্রযুক্তি কাজ করে?", "Which technology unlocks a phone by looking at your face?"),
+            o: [b("কৃত্রিম বুদ্ধিমত্তা", "Artificial intelligence"), b("ব্লুটুথ", "Bluetooth"), b("মোবাইল ব্যাংকিং", "Mobile banking"), b("ই-সেবা", "E-services")], a: 0,
+            why: b("এআই অনেক ছবি দেখে মুখ চিনতে শেখে।", "AI learns to recognise faces from many pictures.")},
           {q: b("অনলাইনে কেনাবেচাকে কী বলে?", "What is buying and selling online called?"),
             o: [b("টেলিমেডিসিন", "Telemedicine"), b("ই-কমার্স", "E-commerce"), b("জিপিএস", "GPS"), b("ব্রডব্যান্ড", "Broadband")], a: 1,
             why: b("ই মানে ইলেকট্রনিক।", "e stands for electronic.")},

@@ -1,19 +1,21 @@
-/* Class 7, Chapter 2: Computer hardware.
+/* Class 7, Chapter 2: The parts of ICT (2027 title; was "Computer hardware").
+   2027 additions (3D printer, VR) built from news reports of the book's plan; check against the printed book once NCTB posts it.
    Original teaching text written for this site, following the chapter's learning outcomes. Not copied from the NCTB book. */
 (function () {
   function b(bn, en) { return {bn: bn, en: en}; }
   var I2 = [b("i ও ii", "i and ii"), b("i ও iii", "i and iii"), b("ii ও iii", "ii and iii"), b("i, ii ও iii", "i, ii and iii")];
 
   window.ICT.chapters["7-2"] = {
-    cls: "7", n: 2, mins: 85,
-    title: b("কম্পিউটার-সংশ্লিষ্ট যন্ত্রপাতি", "Computer hardware"),
-    blurb: b("বড়-ছোট নানা রকম কম্পিউটার, ভেতরের সিপিইউ, র‍্যাম আর রম, তথ্য রাখার জায়গা, আর যন্ত্র জোড়া লাগানোর পোর্ট।", "Computers big and small, the CPU, RAM and ROM inside, places to store data, and the ports that connect devices."),
+    cls: "7", n: 2, mins: 90,
+    title: b("তথ্য ও যোগাযোগ প্রযুক্তির উপাদানসমূহ", "The parts of ICT"),
+    blurb: b("বড়-ছোট নানা রকম কম্পিউটার, ভেতরের সিপিইউ, র‍্যাম আর রম, তথ্য রাখার জায়গা, যন্ত্র জোড়া লাগানোর পোর্ট, আর নতুন যন্ত্র থ্রিডি প্রিন্টার ও ভিআর চশমা।", "Computers big and small, the CPU, RAM and ROM inside, places to store data, the ports that connect devices, and two newer devices: 3D printers and VR headsets."),
     outcomes: [
       b("আকার ও ক্ষমতা অনুযায়ী কম্পিউটারের প্রকারভেদ বলতে পারবে", "Name the types of computer by size and power"),
       b("অ্যানালগ, ডিজিটাল ও হাইব্রিড কম্পিউটারের পার্থক্য করতে পারবে", "Tell analogue, digital and hybrid computers apart"),
       b("সিপিইউর কাজ ব্যাখ্যা করতে পারবে", "Explain what the CPU does"),
       b("র‍্যাম ও রমের পার্থক্য করতে পারবে", "Tell RAM and ROM apart"),
-      b("কোন পোর্টে কোন যন্ত্র লাগে তা শনাক্ত করতে পারবে", "Match devices to the right ports")
+      b("কোন পোর্টে কোন যন্ত্র লাগে তা শনাক্ত করতে পারবে", "Match devices to the right ports"),
+      b("থ্রিডি প্রিন্টার আর ভিআর চশমা কী কাজ করে, বলতে পারবে", "Say what 3D printers and VR headsets do")
     ],
     summary: [
       b("আকার আর ক্ষমতা অনুযায়ী কম্পিউটার চার রকম: সুপার, মেইনফ্রেম, মিনি আর মাইক্রো। আমাদের ল্যাপটপ আর ডেস্কটপ মাইক্রো কম্পিউটার।", "By size and power there are four kinds: super, mainframe, mini and micro. Our laptops and desktops are microcomputers."),
@@ -21,7 +23,8 @@
       b("সিপিইউ কম্পিউটারের মস্তিষ্ক। এর ভেতরে গাণিতিক-যুক্তি অংশ, নিয়ন্ত্রণ অংশ আর রেজিস্টার থাকে।", "The CPU is the computer's brain. Inside are the arithmetic logic unit, the control unit and registers."),
       b("র‍্যাম চলতি কাজ রাখে, বিদ্যুৎ গেলে মুছে যায়। রম চালু হওয়ার নির্দেশ রাখে, মোছে না।", "RAM holds current work and is wiped when power goes. ROM holds start-up instructions and is not wiped."),
       b("হার্ডডিস্ক, এসএসডি আর পেনড্রাইভে স্থায়ীভাবে তথ্য থাকে।", "Hard disks, SSDs and pen drives store data permanently."),
-      b("ইউএসবি, এইচডিএমআই, অডিও আর ল্যান পোর্ট দিয়ে নানা যন্ত্র জোড়া হয়।", "USB, HDMI, audio and LAN ports connect different devices.")
+      b("ইউএসবি, এইচডিএমআই, অডিও আর ল্যান পোর্ট দিয়ে নানা যন্ত্র জোড়া হয়।", "USB, HDMI, audio and LAN ports connect different devices."),
+      b("থ্রিডি প্রিন্টার নকশা থেকে স্তরে স্তরে আসল জিনিস বানায়; ভিআর চশমা চোখের সামনে কৃত্রিম জগৎ দেখায়।", "A 3D printer builds real objects from a design, layer by layer; a VR headset shows a made-up world in front of your eyes.")
     ],
     teacher: {
       flow: [
@@ -30,7 +33,8 @@
         {m: 8, t: b("অ্যানালগ, ডিজিটাল, হাইব্রিড: থার্মোমিটার আর ঘড়ির উদাহরণ দিন।", "Analogue, digital, hybrid: use a thermometer and a clock as examples.")},
         {m: 15, t: b("সিপিইউ, র‍্যাম, রম; টেবিলে রেখে তুলনা আর সিদ্ধান্তের প্রশ্ন।", "CPU, RAM, ROM; the table comparison and the decision question.")},
         {m: 12, t: b("সম্ভব হলে একটা পুরোনো সিপিইউ বাক্স খুলে দেখান; পোর্ট মেলানো।", "If you can, open an old computer case; matching ports.")},
-        {m: 30, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
+        {m: 12, t: b("থ্রিডি প্রিন্টার আর ভিআর চশমা। ইউটিউবে থ্রিডি প্রিন্টারের কাজের একটা ছোট ভিডিও দেখাতে পারেন। তারপর যন্ত্রের রেস, দল করে।", "3D printers and VR headsets. You could show a short video of a 3D printer at work. Then the device race, in teams.")},
+        {m: 23, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
       ],
       discuss: [
         b("মোবাইল ফোনকে কি কম্পিউটার বলা যায়? কেন?", "Can a mobile phone be called a computer? Why?"),
@@ -133,8 +137,43 @@
           {t: b("প্রিন্টার", "Printer"), b: 0}
         ]},
 
+      {id: "newDev", type: "lesson", tag: b("নতুন যন্ত্র", "New devices"),
+        h: b("থ্রিডি প্রিন্টার আর ভিআর চশমা", "3D printers and VR headsets"),
+        p: b("সাধারণ প্রিন্টার কাগজে ছাপে, আর মনিটর সমান পর্দায় ছবি দেখায়। নতুন দুটো যন্ত্র এর চেয়ে একধাপ এগিয়ে।", "An ordinary printer prints on paper, and a monitor shows pictures on a flat screen. Two newer devices go a step further."),
+        terms: [
+          [b("থ্রিডি প্রিন্টার", "3D printer"), b("কম্পিউটারে আঁকা নকশা দেখে গলানো প্লাস্টিক বা অন্য উপাদান স্তরে স্তরে বসিয়ে আসল জিনিস বানায়। খেলনা, যন্ত্রের খুচরা অংশ, এমনকি কৃত্রিম হাত-পাও বানানো যায়।", "Builds a real object from a design on the computer by laying down melted plastic or other material one thin layer at a time. It can make toys, machine spare parts, even artificial hands and legs.")],
+          [b("ভিআর চশমা", "VR headset"), b("চোখের সামনে দুটো ছোট পর্দা থাকে। মাথা ঘোরালে ছবিও ঘোরে, তাই মনে হয় তুমি অন্য কোনো জায়গায় দাঁড়িয়ে আছ। ভিআর মানে ভার্চুয়াল রিয়্যালিটি, বা কৃত্রিম বাস্তবতা।", "Two small screens sit in front of your eyes. When you turn your head the picture turns too, so it feels like you're standing somewhere else. VR stands for virtual reality.")]
+        ],
+        pts: [
+          b("**থ্রিডি প্রিন্টার** আউটপুট যন্ত্র: কম্পিউটারের নকশাকে হাতে ধরা যায় এমন জিনিসে বদলে দেয়।", "A **3D printer** is an output device: it turns a design in the computer into something you can hold."),
+          b("**ভিআর চশমা** আউটপুটও দেয় (ছবি আর শব্দ), আবার মাথা কোন দিকে ঘুরল সেই তথ্য ইনপুট হিসেবেও নেয়।", "A **VR headset** gives output (pictures and sound) and also takes input: which way your head turned."),
+          b("ভিআর দিয়ে ঘরে বসেই সুন্দরবন ঘোরা, মানবদেহের ভেতর দেখা, কিংবা বিমান চালানোর অনুশীলন করা যায়।", "With VR you can tour the Sundarbans from home, look inside the human body, or practise flying a plane.")
+        ],
+        box: {t: b("ভিআর চশমা একটানা বেশিক্ষণ পরলে মাথা ঘোরা বা চোখে চাপ লাগতে পারে। মাঝে মাঝে বিরতি নিতে হয়।", "Wearing a VR headset for a long time can make you dizzy or strain your eyes. Take breaks now and then.")}},
+
+      {id: "devRace", type: "game", game: "race", secs: 12, tag: b("খেলা", "Game"),
+        h: b("যন্ত্রের রেস: ঠিক না ভুল?", "Device race: true or false?"),
+        how: b("প্রতিটা কথা পড়ে তাড়াতাড়ি বলো ঠিক না ভুল। তিনটা হার্ট আছে, ভুল হলে একটা যাবে।", "Read each statement and say quickly whether it's true or false. You have three hearts, and a wrong answer costs one."),
+        qs: [
+          {t: b("থ্রিডি প্রিন্টার কাগজে রঙিন ছবি ছাপে।", "A 3D printer prints colour pictures on paper."), a: false, why: b("থ্রিডি প্রিন্টার স্তরে স্তরে আসল জিনিস বানায়।", "A 3D printer builds real objects layer by layer.")},
+          {t: b("ভিআর চশমা পরে মাথা ঘোরালে চোখের সামনের ছবিও ঘোরে।", "When you turn your head in a VR headset, the picture turns too."), a: true},
+          {t: b("র‍্যামের তথ্য বিদ্যুৎ চলে গেলে মুছে যায়।", "RAM's data is wiped when the power goes."), a: true},
+          {t: b("সিপিইউকে কম্পিউটারের মস্তিষ্ক বলা হয়।", "The CPU is called the computer's brain."), a: true},
+          {t: b("থ্রিডি প্রিন্টার দিয়ে কৃত্রিম হাত বানানো সম্ভব।", "A 3D printer can make an artificial hand."), a: true, why: b("অনেক দেশে কম খরচে এভাবে কৃত্রিম অঙ্গ বানানো হচ্ছে।", "Low-cost artificial limbs are made this way in many countries.")},
+          {t: b("পেনড্রাইভে রাখা ফাইল কম্পিউটার বন্ধ করলেই হারিয়ে যায়।", "Files on a pen drive vanish as soon as the computer is switched off."), a: false, why: b("পেনড্রাইভ স্থায়ী সংরক্ষণ যন্ত্র।", "A pen drive is permanent storage.")},
+          {t: b("ভিআর চশমা টানা কয়েক ঘণ্টা পরে থাকাই ভালো।", "It's best to wear a VR headset for hours on end."), a: false, why: b("মাঝে মাঝে বিরতি নিতে হয়।", "You should take breaks.")},
+          {t: b("মোবাইল ফোনও একধরনের মাইক্রো কম্পিউটার।", "A mobile phone is a kind of microcomputer too."), a: true}
+        ],
+        tnote: b("দুই দলে ভাগ করে খেলুন। শিক্ষক মোডে টাইমার বন্ধ থাকে।", "Play it in two teams. The timer is off in teacher mode.")},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("কম্পিউটারের নকশা দেখে স্তরে স্তরে আসল জিনিস বানায় কোন যন্ত্র?", "Which device builds a real object layer by layer from a computer design?"),
+            o: [b("স্ক্যানার", "Scanner"), b("থ্রিডি প্রিন্টার", "3D printer"), b("প্রজেক্টর", "Projector"), b("ওয়েবক্যাম", "Webcam")], a: 1,
+            why: b("থ্রিডি প্রিন্টার নকশাকে হাতে ধরা যায় এমন জিনিসে বদলায়।", "A 3D printer turns a design into something you can hold.")},
+          {q: b("ভিআর এর পূর্ণরূপ কী?", "What does VR stand for?"),
+            o: [b("ভিডিও রেকর্ডার", "Video recorder"), b("ভার্চুয়াল রিয়্যালিটি", "Virtual reality"), b("ভয়েস রিডার", "Voice reader"), b("ভিজুয়াল র‍্যাম", "Visual RAM")], a: 1,
+            why: b("বাংলায় কৃত্রিম বাস্তবতা।", "In Bangla, কৃত্রিম বাস্তবতা.")},
           {q: b("সবচেয়ে শক্তিশালী কম্পিউটার কোনটি?", "Which is the most powerful kind of computer?"),
             o: [b("মাইক্রো", "Micro"), b("মিনি", "Mini"), b("মেইনফ্রেম", "Mainframe"), b("সুপার", "Super")], a: 3,
             why: b("আবহাওয়া আর মহাকাশ গবেষণায় লাগে।", "Used for weather and space research.")},

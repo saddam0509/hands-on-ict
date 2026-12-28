@@ -58,7 +58,7 @@ for (const lang of ["bn", "en"]) for (const mode of ["student", "teacher"]) {
         if (mode === "student") {
           const g = (sel) => lab.querySelector(sel);
           if (s.game === "robot") {
-            const SOL = { "6-6/robo1": [["f","f","f","f"], ["f","r","f","f","r","f"], ["f","r","f","f","l","f","f","f"]], "6-6/robo2": [[["L",8],"f","E"], [["L",3],"f","r","f","l","E"]] };
+            const SOL = { "6-6/robo1": [["f","f","f","f"], ["f","r","f","f","r","f"], ["f","r","f","f","l","f","f","f"]], "6-6/robo2": [[["L",8],"f","E"], [["L",3],"f","r","f","l","E"]], "7-6/robo": [[["L",3],"f","f","r","E"], [["L",3],"f","l","f","r","E"], [["L",6],"f","E","r","f","f","r",["L",6],"f","E"]] };
             const sol = SOL[k + "/" + s.id];
             if (!sol) fails.push("no robot solution in test " + label);
             else for (let lv = 0; lv < sol.length; lv++) {
