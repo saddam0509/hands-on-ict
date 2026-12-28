@@ -138,6 +138,19 @@
           b("বড়দের সাহায্যে ওই অ্যাকাউন্ট ব্লক আর রিপোর্ট করবে", "With an adult's help, block and report the account")],
         after: b("মনে রাখো, এটা তোমার দোষ নয়, আর একা সহ্য করারও দরকার নেই। অনলাইনে কাউকে হেয় করা বা ভয় দেখানোকে সাইবার বুলিং বলে। নিজেও কখনো কারও সাথে এমন কোরো না।", "Remember, it isn't your fault, and you don't have to put up with it alone. Putting someone down or scaring them online is called cyberbullying. Never do it to anyone yourself.")},
 
+      {id: "safeRace", type: "game", game: "race", secs: 14, tag: b("খেলা", "Game"),
+        h: b("নিরাপদ অভ্যাসের রেস", "Safe habits race"),
+        how: b("প্রতিটা কথা পড়ে তাড়াতাড়ি বলো ঠিক না ভুল। তিনটা হার্ট আছে।", "Read each statement and say quickly whether it's true or false. You have three hearts."),
+        qs: [
+          {t: b("কম্পিউটারে বসলে পিঠ সোজা রাখা ভালো।", "Sitting with a straight back at a computer is good."), a: true},
+          {t: b("পাসওয়ার্ড প্রিয় বন্ধুকে বলে রাখা যায়।", "You can tell your best friend your password."), a: false, why: b("পাসওয়ার্ড নিজের কাছেই রাখো।", "Keep your password to yourself.")},
+          {t: b("২০ মিনিট পরপর দূরে তাকিয়ে চোখকে বিশ্রাম দেওয়া উচিত।", "Every 20 minutes you should look far away to rest your eyes."), a: true},
+          {t: b("অচেনা পেনড্রাইভ পেলে সাথে সাথে খুলে দেখা ভালো।", "If you find an unknown pen drive, open it straight away."), a: false, why: b("ভাইরাস থাকতে পারে।", "It may carry a virus.")},
+          {t: b("অ্যান্টিভাইরাস হালনাগাদ রাখা দরকার।", "Antivirus should be kept up to date."), a: true},
+          {t: b("রাতে অন্ধকারে খুব কাছ থেকে ফোন দেখা চোখের জন্য ভালো।", "Looking at a phone up close in the dark is good for your eyes."), a: false, why: b("চোখে চাপ পড়ে, ঘুমও কমে।", "It strains your eyes and cuts your sleep.")},
+          {t: b("ভালো পাসওয়ার্ডে অক্ষর, সংখ্যা আর চিহ্ন মেশানো থাকে।", "A good password mixes letters, numbers and symbols."), a: true}
+        ]},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
           {q: b("কম্পিউটারের পর্দা থেকে কমপক্ষে কত দূরে বসা উচিত?", "At least how far from a computer screen should you sit?"),

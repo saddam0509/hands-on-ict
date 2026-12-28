@@ -163,6 +163,19 @@
         ]},
         tnote: b("দুই মিনিটের খেলা: আপনি কাজের নাম বলবেন, যে আগে সঠিক শর্টকাট বলবে সে এক পয়েন্ট।", "Two-minute game: you name an action, and the first student to call out the right shortcut gets a point.")},
 
+      {id: "keyMatch", type: "game", game: "match", tag: b("খেলা", "Game"),
+        h: b("শর্টকাটের জোড়া মেলাও", "Match the shortcuts"),
+        how: b("প্রতিটা কিবোর্ড শর্টকাটের সাথে তার কাজ মেলাও।", "Match each keyboard shortcut to what it does."),
+        pairs: [
+          ["Ctrl + C", b("কপি", "Copy")],
+          ["Ctrl + V", b("পেস্ট", "Paste")],
+          ["Ctrl + Z", b("আনডু, শেষ কাজ বাতিল", "Undo the last action")],
+          ["Ctrl + S", b("সেভ", "Save")],
+          ["Ctrl + B", b("লেখা বোল্ড", "Bold text")],
+          ["Ctrl + P", b("প্রিন্ট", "Print")]
+        ],
+        tnote: b("খেলার পর প্রজেক্টরে ওয়ার্ড প্রসেসর খুলে শিক্ষার্থীদের বলুন মাউস না ছুঁয়ে একটা লাইন কপি করে বোল্ড করতে।", "After the game, open a word processor on the projector and ask a student to copy a line and make it bold without touching the mouse.")},
+
       {id: "sheet", type: "lesson", tag: b("স্প্রেডশিট", "Spreadsheets"),
         h: b("হিসাবের খাতা, কম্পিউটারে", "An accounts book on the computer"),
         p: b("স্প্রেডশিট হলো ঘর কাটা বিশাল একটা খাতা, যেখানে সংখ্যা রেখে নিজে থেকে হিসাব করানো যায়। যেমন MS Excel, LibreOffice Calc, Google Sheets।", "A spreadsheet is a huge ruled book of boxes where you keep numbers and let the computer do the sums. Examples are MS Excel, LibreOffice Calc and Google Sheets."),

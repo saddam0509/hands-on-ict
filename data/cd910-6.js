@@ -136,6 +136,16 @@
         ],
         box: {t: b("ডেটাবেজের নিরাপত্তা: পাসওয়ার্ড, কে কী দেখতে পারবে তার অনুমতি, আর নিয়মিত ব্যাকআপ।", "Database security: passwords, permissions for who can see what, and regular backups.")}},
 
+      {id: "dbmsCatch", type: "game", game: "catch", need: 5, tag: b("খেলা", "Game"),
+        h: b("ডেটাবেজ সফটওয়্যার ধরো!", "Catch the database software!"),
+        how: b("ওপর থেকে নানা সফটওয়্যারের নাম পড়ছে। যেগুলো ডেটাবেজ ম্যানেজমেন্ট সিস্টেম (DBMS), শুধু সেগুলোতে চাপ দাও। ৫টা ধরলেই জয়!", "Software names are falling. Tap only the database management systems (DBMS). Catch 5 to win!"),
+        target: b("ডিবিএমএস", "DBMS"),
+        items: [
+          {t: "MS Access", ok: true}, {t: "MySQL", ok: true}, {t: "Oracle Database", ok: true},
+          {t: "PostgreSQL", ok: true}, {t: "LibreOffice Base", ok: true}, {t: "SQLite", ok: true},
+          {t: "MS Paint", ok: false}, {t: "VLC Media Player", ok: false}, {t: "Google Chrome", ok: false}, {t: "Photoshop", ok: false}
+        ]},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
           {q: b("DBMS-এর পূর্ণরূপ কী?", "What does DBMS stand for?"),

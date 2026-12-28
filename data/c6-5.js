@@ -128,6 +128,23 @@
         h: b("শিক্ষককে ইমেইল পাঠাও", "Email your teacher"),
         tnote: b("এই ইমেইল আসলে কোথাও যায় না; এটা অনুশীলন। example.com ঠিকানাগুলো শুধু উদাহরণের জন্য সংরক্ষিত।", "This email doesn't really go anywhere; it's practice. example.com addresses are reserved just for examples.")},
 
+      {id: "netCatch", type: "game", game: "catch", need: 5, tag: b("খেলা", "Game"),
+        h: b("ইন্টারনেটের সেবা ধরো!", "Catch the internet services!"),
+        how: b("ওপর থেকে নানা জিনিস পড়ছে। যেগুলো ব্যবহারে ইন্টারনেট লাগে, শুধু সেগুলোতে চাপ দাও। ৫টা ধরলেই জয়!", "Things are falling from the top. Tap only the ones that need the internet. Catch 5 to win!"),
+        target: b("ইন্টারনেটের সেবা", "Internet services"),
+        items: [
+          {t: b("ইমেইল পাঠানো", "Sending an email"), ok: true},
+          {t: b("ভিডিও কলে নানুর সাথে কথা", "A video call with Grandma"), ok: true},
+          {t: b("সার্চ ইঞ্জিনে খোঁজা", "Searching on a search engine"), ok: true},
+          {t: b("অনলাইন সংবাদপত্র পড়া", "Reading an online newspaper"), ok: true},
+          {t: b("অনলাইন ক্লাসে যোগ দেওয়া", "Joining an online class"), ok: true},
+          {t: b("ইউটিউবে ভিডিও দেখা", "Watching a video on YouTube"), ok: true},
+          {t: b("ক্যালকুলেটরে যোগ করা", "Adding on a calculator"), ok: false},
+          {t: b("ছাপা বই পড়া", "Reading a printed book"), ok: false},
+          {t: b("খাতায় ছবি আঁকা", "Drawing in a notebook"), ok: false},
+          {t: b("টর্চ জ্বালানো", "Switching on a torch"), ok: false}
+        ]},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
           {q: b("নিচের কোনটি ওয়েব ব্রাউজার?", "Which of these is a web browser?"),

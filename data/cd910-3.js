@@ -155,6 +155,18 @@
         ],
         box: {t: b("যে বিজ্ঞাপন তাড়াহুড়ো করায় আর অবিশ্বাস্য আয়ের কথা বলে, সেখানে টাকা পাঠানোর আগে দশবার ভাবো।", "If an advert rushes you and promises unbelievable income, think ten times before sending money.")}},
 
+      {id: "contentMatch", type: "game", game: "match", tag: b("খেলা", "Game"),
+        h: b("ডিজিটাল কনটেন্টের জোড়া মেলাও", "Match the digital content"),
+        how: b("প্রতিটা ডিজিটাল কনটেন্টের সাথে তা দিয়ে কীভাবে শেখা যায়, মেলাও।", "Match each kind of digital content to how you learn with it."),
+        pairs: [
+          [b("ই-বুক", "E-book"), b("ফোন বা ট্যাবে বই পড়া", "Reading a book on a phone or tablet")],
+          [b("ভিডিও টিউটোরিয়াল", "Video tutorial"), b("দেখে দেখে শেখা", "Learning by watching")],
+          [b("পডকাস্ট", "Podcast"), b("কানে শুনে শেখা", "Learning by listening")],
+          [b("অনলাইন কুইজ", "Online quiz"), b("নিজেকে যাচাই করা", "Testing yourself")],
+          [b("ডিজিটাল অভিধান", "Digital dictionary"), b("শব্দের অর্থ আর উচ্চারণ", "Word meanings and pronunciation")],
+          [b("ভার্চুয়াল ল্যাব", "Virtual lab"), b("ঘরে বসে বিজ্ঞানের পরীক্ষা", "Science experiments from home")]
+        ]},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
           {q: b("কম্পিউটার বা মোবাইলে যা পড়া, দেখা বা শোনা যায়, তাকে কী বলে?", "What do we call anything we read, watch or hear on a computer or phone?"),

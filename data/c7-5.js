@@ -111,6 +111,22 @@
         ],
         box: {t: b("ইন্টারনেট পড়ার বই খুঁজে দিতে পারে, কিন্তু পড়াটা তোমাকেই করতে হয়।", "The internet can find the book for you, but you still have to do the reading.")}},
 
+      {id: "studyCatch", type: "game", game: "catch", need: 5, tag: b("খেলা", "Game"),
+        h: b("মনোযোগের বন্ধু ধরো!", "Catch the focus helpers!"),
+        how: b("অনলাইনে পড়ার সময় যে অভ্যাসগুলো মনোযোগ ধরে রাখে, শুধু সেগুলোতে চাপ দাও। ৫টা ধরলেই জয়!", "Tap only the habits that keep you focused while studying online. Catch 5 to win!"),
+        target: b("মনোযোগের অভ্যাস", "Focus habits"),
+        items: [
+          {t: b("পড়ার সময় নোটিফিকেশন বন্ধ", "Notifications off while studying"), ok: true},
+          {t: b("২৫ মিনিট পড়া, ৫ মিনিট বিরতি", "25 minutes of study, a 5-minute break"), ok: true},
+          {t: b("খাতায় ছোট নোট লেখা", "Making short notes in a notebook"), ok: true},
+          {t: b("শুধু দরকারি একটা ট্যাব খোলা", "Only the one tab you need open"), ok: true},
+          {t: b("ভিডিও শেষে নিজেকে প্রশ্ন করা", "Quizzing yourself after a video"), ok: true},
+          {t: b("পড়তে পড়তে গেম খেলা", "Playing games while studying"), ok: false},
+          {t: b("একসাথে দশটা ট্যাব খোলা", "Ten tabs open at once"), ok: false},
+          {t: b("প্রতি মিনিটে মেসেজ দেখা", "Checking messages every minute"), ok: false},
+          {t: b("মাঝরাত পর্যন্ত ভিডিও দেখা", "Watching videos until midnight"), ok: false}
+        ]},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
           {q: b("বইয়ের ডিজিটাল রূপকে কী বলে?", "What is the digital form of a book called?"),

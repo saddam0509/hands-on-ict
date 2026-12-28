@@ -156,6 +156,16 @@
           b("আসল ঠিকানায় খুলে সব লিংক যাচাই", "Open the real address and check every link")],
         after: b("ডোমেইন আর হোস্টিং আগে-পরে নেওয়া যায়, তবে পাতাগুলো নিজের কম্পিউটারে পরীক্ষা করে নেওয়াটা সবসময় আপলোডের আগে।", "Domain and hosting can be done in either order, but always test the pages on your own computer before uploading.")},
 
+      {id: "tagCatch", type: "game", game: "catch", need: 5, tag: b("খেলা", "Game"),
+        h: b("সঠিক HTML ট্যাগ ধরো!", "Catch the real HTML tags!"),
+        how: b("ওপর থেকে ট্যাগ পড়ছে। যেগুলো আসল HTML ট্যাগ, শুধু সেগুলোতে চাপ দাও। ৫টা ধরলেই জয়!", "Tags are falling. Tap only the real HTML tags. Catch 5 to win!"),
+        target: b("আসল HTML ট্যাগ", "Real HTML tags"),
+        items: [
+          {t: "<p>", ok: true}, {t: "<img>", ok: true}, {t: "<table>", ok: true}, {t: "<a>", ok: true},
+          {t: "<br>", ok: true}, {t: "<h1>", ok: true}, {t: "<li>", ok: true},
+          {t: "<para>", ok: false}, {t: "<bold>", ok: false}, {t: "<heading>", ok: false}, {t: "<colour>", ok: false}
+        ]},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
           {q: b("HTML এর পূর্ণরূপ কী?", "What does HTML stand for?"),

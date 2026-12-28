@@ -248,6 +248,20 @@
           {t: b("মেনু থেকে ১, ২ বা ৩ বাছাই অনুযায়ী আলাদা কাজ", "Do a different job for menu choice 1, 2 or 3"), b: 2}
         ]},
 
+      {id: "cRace", type: "game", game: "race", secs: 15, tag: b("খেলা", "Game"),
+        h: b("C প্রোগ্রামিংয়ের রেস", "C programming race"),
+        how: b("প্রতিটা কথা পড়ে তাড়াতাড়ি বলো ঠিক না ভুল। তিনটা হার্ট আছে।", "Read each statement and say quickly whether it's true or false. You have three hearts."),
+        qs: [
+          {t: b("C-তে printf() আউটপুট দেখায়।", "printf() shows output in C."), a: true},
+          {t: b("int চলকে দশমিক ভগ্নাংশ রাখা যায়।", "An int variable can hold a decimal fraction."), a: false, why: b("ভগ্নাংশের জন্য float বা double।", "Use float or double for fractions.")},
+          {t: b("%d দিয়ে int ছাপা হয়।", "%d prints an int."), a: true},
+          {t: b("C-তে অ্যারের প্রথম ইনডেক্স ১।", "The first array index in C is 1."), a: false, why: b("ইনডেক্স শুরু ০ থেকে।", "Indexes start at 0.")},
+          {t: b("do-while লুপ অন্তত একবার চলে।", "A do-while loop runs at least once."), a: true},
+          {t: b("C-তে = আর == একই কাজ করে।", "In C, = and == do the same thing."), a: false, why: b("= মান বসায়, == তুলনা করে।", "= assigns; == compares.")},
+          {t: b("C কেস-সেনসিটিভ, তাই Sum আর sum আলাদা চলক।", "C is case-sensitive, so Sum and sum are different variables."), a: true},
+          {t: b("প্রতিটা নির্দেশ সেমিকোলন দিয়ে শেষ হয়।", "Each statement ends with a semicolon."), a: true}
+        ]},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
           {q: b("কোন অনুবাদক পুরো প্রোগ্রাম একসাথে অনুবাদ করে?", "Which translator translates the whole program at once?"),

@@ -175,6 +175,20 @@
           [b("কাউন্টার", "Counter"), b("প্রতিটি ঘড়ির স্পন্দনে (ক্লক পালস) এক করে গোনে। ডিজিটাল ঘড়ি আর টাইমারে থাকে", "Counts up one on every clock pulse; found in digital clocks and timers")]
         ]},
 
+      {id: "numRace", type: "game", game: "race", secs: 15, tag: b("খেলা", "Game"),
+        h: b("সংখ্যা আর গেটের রেস", "Numbers and gates race"),
+        how: b("প্রতিটা কথা পড়ে তাড়াতাড়ি বলো ঠিক না ভুল। তিনটা হার্ট আছে।", "Read each statement and say quickly whether it's true or false. You have three hearts."),
+        qs: [
+          {t: b("(1010)₂ = (10)₁₀", "(1010)₂ = (10)₁₀"), a: true},
+          {t: b("হেক্সাডেসিমেলে F মানে ১৫।", "F means 15 in hexadecimal."), a: true},
+          {t: b("অক্টাল পদ্ধতিতে 8 একটা অঙ্ক।", "8 is a digit in octal."), a: false, why: b("অক্টালের অঙ্ক ০ থেকে ৭।", "Octal digits run from 0 to 7.")},
+          {t: b("AND গেটে সব ইনপুট ১ হলে তবেই আউটপুট ১।", "An AND gate outputs 1 only when every input is 1."), a: true},
+          {t: b("NOT গেটের দুটো ইনপুট থাকে।", "A NOT gate has two inputs."), a: false, why: b("NOT গেটের ইনপুট একটা।", "A NOT gate has one input.")},
+          {t: b("NAND আর NOR গেটকে সার্বজনীন গেট বলে।", "NAND and NOR are called universal gates."), a: true},
+          {t: b("(11)₂ + (1)₂ = (100)₂", "(11)₂ + (1)₂ = (100)₂"), a: true},
+          {t: b("ইউনিকোড দিয়ে বাংলা লেখা যায় না।", "Bangla can't be written with Unicode."), a: false, why: b("ইউনিকোডে বাংলাসহ পৃথিবীর প্রায় সব লিপি আছে।", "Unicode covers nearly every script, Bangla included.")}
+        ]},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
           {q: b("হেক্সাডেসিমেল সংখ্যা পদ্ধতির ভিত্তি কত?", "What is the base of the hexadecimal system?"),

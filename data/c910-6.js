@@ -186,6 +186,16 @@
           ["`pass`", b("কিছুই করে না। ব্লক খালি রাখতে জায়গা ধরে রাখে।", "Does nothing. It holds a place where a block must not be empty.")]
         ]},
 
+      {id: "robo", type: "game", game: "robot", tag: b("খেলা", "Game"),
+        h: b("লুপ দিয়ে রোবট চালাও", "Drive the robot with loops"),
+        how: b("ব্লক দিয়ে প্রোগ্রাম বানাও, তারপর ▶ চালাও। ব্লকের সংখ্যা বাঁধা, তাই যে অংশ বারবার আসে সেটা লুপে ভরো, ঠিক পাইথনের for লুপের মতো।", "Build a program with blocks, then press ▶ Run. Blocks are limited, so put the repeating part in a loop, just like a Python for loop."),
+        levels: [
+          {map: ["S.###", "#..##", "##..#", "###.G"], dir: 1, max: 5, loop: true, hint: b("সিঁড়ির মতো পথ। এগোও, ডানে ঘোরো, এগোও, বাঁয়ে ঘোরো… এই চারটা ধাপ বারবার আসছে।", "A staircase path. Forward, turn right, forward, turn left… these four steps keep repeating.")},
+          {map: ["S...", "###.", "###.", "G..."], dir: 1, max: 5, loop: true, hint: b("তিন ঘর এগিয়ে ডানে ঘোরা, এটাই পুরো পথের একক। লুপে ঘোরাটাও রাখো।", "Three steps forward then a right turn is the unit of the whole path. Keep the turn inside the loop.")},
+          {map: ["S.....", "#####.", "......", ".#####", "G....."], dir: 1, max: 11, loop: true, hint: b("দুটো লম্বা সারির জন্য দুটো লুপ লাগবে। মাঝের বাঁকগুলো আলাদা ব্লকে।", "The two long rows need two loops. The bends in between are separate blocks.")}
+        ],
+        tnote: b("প্রতিটা লেভেলের সমাধান আগে পাইথনের মতো লেখান, যেমন `for i in range(3):` তার নিচে ধাপগুলো। তারপর ব্লক সাজাতে দিন।", "Have students write each solution Python-style first, like `for i in range(3):` with the steps beneath. Then let them lay out the blocks.")},
+
       {id: "trace", type: "trace", tag: b("ধাপে ধাপে", "Step by step"),
         h: b("লুপের ভেতরে কী ঘটে?", "What happens inside a loop?"),
         p: b("▶ চেপে এক লাইন করে চালাও। হলুদ লাইনটা এখন চলছে। চলকের মান কীভাবে বদলায় দেখো।", "Press ▶ to run one line at a time. The highlighted line is running now. Watch how the variables change."),

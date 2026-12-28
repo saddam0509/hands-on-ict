@@ -145,6 +145,18 @@
           {t: b("১০⁻⁹ মিটার, অর্থাৎ এক মিটারের একশো কোটি ভাগের এক ভাগ", "10⁻⁹ metres, one billionth of a metre"), s: 2, res: b("ঠিক। এই মাপে কয়েকটা পরমাণু পাশাপাশি রাখলেই এক ন্যানোমিটার। এত ছোট মাপে বস্তুর ধর্মও বদলে যায়, সেটাই ন্যানোটেকনোলজির শক্তি।", "Right. A few atoms side by side make a nanometre. At this size materials behave differently, and that's the power of nanotechnology.")}
         ]},
 
+      {id: "techMatch", type: "game", game: "match", tag: b("খেলা", "Game"),
+        h: b("প্রযুক্তি আর তার ব্যবহার: জোড়া মেলাও", "Technologies and their uses: match the pairs"),
+        how: b("প্রতিটা প্রযুক্তির সাথে তার ঠিক উদাহরণ মেলাও।", "Match each technology to the right example."),
+        pairs: [
+          [b("ভার্চুয়াল রিয়েলিটি", "Virtual reality"), b("হেডসেটে বিমান চালানোর প্রশিক্ষণ", "Flight training in a headset")],
+          [b("কৃত্রিম বুদ্ধিমত্তা", "Artificial intelligence"), b("এক্স-রে দেখে রোগ শনাক্তে সাহায্য", "Helping spot disease in X-rays")],
+          [b("বায়োমেট্রিক্স", "Biometrics"), b("আঙুলের ছাপে সিম নিবন্ধন", "Registering a SIM with a fingerprint")],
+          [b("রোবটিক্স", "Robotics"), b("কারখানায় গাড়ির রং করা", "Painting cars in a factory")],
+          [b("জেনেটিক ইঞ্জিনিয়ারিং", "Genetic engineering"), b("রোগ সহনশীল ধানের জাত", "A disease-resistant rice variety")],
+          [b("ন্যানোটেকনোলজি", "Nanotechnology"), b("অতি ক্ষুদ্র ট্রানজিস্টরের চিপ", "Chips with tiny transistors")]
+        ]},
+
       {id: "ethics", type: "lesson", tag: b("নৈতিকতা", "Ethics"),
         h: b("প্রযুক্তির ভালো-মন্দ", "The right and wrong of technology"),
         p: b("যা প্রযুক্তিগতভাবে করা যায়, তার সবই করা উচিত নয়। অন্যের অধিকার, গোপনীয়তা আর পরিশ্রমকে সম্মান করাই আইসিটির নৈতিকতা।", "Not everything technology lets you do is right to do. ICT ethics means respecting other people's rights, privacy and work."),

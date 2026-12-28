@@ -134,6 +134,18 @@
         ]},
         box: {t: b("বাংলাদেশের প্রথম যোগাযোগ উপগ্রহ মহাকাশে পাঠানো হয় ২০১৮ সালে। এটি টিভি সম্প্রচার আর দুর্গম এলাকায় ইন্টারনেট পৌঁছাতে ব্যবহৃত হয়।", "Bangladesh launched its first communications satellite in 2018. It is used for TV broadcasting and to bring internet to remote areas.")}},
 
+      {id: "netMatch", type: "game", game: "match", tag: b("খেলা", "Game"),
+        h: b("ডেটা পাঠানোর ধরন আর মাধ্যম: জোড়া মেলাও", "Transmission modes and media: match the pairs"),
+        how: b("প্রতিটা শব্দের সাথে ঠিক উদাহরণ বা বর্ণনা মেলাও।", "Match each term to the right example or description."),
+        pairs: [
+          [b("সিমপ্লেক্স", "Simplex"), b("রেডিও সম্প্রচার: শুধু এক দিকে", "Radio broadcast: one way only")],
+          [b("হাফ-ডুপ্লেক্স", "Half-duplex"), b("ওয়াকিটকি: পালা করে দুই দিকে", "Walkie-talkie: both ways, taking turns")],
+          [b("ফুল-ডুপ্লেক্স", "Full-duplex"), b("মোবাইল ফোনে কথা: একসাথে দুই দিকে", "A phone call: both ways at once")],
+          [b("অপটিক্যাল ফাইবার", "Optical fibre"), b("আলোর সংকেতে সবচেয়ে দ্রুত তার", "The fastest cable, using light")],
+          [b("কো-এক্সিয়াল ক্যাবল", "Coaxial cable"), b("ডিশ লাইনের টিভি সংযোগ", "Cable TV connection")],
+          [b("ব্লুটুথ", "Bluetooth"), b("কাছাকাছি দুই যন্ত্রে তারবিহীন সংযোগ", "Short-range wireless between two devices")]
+        ]},
+
       {id: "gens", type: "lesson", tag: b("মোবাইল", "Mobile"),
         h: b("মোবাইল যোগাযোগের প্রজন্ম", "Generations of mobile communication"),
         mock: {type: "table", cols: [b("প্রজন্ম", "Generation"), b("কী নতুন এল", "What it added"), b("প্রযুক্তি", "Technology")], rows: [

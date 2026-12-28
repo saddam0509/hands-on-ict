@@ -137,6 +137,18 @@
         h: b("নিজের হাতে SQL", "SQL by hand"),
         tnote: b("ইচ্ছে করে একটা ভুল লিখুন, যেমন 'Dhaka'-র বদলে \"Dhaka\" বা gpaa। এরর বার্তা পড়ে ভুল ধরা শেখান।", "Make a deliberate mistake, like \"Dhaka\" instead of 'Dhaka', or gpaa. Teach students to read the error and fix it.")},
 
+      {id: "sqlMatch", type: "game", game: "match", tag: b("খেলা", "Game"),
+        h: b("এসকিউএল কমান্ডের জোড়া মেলাও", "Match the SQL commands"),
+        how: b("প্রতিটা এসকিউএল কমান্ডের সাথে তার কাজ মেলাও।", "Match each SQL command to what it does."),
+        pairs: [
+          ["SELECT", b("টেবিল থেকে তথ্য দেখা", "Read data from a table")],
+          ["INSERT INTO", b("নতুন রেকর্ড যোগ", "Add a new record")],
+          ["UPDATE", b("রেকর্ডের মান বদলানো", "Change a record's values")],
+          ["DELETE", b("রেকর্ড মুছে ফেলা", "Remove records")],
+          ["CREATE TABLE", b("নতুন টেবিল তৈরি", "Make a new table")],
+          ["ORDER BY", b("ফলাফল সাজানো", "Sort the results")]
+        ]},
+
       {id: "index", type: "lesson", tag: b("সর্টিং, ইনডেক্স, নিরাপত্তা", "Sorting, indexes, security"),
         h: b("দ্রুত খোঁজা আর নিরাপদে রাখা", "Finding fast and keeping safe"),
         terms: [

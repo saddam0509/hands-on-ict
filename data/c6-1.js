@@ -103,6 +103,18 @@
           {t: b("স্কেল (রুলার)", "Ruler"), b: 1}
         ]},
 
+      {id: "devMatch", type: "game", game: "match", tag: b("খেলা", "Game"),
+        h: b("কোন যন্ত্র কী কাজে? জোড়া মেলাও", "Which device does what? Match the pairs"),
+        how: b("প্রতিটা যন্ত্রের সাথে তার ঠিক কাজ মেলাও।", "Match each device to its job."),
+        pairs: [
+          [b("মোবাইল ফোন", "Mobile phone"), b("দূরের মানুষের সাথে কথা বলা", "Talking to someone far away")],
+          [b("টেলিভিশন", "Television"), b("ছবিসহ খবর দেখা", "Watching the news with pictures")],
+          [b("রেডিও", "Radio"), b("আবহাওয়ার খবর শোনা", "Listening to the weather report")],
+          [b("কম্পিউটার", "Computer"), b("লেখা, হিসাব আর আঁকা", "Writing, sums and drawing")],
+          [b("ক্যামেরা", "Camera"), b("স্মৃতির ছবি ধরে রাখা", "Keeping memories as photos")],
+          [b("এটিএম বুথ", "ATM booth"), b("ব্যাংক থেকে টাকা তোলা", "Taking money out of the bank")]
+        ]},
+
       {id: "life", type: "lesson", tag: b("জীবনের নানা কাজে", "In everyday life"),
         h: b("আইসিটি কোথায় কোথায় কাজে লাগে", "Where ICT helps"),
         terms: [
