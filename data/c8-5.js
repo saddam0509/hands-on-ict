@@ -1,26 +1,29 @@
 /* Class 8, Chapter 5: The internet in study and daily life.
+   2027 additions (Gmail in place of Yahoo, email basics) built from news reports of the book's plan; check against the printed book once NCTB posts it.
    Original teaching text written for this site, following the chapter's learning outcomes. Not copied from the NCTB book. */
 (function () {
   function b(bn, en) { return {bn: bn, en: en}; }
   var I2 = [b("i ও ii", "i and ii"), b("i ও iii", "i and iii"), b("ii ও iii", "ii and iii"), b("i, ii ও iii", "i, ii and iii")];
 
   window.ICT.chapters["8-5"] = {
-    cls: "8", n: 5, mins: 85,
+    cls: "8", n: 5, mins: 95,
     title: b("শিক্ষা ও দৈনন্দিন জীবনে ইন্টারনেটের ব্যবহার", "The internet in study and daily life"),
-    blurb: b("অনলাইন ক্লাস আর ভিডিও কনফারেন্স, ক্লাউডে ফাইল রাখা ও ভাগ করা, সামাজিক মাধ্যমের ভালো-মন্দ, অনলাইনে কেনাকাটায় সাবধানতা, আর পর্দার সময়ের ভারসাম্য।", "Online classes and video calls, storing and sharing files in the cloud, the good and bad of social media, shopping online safely, and balancing screen time."),
+    blurb: b("অনলাইন ক্লাস আর ভিডিও কনফারেন্স, জিমেইলে ইমেইল লেখা, ক্লাউডে ফাইল রাখা ও ভাগ করা, সামাজিক মাধ্যমের ভালো-মন্দ, অনলাইনে কেনাকাটায় সাবধানতা, আর পর্দার সময়ের ভারসাম্য।", "Online classes and video calls, writing email in Gmail, storing and sharing files in the cloud, the good and bad of social media, shopping online safely, and balancing screen time."),
     outcomes: [
       b("ভিডিও কনফারেন্সে অংশ নেওয়ার নিয়ম মানতে পারবে", "Follow good practice in video meetings"),
       b("ক্লাউড স্টোরেজে ফাইল রাখা ও ভাগ করার সুবিধা বলতে পারবে", "Explain the benefits of storing and sharing files in the cloud"),
       b("সামাজিক মাধ্যমের সুবিধা ও ঝুঁকি তুলনা করতে পারবে", "Compare the benefits and risks of social media"),
       b("অনলাইনে কেনাকাটার সময় নিরাপদ থাকতে পারবে", "Stay safe when shopping online"),
-      b("পর্দার সময় আর বাস্তব জীবনের ভারসাম্য রাখতে পারবে", "Balance screen time with offline life")
+      b("পর্দার সময় আর বাস্তব জীবনের ভারসাম্য রাখতে পারবে", "Balance screen time with offline life"),
+      b("জিমেইলে ঠিকভাবে ইমেইল লিখে ফাইল সংযুক্ত করে পাঠাতে পারবে", "Write and send an email with an attachment in Gmail")
     ],
     summary: [
       b("ভিডিও কনফারেন্সে দূরের মানুষেরা একসাথে দেখা আর কথা বলতে পারে; অনলাইন ক্লাস এভাবেই হয়।", "Video conferencing lets people far apart see and talk together; online classes work this way."),
       b("ক্লাউড স্টোরেজে ফাইল ইন্টারনেটে রাখা থাকে, যেকোনো যন্ত্র থেকে খোলা আর অন্যের সাথে ভাগ করা যায়। ভাগ করার সময় কে দেখতে পাবে, তা ঠিক করে দিতে হয়।", "Cloud storage keeps files online, to open from any device and share with others. When sharing, choose carefully who can see them."),
       b("সামাজিক মাধ্যম যোগাযোগ আর শেখায় সাহায্য করে, কিন্তু গুজব, হয়রানি, গোপনীয়তার ঝুঁকি আর আসক্তিও আনে।", "Social media helps people connect and learn, but also brings rumours, harassment, privacy risks and overuse."),
       b("অনলাইনে কেনার আগে বিক্রেতার পরিচয় আর অন্য ক্রেতার মতামত দেখা, আর সম্ভব হলে পণ্য হাতে পেয়ে টাকা দেওয়া নিরাপদ।", "Before buying online, check who the seller is and what other buyers say, and pay on delivery where possible."),
-      b("পর্দার বাইরে খেলাধুলা, ঘুম আর পরিবারের সাথে সময়ও সমান জরুরি।", "Time off screens, for play, sleep and family, matters just as much.")
+      b("পর্দার বাইরে খেলাধুলা, ঘুম আর পরিবারের সাথে সময়ও সমান জরুরি।", "Time off screens, for play, sleep and family, matters just as much."),
+      b("ইমেইল ঠিকানায় নাম@সেবা থাকে। To মূল প্রাপক, Cc জানিয়ে রাখা, Bcc লুকানো কপি; সাবজেক্ট পরিষ্কার রাখতে হয়, আর ফাইল যায় অ্যাটাচমেন্টে।", "An email address is name@service. To is the main recipient, Cc keeps someone informed, Bcc is a hidden copy; the subject should be clear, and files go as attachments.")
     ],
     teacher: {
       flow: [
@@ -29,7 +32,8 @@
         {m: 10, t: b("ক্লাউড স্টোরেজ আর ফাইল ভাগ করা; সিদ্ধান্তের প্রশ্ন।", "Cloud storage and sharing files; the decision question.")},
         {m: 10, t: b("সামাজিক মাধ্যম আর অনলাইন কেনাকাটা।", "Social media and online shopping.")},
         {m: 10, t: b("পর্দার সময়ের ভারসাম্য; শিক্ষার্থীরা নিজের দিনের রুটিন বলুক।", "Balancing screen time; let students describe their own daily routines.")},
-        {m: 35, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
+        {m: 13, t: b("জিমেইল: বোর্ডে একটা ইমেইলের ছক এঁকে To, Cc, Bcc, সাবজেক্ট আর অ্যাটাচমেন্ট দেখান। শিক্ষার্থীরা খাতায় শিক্ষককে একটা ছুটির ইমেইল লিখুক। তারপর ইমেইলের রেস।", "Gmail: draw an email layout on the board showing To, Cc, Bcc, subject and attachment. Students write a leave request email to the teacher in their notebooks. Then the email race.")},
+        {m: 32, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
       ],
       discuss: [
         b("অনলাইন ক্লাস আর সামনাসামনি ক্লাসের মধ্যে তোমার কোনটা ভালো লাগে? কেন?", "Do you prefer online or face-to-face classes? Why?"),
@@ -121,8 +125,42 @@
           b("ঘুমানোর এক ঘণ্টা আগে ফোন রেখে দেওয়া", "Put the phone away an hour before bed")],
         after: b("ঘুমের আগে পর্দার আলো ঘুম আসতে দেরি করায়। ভালো ঘুম পরের দিনের পড়ায় মন দিতে সাহায্য করে।", "Screen light before bed delays sleep. Good sleep helps you focus the next day.")},
 
+      {id: "gmail", type: "lesson", tag: b("জিমেইল", "Gmail"),
+        h: b("জিমেইলে চিঠি লেখা", "Writing a letter in Gmail"),
+        p: b("ইমেইল হলো ইন্টারনেটে চিঠি পাঠানো। সবচেয়ে বেশি ব্যবহৃত বিনা মূল্যের ইমেইল সেবাগুলোর একটা **জিমেইল** (gmail.com)। জিমেইল অ্যাকাউন্ট খুললে গুগল ড্রাইভ, ডকস আর শিটসও একই অ্যাকাউন্টে ব্যবহার করা যায়। নিজের অ্যাকাউন্ট খুলতে সাধারণত বয়স অন্তত ১৩ হতে হয়; তার আগে মা-বাবার সাহায্য নিতে হয়।",
+          "Email is sending letters over the internet. One of the most used free email services is **Gmail** (gmail.com). With a Gmail account you can also use Google Drive, Docs and Sheets. You usually need to be at least 13 to open your own account; younger children need a parent's help."),
+        mock: {type: "code", file: "নতুন ইমেইল", src: "To:       mitu.rahman@gmail.com\nCc:       classteacher@school.edu.bd\nSubject:  বিজ্ঞান মেলার প্রজেক্টের ছবি\n\nমিতু,\nআমাদের প্রজেক্টের ছবিগুলো সংযুক্ত করলাম।\nরাফি\n\n📎 project-photos.zip"},
+        terms: [
+          [b("ইমেইল ঠিকানা", "Email address"), b("নাম@সেবার নাম, যেমন rafi2013@gmail.com। মাঝে @ থাকবেই, ফাঁকা জায়গা থাকবে না।", "name@service, such as rafi2013@gmail.com. There's always an @ in the middle and no spaces.")],
+          [b("To, Cc, Bcc", "To, Cc, Bcc"), b("To মূল প্রাপক; Cc-তে যাঁকে জানিয়ে রাখা হয়, সবাই দেখে; Bcc-তে দেওয়া ঠিকানা অন্য প্রাপকেরা দেখতে পান না।", "To is the main recipient; Cc keeps someone informed and everyone sees it; addresses in Bcc are hidden from the other recipients.")],
+          [b("সাবজেক্ট", "Subject"), b("চিঠির বিষয় এক লাইনে, যাতে প্রাপক না খুলেই বোঝেন।", "What the letter is about in one line, so the reader knows without opening it.")],
+          [b("অ্যাটাচমেন্ট", "Attachment"), b("📎 চিহ্নে চাপ দিয়ে ছবি বা ফাইল যুক্ত করা।", "Adding a photo or file with the 📎 button.")],
+          [b("ইনবক্স, সেন্ট, স্প্যাম", "Inbox, Sent, Spam"), b("আসা চিঠি, পাঠানো চিঠি, আর সন্দেহজনক বা অবাঞ্ছিত চিঠির আলাদা ফোল্ডার।", "Separate folders for letters received, letters sent, and suspicious or unwanted mail.")]
+        ],
+        box: {t: b("শিক্ষক বা অফিসে লেখার সময় ভদ্র সম্বোধন, পরিষ্কার সাবজেক্ট আর শেষে নিজের নাম দাও। স্প্যাম ফোল্ডারের অচেনা লিংকে চাপ দেবে না।", "When writing to a teacher or an office, use a polite greeting, a clear subject and your name at the end. Don't tap unknown links in the Spam folder.")}},
+
+      {id: "mailRace", type: "game", game: "race", secs: 12, tag: b("খেলা", "Game"),
+        h: b("ইমেইলের রেস: ঠিক না ভুল?", "Email race: true or false?"),
+        how: b("প্রতিটা কথা পড়ে তাড়াতাড়ি বলো ঠিক না ভুল। তিনটা হার্ট আছে।", "Read each statement and say quickly whether it's true or false. You have three hearts."),
+        qs: [
+          {t: b("ইমেইল ঠিকানায় @ চিহ্ন থাকে।", "An email address has an @ sign."), a: true},
+          {t: b("rafi rahman@gmail.com একটা ঠিক ইমেইল ঠিকানা।", "rafi rahman@gmail.com is a valid email address."), a: false, why: b("ইমেইল ঠিকানায় ফাঁকা জায়গা থাকে না।", "Email addresses have no spaces.")},
+          {t: b("Bcc-তে দেওয়া ঠিকানা অন্য প্রাপকেরা দেখতে পান।", "Other recipients can see addresses in Bcc."), a: false, why: b("Bcc মানে লুকানো কপি।", "Bcc means a hidden copy.")},
+          {t: b("ফাইল পাঠাতে অ্যাটাচমেন্ট ব্যবহার হয়।", "Attachments are used to send files."), a: true},
+          {t: b("সাবজেক্ট ফাঁকা রাখাই ভালো।", "It's best to leave the subject blank."), a: false, why: b("সাবজেক্ট দেখে প্রাপক বোঝেন চিঠি কী নিয়ে।", "The subject tells the reader what it's about.")},
+          {t: b("এক জিমেইল অ্যাকাউন্টে গুগল ড্রাইভও ব্যবহার করা যায়।", "One Gmail account also works for Google Drive."), a: true},
+          {t: b("স্প্যাম ফোল্ডারের সব লিংক নিরাপদ।", "All links in the Spam folder are safe."), a: false, why: b("স্প্যামে প্রায়ই প্রতারণার চিঠি থাকে।", "Spam often holds scam mail.")},
+          {t: b("পাঠানো চিঠি সেন্ট ফোল্ডারে থাকে।", "Sent letters are kept in the Sent folder."), a: true}
+        ]},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("কোন ঘরে লেখা ঠিকানা অন্য প্রাপকেরা দেখতে পান না?", "Addresses in which field are hidden from other recipients?"),
+            o: [b("To", "To"), b("Cc", "Cc"), b("Bcc", "Bcc"), b("Subject", "Subject")], a: 2,
+            why: b("Bcc মানে Blind carbon copy, অর্থাৎ লুকানো কপি।", "Bcc stands for blind carbon copy, a hidden copy.")},
+          {q: b("কোনটি সঠিক ইমেইল ঠিকানা?", "Which is a valid email address?"),
+            o: [b("mitu.gmail.com", "mitu.gmail.com"), b("mitu@gmail.com", "mitu@gmail.com"), b("mitu @gmail", "mitu @gmail"), b("@mitu", "@mitu")], a: 1,
+            why: b("নাম, তারপর @, তারপর সেবার নাম; কোনো ফাঁকা জায়গা নেই।", "A name, then @, then the service, with no spaces.")},
           {q: b("দূরের মানুষেরা ক্যামেরা আর মাইক্রোফোনে একসাথে দেখা ও কথা বলাকে কী বলে?", "What is seeing and talking together over cameras and microphones called?"),
             o: [b("ই-বুক", "E-book"), b("স্প্রেডশিট", "Spreadsheet"), b("ভিডিও কনফারেন্স", "Video conferencing"), b("ব্যাকআপ", "Backup")], a: 2,
             why: b("অনলাইন ক্লাস এভাবেই হয়।", "Online classes work this way.")},

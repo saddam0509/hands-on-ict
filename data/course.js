@@ -74,13 +74,14 @@ window.ICT.course = {
         {bn: "আমার লেখালেখি", en: "My writing"},
         {bn: "শিক্ষায় ইন্টারনেটের ব্যবহার", en: "The internet for learning"},
         {bn: "প্রোগ্রামিংয়ের মাধ্যমে সমস্যা সমাধান", en: "Solving problems through programming"}]},
-    {id: "8", short: {bn: "৮", en: "8"}, ic: "net", t: {bn: "অষ্টম শ্রেণি", en: "Class 8"}, d: {bn: "আইসিটির গুরুত্ব, নেটওয়ার্ক, নিরাপদ ব্যবহার, স্প্রেডশিট, ইন্টারনেট", en: "Why ICT matters, networks, safe use, spreadsheets, the internet"},
+    {id: "8", short: {bn: "৮", en: "8"}, ic: "net", t: {bn: "অষ্টম শ্রেণি", en: "Class 8"}, d: {bn: "আইসিটির গুরুত্ব আর এআই, নেটওয়ার্ক ও স্যাটেলাইট ইন্টারনেট, নিরাপদ ব্যবহার ও ই-বর্জ্য, স্প্রেডশিট, ইমেইল ও ইন্টারনেট, ফ্লোচার্ট আর প্রথম প্রোগ্রাম", en: "Why ICT matters and AI, networks and satellite internet, safe use and e-waste, spreadsheets, email and the internet, flowcharts and a first program"},
       ch: [
         {bn: "তথ্য ও যোগাযোগ প্রযুক্তির গুরুত্ব", en: "Why ICT matters"},
         {bn: "কম্পিউটার নেটওয়ার্ক", en: "Computer networks"},
         {bn: "তথ্য ও যোগাযোগ প্রযুক্তির নিরাপদ ও নৈতিক ব্যবহার", en: "Safe and ethical use of ICT"},
         {bn: "স্প্রেডশিটের ব্যবহার", en: "Using spreadsheets"},
-        {bn: "শিক্ষা ও দৈনন্দিন জীবনে ইন্টারনেটের ব্যবহার", en: "The internet in study and daily life"}]},
+        {bn: "শিক্ষা ও দৈনন্দিন জীবনে ইন্টারনেটের ব্যবহার", en: "The internet in study and daily life"},
+        {bn: "প্রোগ্রামিংয়ের মাধ্যমে সমস্যা সমাধান", en: "Solving problems through programming"}]},
     {id: "910", short: {bn: "৯-১০", en: "9-10"}, ic: "shield", t: {bn: "নবম-দশম শ্রেণি", en: "Classes 9-10"}, d: {bn: "সাইবার নিরাপত্তা, ওয়েব, অফিস সফটওয়্যার, মাল্টিমিডিয়া আর পাইথন প্রোগ্রামিং", en: "Cyber security, the web, office tools, multimedia and Python programming"},
       ch: [
         {bn: "তথ্য ও যোগাযোগ প্রযুক্তি ও আমাদের বাংলাদেশ", en: "ICT and our Bangladesh"},
@@ -101,7 +102,7 @@ window.ICT.course = {
       ch: "6"},
     {id: "d7", tr: "mad", col: "7", short: {bn: "৭", en: "7"}, ic: "mouse", t: {bn: "দাখিল সপ্তম শ্রেণি", en: "Dakhil Class 7"}, d: {bn: "দৈনন্দিন জীবনে আইসিটি আর এআই, আইসিটির উপাদান, নিরাপদ ব্যবহার, বাংলায় লেখালেখি, শিক্ষায় ইন্টারনেট, অ্যালগরিদম ও সিউডোকোড", en: "ICT and AI in daily life, the parts of ICT, safe use, writing in Bangla, the internet for learning, algorithms and pseudocode"},
       ch: "7"},
-    {id: "d8", tr: "mad", col: "8", short: {bn: "৮", en: "8"}, ic: "net", t: {bn: "দাখিল অষ্টম শ্রেণি", en: "Dakhil Class 8"}, d: {bn: "আইসিটির গুরুত্ব, নেটওয়ার্ক, নিরাপদ ব্যবহার, স্প্রেডশিট, ইন্টারনেট", en: "Why ICT matters, networks, safe use, spreadsheets, the internet"},
+    {id: "d8", tr: "mad", col: "8", short: {bn: "৮", en: "8"}, ic: "net", t: {bn: "দাখিল অষ্টম শ্রেণি", en: "Dakhil Class 8"}, d: {bn: "আইসিটির গুরুত্ব আর এআই, নেটওয়ার্ক ও স্যাটেলাইট ইন্টারনেট, নিরাপদ ব্যবহার ও ই-বর্জ্য, স্প্রেডশিট, ইমেইল ও ইন্টারনেট, ফ্লোচার্ট আর প্রথম প্রোগ্রাম", en: "Why ICT matters and AI, networks and satellite internet, safe use and e-waste, spreadsheets, email and the internet, flowcharts and a first program"},
       ch: "8"},
     {id: "d910", tr: "mad", col: "910", short: {bn: "৯-১০", en: "9-10"}, ic: "shield", t: {bn: "দাখিল নবম-দশম শ্রেণি", en: "Dakhil Classes 9-10"}, d: {bn: "আইসিটি ও বাংলাদেশ, নিরাপত্তা, শিক্ষায় ইন্টারনেট, অফিস সফটওয়্যার, মাল্টিমিডিয়া আর ডেটাবেজ", en: "ICT and Bangladesh, safety, the internet for learning, office tools, multimedia and databases"},
       ch: [

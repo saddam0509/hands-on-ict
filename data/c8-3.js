@@ -1,19 +1,21 @@
 /* Class 8, Chapter 3: Safe and ethical use of ICT.
+   2027 additions (e-waste, cyber security race) built from news reports of the book's plan. The news also mentions the new law on digital security; the law lesson stays general until the printed book names it.
    Original teaching text written for this site, following the chapter's learning outcomes. Not copied from the NCTB book. */
 (function () {
   function b(bn, en) { return {bn: bn, en: en}; }
   var I2 = [b("i ও ii", "i and ii"), b("i ও iii", "i and iii"), b("ii ও iii", "ii and iii"), b("i, ii ও iii", "i, ii and iii")];
 
   window.ICT.chapters["8-3"] = {
-    cls: "8", n: 3, mins: 90,
+    cls: "8", n: 3, mins: 100,
     title: b("তথ্য ও যোগাযোগ প্রযুক্তির নিরাপদ ও নৈতিক ব্যবহার", "Safe and ethical use of ICT"),
-    blurb: b("নানা রকম ক্ষতিকর প্রোগ্রাম, হ্যাকিং, ফিশিং ইমেইল, স্প্যাম, ব্যাকআপ আর আপডেটের গুরুত্ব, দুই ধাপের যাচাই, আর সাইবার জগতে আইন ও নৈতিকতা।", "Kinds of harmful program, hacking, phishing emails, spam, why backups and updates matter, two-step verification, and law and ethics online."),
+    blurb: b("নানা রকম ক্ষতিকর প্রোগ্রাম, হ্যাকিং, ফিশিং ইমেইল, স্প্যাম, ব্যাকআপ আর আপডেটের গুরুত্ব, দুই ধাপের যাচাই, ই-বর্জ্য, আর সাইবার জগতে আইন ও নৈতিকতা।", "Kinds of harmful program, hacking, phishing emails, spam, why backups and updates matter, two-step verification, e-waste, and law and ethics online."),
     outcomes: [
       b("ম্যালওয়্যারের ধরন চিনতে পারবে", "Recognise kinds of malware"),
       b("হ্যাকিং ও ফিশিং কী, ব্যাখ্যা করতে পারবে", "Explain hacking and phishing"),
       b("ফিশিং ইমেইলের লক্ষণ ধরতে পারবে", "Spot the signs of a phishing email"),
       b("ব্যাকআপ, আপডেট ও অ্যান্টিভাইরাসের গুরুত্ব বলতে পারবে", "Explain why backups, updates and antivirus matter"),
-      b("সাইবার অপরাধ ও নৈতিক আচরণ সম্পর্কে সচেতন হবে", "Be aware of cybercrime and ethical behaviour")
+      b("সাইবার অপরাধ ও নৈতিক আচরণ সম্পর্কে সচেতন হবে", "Be aware of cybercrime and ethical behaviour"),
+      b("ই-বর্জ্যের ক্ষতি আর নিরাপদে তা সামলানোর উপায় বলতে পারবে", "Explain the harm of e-waste and how to deal with it safely")
     ],
     summary: [
       b("ম্যালওয়্যার মানে ক্ষতিকর সফটওয়্যার: ভাইরাস, ওয়ার্ম, ট্রোজান, স্পাইওয়্যার, র‍্যানসমওয়্যার।", "Malware means harmful software: viruses, worms, Trojans, spyware and ransomware."),
@@ -21,7 +23,8 @@
       b("ফিশিং হলো বিশ্বস্ত প্রতিষ্ঠান সেজে ভুয়া ইমেইল বা বার্তায় পাসওয়ার্ড বা তথ্য হাতিয়ে নেওয়া।", "Phishing is tricking people out of passwords or details with fake emails or messages that pretend to be from someone trusted."),
       b("অচেনা লিংক বা ফাইলে চাপ না দেওয়া, অ্যান্টিভাইরাস আর আপডেট চালু রাখা, দুই ধাপের যাচাই ব্যবহার করা সুরক্ষার উপায়।", "Not opening unknown links or files, keeping antivirus and updates on, and using two-step verification all protect you."),
       b("জরুরি ফাইলের আরেকটা কপি আলাদা জায়গায় রাখাকে ব্যাকআপ বলে।", "Keeping another copy of important files somewhere else is called a backup."),
-      b("বাংলাদেশে সাইবার অপরাধের জন্য আইন আছে। অন্যের তথ্য চুরি, হয়রানি বা গুজব ছড়ানো শাস্তিযোগ্য।", "Bangladesh has laws on cybercrime. Stealing others' data, harassment and spreading rumours can be punished.")
+      b("বাংলাদেশে সাইবার অপরাধের জন্য আইন আছে। অন্যের তথ্য চুরি, হয়রানি বা গুজব ছড়ানো শাস্তিযোগ্য।", "Bangladesh has laws on cybercrime. Stealing others' data, harassment and spreading rumours can be punished."),
+      b("নষ্ট ইলেকট্রনিক যন্ত্রই ই-বর্জ্য; এতে বিষাক্ত ধাতু থাকে। মেরামত, আবার ব্যবহার আর অনুমোদিত জায়গায় রিসাইকেল করাই নিরাপদ, আর দেওয়ার আগে নিজের তথ্য মুছে দিতে হয়।", "Dead electronic devices are e-waste and contain poisonous metals. Repair, reuse and recycling at an approved place are safe, and you must wipe your data before giving a device away.")
     ],
     teacher: {
       flow: [
@@ -30,7 +33,8 @@
         {m: 12, t: b("ফিশিং ইমেইল পর্দায় দেখিয়ে লক্ষণ খুঁজতে বলুন।", "Show the phishing email and ask students to find the signs.")},
         {m: 10, t: b("সুরক্ষার উপায়; ব্যাকআপের ধাপ মেলানো।", "Ways to stay safe; the backup ordering game.")},
         {m: 13, t: b("পাসওয়ার্ড ল্যাব আর সাইবার আইন ও নৈতিকতা।", "The password lab, then cyber law and ethics.")},
-        {m: 35, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
+        {m: 14, t: b("ই-বর্জ্য: বাড়িতে পুরোনো ফোন কয়টা আছে, হাত তুলতে বলুন। তারপর ঠিক কাজ ধরার খেলা আর সাইবার নিরাপত্তার রেস (দলে)।", "E-waste: ask for a show of hands on how many old phones are at home. Then the catch game and the cyber security race (in teams).")},
+        {m: 31, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
       ],
       discuss: [
         b("কেউ যদি তোমার বন্ধুর অ্যাকাউন্ট খোলা পেয়ে মজা করে কিছু পোস্ট করে, সেটা কি ঠিক?", "If someone finds a friend's account logged in and posts something as a joke, is that OK?"),
@@ -128,8 +132,58 @@
         ],
         box: {t: b("কেউ অনলাইনে হয়রানি করলে উত্তর না দিয়ে স্ক্রিনশট রাখো, ব্লক করো, আর মা-বাবা বা শিক্ষককে জানাও।", "If someone harasses you online, don't reply: keep screenshots, block them, and tell a parent or teacher.")}},
 
+      {id: "ewaste", type: "lesson", tag: b("ই-বর্জ্য", "E-waste"),
+        h: b("পুরোনো ফোনটা কোথায় যাবে?", "Where should the old phone go?"),
+        p: b("নষ্ট বা পুরোনো ফোন, চার্জার, ব্যাটারি, কম্পিউটার, টিভি, বাল্ব: এসবকে বলে **ই-বর্জ্য** (ইলেকট্রনিক বর্জ্য)। এগুলোর ভেতরে সিসা, পারদ, ক্যাডমিয়ামের মতো বিষাক্ত ধাতু থাকে। ময়লার সাথে ফেললে বা পোড়ালে সেই বিষ মাটি, পানি আর বাতাসে মেশে, আর মানুষের শরীরের ক্ষতি করে।",
+          "Broken or old phones, chargers, batteries, computers, TVs and bulbs are called **e-waste** (electronic waste). Inside them are poisonous metals like lead, mercury and cadmium. Thrown out with rubbish or burned, the poison gets into soil, water and air, and harms people's health."),
+        pts: [
+          b("**মেরামত:** ছোটখাটো সমস্যা হলে আগে সারিয়ে নাও।", "**Repair:** fix small problems first."),
+          b("**আবার ব্যবহার:** চলছে এমন পুরোনো যন্ত্র কাউকে দিয়ে দাও।", "**Reuse:** give working old devices to someone who needs them."),
+          b("**রিসাইকেল:** একেবারে নষ্ট হলে ই-বর্জ্য সংগ্রহকারী বা অনুমোদিত রিসাইক্লিং প্রতিষ্ঠানে দাও।", "**Recycle:** when it's completely dead, hand it to an e-waste collector or an approved recycler."),
+          b("**তথ্য মুছে দাও:** দেওয়ার আগে ফোন বা কম্পিউটারের নিজের ছবি আর তথ্য মুছে দাও।", "**Wipe it:** before you give a phone or computer away, erase your photos and data.")
+        ],
+        box: {t: b("ফুলে ওঠা ব্যাটারি খুব বিপজ্জনক। সেটা চার্জে দেবে না, ছিদ্র করবে না, আগুনের কাছে রাখবে না; বড়দের জানাও।", "A swollen battery is very dangerous. Don't charge it, pierce it or keep it near fire; tell an adult.")}},
+
+      {id: "ewasteCatch", type: "game", game: "catch", need: 5, tag: b("খেলা", "Game"),
+        h: b("ই-বর্জ্যের ঠিক কাজ ধরো!", "Catch the right e-waste moves!"),
+        how: b("ওপর থেকে নানা কাজ পড়ছে। পরিবেশ আর মানুষের জন্য নিরাপদ কাজগুলোতেই শুধু চাপ দাও। ৫টা ধরলেই জয়!", "Actions are falling from the top. Tap only the ones that are safe for people and the environment. Catch 5 to win!"),
+        target: b("নিরাপদ কাজ", "Safe moves"),
+        items: [
+          {t: b("নষ্ট চার্জার মেরামত করানো", "Getting a broken charger repaired"), ok: true},
+          {t: b("পুরোনো ফোন ছোট ভাইকে দেওয়া", "Giving an old phone to a younger brother"), ok: true},
+          {t: b("ব্যাটারি রিসাইক্লিং কেন্দ্রে দেওয়া", "Taking batteries to a recycling point"), ok: true},
+          {t: b("বিক্রির আগে ফোনের তথ্য মুছে দেওয়া", "Wiping a phone before selling it"), ok: true},
+          {t: b("নষ্ট কম্পিউটার অনুমোদিত সংগ্রহকারীকে দেওয়া", "Giving a dead computer to an approved collector"), ok: true},
+          {t: b("পুরোনো ফোন পুকুরে ফেলা", "Throwing an old phone in a pond"), ok: false},
+          {t: b("তার পুড়িয়ে তামা বের করা", "Burning cables to get the copper"), ok: false},
+          {t: b("ফুলে ওঠা ব্যাটারি চার্জে দেওয়া", "Charging a swollen battery"), ok: false},
+          {t: b("নষ্ট বাল্ব রান্নাঘরের ময়লায় ফেলা", "Putting a dead bulb in the kitchen bin"), ok: false},
+          {t: b("তথ্য না মুছেই ফোন বেচে দেওয়া", "Selling a phone without wiping it"), ok: false}
+        ],
+        tnote: b("ক্লাসে একটা \"ই-বর্জ্য বাক্স\" রাখার প্রস্তাব দিন। শিক্ষার্থীরা কী কী জমা দিতে পারে আর কোথায় পাঠানো হবে, দলে ঠিক করুক।", "Suggest keeping an \"e-waste box\" in class. Let groups decide what can go in it and where it will be sent.")},
+
+      {id: "secRace", type: "game", game: "race", secs: 12, tag: b("খেলা", "Game"),
+        h: b("সাইবার নিরাপত্তার রেস: ঠিক না ভুল?", "Cyber security race: true or false?"),
+        how: b("প্রতিটা কথা পড়ে তাড়াতাড়ি বলো ঠিক না ভুল। তিনটা হার্ট আছে।", "Read each statement and say quickly whether it's true or false. You have three hearts."),
+        qs: [
+          {t: b("দুই ধাপের যাচাই চালু থাকলে শুধু পাসওয়ার্ড জেনেই কেউ ঢুকতে পারে না।", "With two-step verification on, knowing the password alone isn't enough to get in."), a: true},
+          {t: b("সব অ্যাকাউন্টে একই পাসওয়ার্ড রাখাই নিরাপদ।", "Using the same password everywhere is safest."), a: false, why: b("একটা ফাঁস হলে সবগুলো বিপদে পড়ে।", "If one leaks, they're all at risk.")},
+          {t: b("ব্যাংক কখনো ফোনে ওটিপি (OTP) চায় না।", "Banks never ask for your OTP on the phone."), a: true},
+          {t: b("সফটওয়্যার আপডেট দিলে নিরাপত্তার ফাঁক বন্ধ হয়।", "Software updates close security holes."), a: true},
+          {t: b("অচেনা লিংকে চাপ দিয়ে দেখা নিরাপদ।", "Clicking an unknown link to see what it is is safe."), a: false, why: b("লিংকটা ফিশিং বা ম্যালওয়্যার হতে পারে।", "It could be phishing or malware.")},
+          {t: b("পাবলিক ওয়াই-ফাইতে ব্যাংকের লেনদেন করা ঝুঁকিপূর্ণ।", "Doing bank transactions on public Wi-Fi is risky."), a: true},
+          {t: b("অন্যের অ্যাকাউন্টে ঢোকা মজা হলে অপরাধ না।", "Getting into someone's account is no crime if it's for fun."), a: false, why: b("অনুমতি ছাড়া ঢোকা আইনত অপরাধ।", "Entering without permission is a crime.")},
+          {t: b("ফোনে স্ক্রিন লক রাখা ভালো অভ্যাস।", "Keeping a screen lock on your phone is a good habit."), a: true}
+        ]},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("ই-বর্জ্যে থাকা কোন ধাতু মানুষের জন্য ক্ষতিকর?", "Which metal found in e-waste is harmful to people?"),
+            o: [b("সিসা", "Lead"), b("লোহা", "Iron"), b("সোনা", "Gold"), b("অ্যালুমিনিয়াম", "Aluminium")], a: 0,
+            why: b("সিসা, পারদ আর ক্যাডমিয়াম বিষাক্ত।", "Lead, mercury and cadmium are poisonous.")},
+          {q: b("পুরোনো ফোন বিক্রির আগে সবচেয়ে জরুরি কাজ কোনটি?", "What's the most important thing to do before selling an old phone?"),
+            o: [b("নতুন কভার লাগানো", "Fit a new case"), b("নিজের তথ্য মুছে দেওয়া", "Erase your own data"), b("ব্যাটারি খুলে ফেলা", "Remove the battery"), b("রিংটোন বদলানো", "Change the ringtone")], a: 1,
+            why: b("না মুছলে তোমার ছবি আর তথ্য অন্যের হাতে যাবে।", "Otherwise your photos and data go to someone else.")},
           {q: b("ফাইল আটকে টাকা দাবি করে কোন ম্যালওয়্যার?", "Which malware locks files and demands money?"),
             o: [b("স্পাইওয়্যার", "Spyware"), b("ওয়ার্ম", "Worm"), b("র‍্যানসমওয়্যার", "Ransomware"), b("ফায়ারওয়াল", "Firewall")], a: 2,
             why: b("র‍্যানসম মানে মুক্তিপণ।", "Ransom is money demanded for release.")},

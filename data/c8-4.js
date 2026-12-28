@@ -1,19 +1,21 @@
 /* Class 8, Chapter 4: Using spreadsheets.
+   2027 additions (choosing charts, Google Sheets) built from news reports of the book's plan; check against the printed book once NCTB posts it.
    Original teaching text written for this site, following the chapter's learning outcomes. Not copied from the NCTB book. */
 (function () {
   function b(bn, en) { return {bn: bn, en: en}; }
   var I2 = [b("i ও ii", "i and ii"), b("i ও iii", "i and iii"), b("ii ও iii", "ii and iii"), b("i, ii ও iii", "i, ii and iii")];
 
   window.ICT.chapters["8-4"] = {
-    cls: "8", n: 4, mins: 90,
+    cls: "8", n: 4, mins: 100,
     title: b("স্প্রেডশিটের ব্যবহার", "Using spreadsheets"),
-    blurb: b("সারি, কলাম আর ঘরের খাতা, ঘরের ঠিকানা, সূত্র দিয়ে নিজে নিজে হিসাব, যোগফল-গড়-সর্বোচ্চ, সাজানো, আর তথ্য থেকে চার্ট।", "A grid of rows, columns and cells, cell addresses, sums that work themselves out with formulas, totals, averages and highest values, sorting, and charts from data."),
+    blurb: b("সারি, কলাম আর ঘরের খাতা, ঘরের ঠিকানা, সূত্র দিয়ে নিজে নিজে হিসাব, যোগফল-গড়-সর্বোচ্চ, সাজানো, তথ্য থেকে চার্ট, আর গুগল শিটসে সবাই মিলে কাজ।", "A grid of rows, columns and cells, cell addresses, sums that work themselves out with formulas, totals, averages and highest values, sorting, charts from data, and working together in Google Sheets."),
     outcomes: [
       b("স্প্রেডশিটের সারি, কলাম ও ঘর চিনতে পারবে", "Recognise rows, columns and cells"),
       b("ঘরের ঠিকানা লিখতে পারবে", "Write cell addresses"),
       b("যোগ, বিয়োগ, গুণ, ভাগের সূত্র লিখতে পারবে", "Write formulas to add, subtract, multiply and divide"),
       b("SUM, AVERAGE, MAX ও MIN ফাংশন ব্যবহার করতে পারবে", "Use the SUM, AVERAGE, MAX and MIN functions"),
-      b("তথ্য সাজাতে ও চার্ট বানাতে পারবে", "Sort data and make charts")
+      b("তথ্য সাজাতে ও চার্ট বানাতে পারবে", "Sort data and make charts"),
+      b("তথ্যের ধরন দেখে মানানসই চার্ট বেছে নিতে আর গুগল শিটসে কাজ করতে পারবে", "Choose a chart that suits the data, and work in Google Sheets")
     ],
     summary: [
       b("স্প্রেডশিট হলো সারি আর কলামের ঘরে তথ্য রেখে হিসাব করার সফটওয়্যার, যেমন এক্সেল, লিব্রেঅফিস ক্যাল্ক বা গুগল শিটস।", "A spreadsheet is software that keeps data in a grid of rows and columns and does calculations, such as Excel, LibreOffice Calc or Google Sheets."),
@@ -21,7 +23,8 @@
       b("সূত্র শুরু হয় = দিয়ে, যেমন =B2+C2। সংখ্যা বদলালে ফলও নিজে থেকে বদলায়।", "Formulas start with =, such as =B2+C2. Change a number and the answer updates by itself."),
       b("ফাংশন: SUM (যোগফল), AVERAGE (গড়), MAX (সর্বোচ্চ), MIN (সর্বনিম্ন)। পরিসর লেখা হয় B2:D2।", "Functions: SUM (total), AVERAGE (mean), MAX (highest), MIN (lowest). A range is written like B2:D2."),
       b("সর্ট দিয়ে তথ্য ছোট থেকে বড় বা বড় থেকে ছোট সাজানো যায়।", "Sort arranges data from smallest to largest or largest to smallest."),
-      b("কলাম চার্টে তুলনা, পাই চার্টে ভাগ, লাইন চার্টে সময়ের সাথে পরিবর্তন ভালো বোঝা যায়।", "Column charts compare, pie charts show shares, line charts show change over time.")
+      b("কলাম চার্টে তুলনা, পাই চার্টে ভাগ, লাইন চার্টে সময়ের সাথে পরিবর্তন ভালো বোঝা যায়।", "Column charts compare, pie charts show shares, line charts show change over time."),
+      b("তুলনায় কলাম, ভাগে পাই, সময়ের পরিবর্তনে লাইন চার্ট। গুগল শিটস অনলাইনে চলে, নিজে সেভ হয়, আর শেয়ার করে একসাথে কাজ করা যায়।", "Columns for comparing, pie for shares, lines for change over time. Google Sheets runs online, saves itself and can be shared for group work.")
     ],
     teacher: {
       flow: [
@@ -30,7 +33,8 @@
         {m: 10, t: b("সূত্র আর ফাংশন; বাছাই খেলা।", "Formulas and functions; the sorting game.")},
         {m: 20, t: b("স্প্রেডশিট ল্যাব প্রজেক্টরে, একেকজন একেকটা সূত্র লিখুক।", "Spreadsheet lab on the projector, a different student for each formula.")},
         {m: 8, t: b("সাজানো আর চার্ট।", "Sorting and charts.")},
-        {m: 32, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
+        {m: 12, t: b("চার্ট বাছাইয়ের জোড়া মেলানো, তারপর গুগল শিটস। সম্ভব হলে প্রজেক্টরে একটা শিট খুলে ক্লাসের টিফিন খরচের হিসাব আর চার্ট বানিয়ে দেখান।", "The chart matching game, then Google Sheets. If possible, open a sheet on the projector and build the class tiffin budget and a chart.")},
+        {m: 30, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
       ],
       discuss: [
         b("ক্যালকুলেটরে যোগ না করে স্প্রেডশিটে সূত্র লিখলে কী সুবিধা?", "What's the advantage of a formula over adding with a calculator?"),
@@ -118,8 +122,39 @@
         ],
         box: {t: b("চার্ট বানাতে তথ্যের ঘরগুলো বাছাই করে ইনসার্ট মেনু থেকে চার্ট বেছে নাও। তথ্য বদলালে চার্টও নিজে বদলায়।", "To make a chart, select the data cells and choose Chart from the Insert menu. Change the data and the chart updates too.")}},
 
+      {id: "chartMatch", type: "game", game: "match", tag: b("খেলা", "Game"),
+        h: b("কোন তথ্যের জন্য কোন চার্ট?", "Which chart for which data?"),
+        how: b("বাঁ দিকের তথ্যের সাথে সবচেয়ে মানানসই চার্ট বা সূত্র মেলাও।", "Match each piece of data to the chart or formula that suits it best."),
+        pairs: [
+          [b("পাঁচ বন্ধুর গণিতের নম্বর পাশাপাশি তুলনা", "Comparing five friends' maths marks"), b("কলাম চার্ট", "Column chart")],
+          [b("বারো মাসে বৃষ্টির পরিমাণ কেমন বাড়ল-কমল", "How rainfall rose and fell over twelve months"), b("লাইন চার্ট", "Line chart")],
+          [b("মাসের হাতখরচের কত ভাগ কোন খাতে", "What share of pocket money goes where"), b("পাই চার্ট", "Pie chart")],
+          [b("ক্লাসের সবার মোট নম্বর", "The total of everyone's marks"), b("=SUM()", "=SUM()")],
+          [b("ক্লাসের গড় নম্বর", "The class average"), b("=AVERAGE()", "=AVERAGE()")],
+          [b("সবচেয়ে বেশি নম্বর", "The highest mark"), b("=MAX()", "=MAX()")]
+        ],
+        tnote: b("খেলার পর বোর্ডে তিনটা প্রশ্ন লিখুন: \"সারা সপ্তাহে টিফিনে কত খরচ?\", \"কোন দিন সবচেয়ে বেশি?\", \"খরচ কীভাবে বাড়ল?\"। প্রতিটার জন্য কোন সূত্র বা চার্ট, শিক্ষার্থীরা বলবে।", "After the game, write three questions on the board: \"How much was spent on tiffin this week?\", \"Which day was highest?\", \"How did spending change?\". Students say which formula or chart fits each.")},
+
+      {id: "gsheets", type: "lesson", tag: b("গুগল শিটস", "Google Sheets"),
+        h: b("অনলাইনে স্প্রেডশিট, সবাই মিলে", "Spreadsheets online, together"),
+        p: b("কম্পিউটারে এক্সেল না থাকলেও চলে। **গুগল শিটস** (sheets.google.com) ইন্টারনেটে চলে, বিনা মূল্যে, শুধু একটা গুগল অ্যাকাউন্ট লাগে। এক্সেলের মতো একই সারি, কলাম আর ঘর, আর =SUM, =AVERAGE, =MAX-এর মতো সূত্রও একইভাবে লেখা যায়।",
+          "You don't need Excel on the computer. **Google Sheets** (sheets.google.com) runs on the internet, free, with just a Google account. It has the same rows, columns and cells as Excel, and formulas like =SUM, =AVERAGE and =MAX are written the same way."),
+        pts: [
+          b("**নিজে সেভ:** লেখার সাথে সাথে গুগল ড্রাইভে জমা হয়।", "**Saves itself:** your work is stored in Google Drive as you type."),
+          b("**শেয়ার:** \"Share\" চেপে দলের সদস্যদের যোগ করলে সবাই একই শিটে একসাথে কাজ করতে পারে।", "**Share:** press \"Share\" and add your group, and everyone can work in the same sheet at once."),
+          b("**চার্ট:** ঘর বাছাই করে Insert → Chart চাপলে চার্ট তৈরি হয়।", "**Charts:** select the cells and press Insert → Chart."),
+          b("**এক্সেলে নেওয়া:** File → Download থেকে এক্সেলের ফাইল (.xlsx) হিসেবে নামানো যায়।", "**Into Excel:** File → Download saves it as an Excel file (.xlsx).")
+        ],
+        box: {t: b("ক্লাসের প্রজেক্টে খরচের হিসাব বা জরিপের ফল এক শিটে রাখলে সবাই সবসময় শেষ সংস্করণটাই দেখে; কারও কাছে পুরোনো ফাইল থেকে যায় না।", "Keeping a class project's budget or survey results in one shared sheet means everyone always sees the latest version; no one is stuck with an old file.")}},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("সারা বছরের তাপমাত্রা কীভাবে বদলেছে দেখাতে কোন চার্ট সবচেয়ে ভালো?", "Which chart best shows how temperature changed through the year?"),
+            o: [b("পাই চার্ট", "Pie chart"), b("লাইন চার্ট", "Line chart"), b("কোনো চার্ট লাগে না", "No chart is needed"), b("টেবিল", "A table")], a: 1,
+            why: b("সময়ের সাথে বাড়া-কমা দেখায় লাইন চার্ট।", "A line chart shows rises and falls over time.")},
+          {q: b("গুগল শিটসের একটা সুবিধা কোনটি?", "Which is an advantage of Google Sheets?"),
+            o: [b("সূত্র লেখা যায় না", "You can't write formulas"), b("কিনতে অনেক টাকা লাগে", "It costs a lot"), b("শেয়ার করে কয়েকজন একসাথে কাজ করা যায়", "Several people can work on it together"), b("শুধু একটা কম্পিউটারে খোলে", "It opens on one computer only")], a: 2,
+            why: b("অনলাইনে থাকায় শেয়ার করা আর একসাথে কাজ করা যায়।", "Being online, it can be shared and worked on together.")},
           {q: b("স্প্রেডশিটে কলাম আর সারি যেখানে মেলে, তাকে কী বলে?", "In a spreadsheet, what is the meeting point of a column and a row called?"),
             o: [b("ঘর বা সেল", "A cell"), b("চার্ট", "A chart"), b("ওয়ার্কবুক", "A workbook"), b("সূত্র", "A formula")], a: 0,
             why: b("প্রতিটা ঘরের একটা ঠিকানা আছে।", "Every cell has an address.")},

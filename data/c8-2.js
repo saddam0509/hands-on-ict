@@ -1,26 +1,29 @@
 /* Class 8, Chapter 2: Computer networks.
+   2027 additions (satellite internet, GEO/MEO/LEO, Starlink) built from news reports of the book's plan; check against the printed book once NCTB posts it.
    Original teaching text written for this site, following the chapter's learning outcomes. Not copied from the NCTB book. */
 (function () {
   function b(bn, en) { return {bn: bn, en: en}; }
   var I2 = [b("i ও ii", "i and ii"), b("i ও iii", "i and iii"), b("ii ও iii", "ii and iii"), b("i, ii ও iii", "i, ii and iii")];
 
   window.ICT.chapters["8-2"] = {
-    cls: "8", n: 2, mins: 90,
+    cls: "8", n: 2, mins: 98,
     title: b("কম্পিউটার নেটওয়ার্ক", "Computer networks"),
-    blurb: b("কয়েকটা কম্পিউটার জুড়লে কী লাভ, ছোট থেকে বড় নেটওয়ার্কের ধরন, রাউটার-সুইচের কাজ, তার আর তারবিহীন সংযোগ, আর নেটওয়ার্ক সাজানোর নকশা।", "What you gain by linking computers, network types from small to large, what routers and switches do, wired and wireless links, and network layouts."),
+    blurb: b("কয়েকটা কম্পিউটার জুড়লে কী লাভ, ছোট থেকে বড় নেটওয়ার্কের ধরন, রাউটার-সুইচের কাজ, তার আর তারবিহীন সংযোগ, নেটওয়ার্ক সাজানোর নকশা, আর স্যাটেলাইট থেকে ইন্টারনেট।", "What you gain by linking computers, network types from small to large, what routers and switches do, wired and wireless links, network layouts, and internet from satellites."),
     outcomes: [
       b("কম্পিউটার নেটওয়ার্ক কী ও এর সুবিধা বলতে পারবে", "Say what a network is and why it helps"),
       b("প্যান, ল্যান, ম্যান ও ওয়্যানের পার্থক্য করতে পারবে", "Tell PAN, LAN, MAN and WAN apart"),
       b("নেটওয়ার্কের যন্ত্রগুলোর কাজ বলতে পারবে", "Describe what network devices do"),
       b("তার ও তারবিহীন মাধ্যমের উদাহরণ দিতে পারবে", "Give examples of wired and wireless media"),
-      b("বাস, রিং, স্টার ও মেশ টপোলজির তুলনা করতে পারবে", "Compare bus, ring, star and mesh topologies")
+      b("বাস, রিং, স্টার ও মেশ টপোলজির তুলনা করতে পারবে", "Compare bus, ring, star and mesh topologies"),
+      b("স্যাটেলাইট ইন্টারনেট কীভাবে কাজ করে আর জিইও, এমইও ও এলইও কক্ষপথের পার্থক্য বলতে পারবে", "Explain how satellite internet works and the difference between GEO, MEO and LEO orbits")
     ],
     summary: [
       b("দুই বা ততোধিক কম্পিউটার যুক্ত হয়ে তথ্য ও যন্ত্র ভাগাভাগি করলে তাকে কম্পিউটার নেটওয়ার্ক বলে।", "Two or more computers linked to share data and devices form a computer network."),
       b("আকার অনুযায়ী: প্যান (একজনের চারপাশে), ল্যান (একটা ভবন), ম্যান (একটা শহর), ওয়্যান (দেশ বা পুরো পৃথিবী)। ইন্টারনেট সবচেয়ে বড় ওয়্যান।", "By size: PAN (around one person), LAN (a building), MAN (a city), WAN (a country or the world). The internet is the largest WAN."),
       b("সুইচ এক নেটওয়ার্কের কম্পিউটারগুলো জোড়ে; রাউটার আলাদা নেটওয়ার্ককে, যেমন বাসার নেটওয়ার্ককে ইন্টারনেটের সাথে, জোড়ে।", "A switch links computers in one network; a router links separate networks, such as your home network and the internet."),
       b("তারের মাধ্যম: টুইস্টেড পেয়ার, কো-অ্যাক্সিয়াল, অপটিক্যাল ফাইবার। তারবিহীন: ওয়াই-ফাই, ব্লুটুথ, মোবাইল নেটওয়ার্ক।", "Wired media: twisted pair, coaxial, optical fibre. Wireless: Wi-Fi, Bluetooth, mobile networks."),
-      b("টপোলজি হলো নেটওয়ার্কের কম্পিউটারগুলো কীভাবে সাজানো। স্টার সবচেয়ে প্রচলিত; মেশ সবচেয়ে নির্ভরযোগ্য কিন্তু খরচ বেশি।", "Topology is how the computers in a network are arranged. Star is the most common; mesh is the most reliable but costs most.")
+      b("টপোলজি হলো নেটওয়ার্কের কম্পিউটারগুলো কীভাবে সাজানো। স্টার সবচেয়ে প্রচলিত; মেশ সবচেয়ে নির্ভরযোগ্য কিন্তু খরচ বেশি।", "Topology is how the computers in a network are arranged. Star is the most common; mesh is the most reliable but costs most."),
+      b("স্যাটেলাইট ইন্টারনেট তারবিহীন দূর এলাকায় কাজে লাগে। জিইও অনেক উঁচুতে স্থির থাকে, এলইও সবচেয়ে নিচে বলে দেরি কম; স্টারলিংক এলইও স্যাটেলাইট ব্যবহার করে।", "Satellite internet helps remote places without cables. GEO sits still very high up; LEO is lowest, so it lags least. Starlink uses LEO satellites.")
     ],
     teacher: {
       flow: [
@@ -29,7 +32,8 @@
         {m: 10, t: b("যন্ত্রপাতি আর মাধ্যম। স্কুলের রাউটার বা সুইচ থাকলে দেখান।", "Devices and media. Show the school's router or switch if there is one.")},
         {m: 15, t: b("টপোলজি ল্যাব: প্রজেক্টরে তার কেটে দেখুন কে বিচ্ছিন্ন হয়।", "Topology lab: cut cables on the projector and see who gets cut off.")},
         {m: 8, t: b("সিদ্ধান্তের প্রশ্ন: হাসপাতালের নেটওয়ার্ক।", "Decision question: a hospital network.")},
-        {m: 37, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
+        {m: 15, t: b("স্যাটেলাইট ইন্টারনেট আর তিন কক্ষপথ। বোর্ডে পৃথিবী আর তিনটা বৃত্ত এঁকে উচ্চতা দেখান। তারপর জোড়া মেলানো আর দ্বীপের স্কুলের প্রশ্ন।", "Satellite internet and the three orbits. Draw the Earth and three circles on the board to show the heights. Then the matching game and the island school question.")},
+        {m: 30, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
       ],
       discuss: [
         b("তোমার ফোন আর ব্লুটুথ হেডফোন মিলে কোন ধরনের নেটওয়ার্ক?", "Your phone and Bluetooth headphones together form which kind of network?"),
@@ -118,8 +122,52 @@
             res: b("ঠিক। মেশে প্রতিটা কম্পিউটারের অনেক পথ থাকে, তাই একটা তার নষ্ট হলেও অন্য পথে তথ্য যায়। খরচ বেশি, কিন্তু এখানে নির্ভরযোগ্যতাই আসল।", "Right. In a mesh, each computer has many paths, so data finds another route if one cable fails. It costs more, but reliability matters most here.")}
         ]},
 
+      {id: "satNet", type: "lesson", tag: b("স্যাটেলাইট ইন্টারনেট", "Satellite internet"),
+        h: b("আকাশ থেকে ইন্টারনেট", "Internet from the sky"),
+        p: b("যেখানে ফাইবার তার বা মোবাইল টাওয়ার পৌঁছায়নি, যেমন দূর পাহাড়, চর, গভীর সমুদ্রের জাহাজ, কিংবা ঝড়-বন্যায় তার ছিঁড়ে গেলে, সেখানে ইন্টারনেট আসতে পারে কৃত্রিম উপগ্রহ বা স্যাটেলাইট থেকে। বাড়ির ছাদের ডিশ অ্যান্টেনা স্যাটেলাইটের সাথে কথা বলে, আর স্যাটেলাইট কথা বলে মাটির **গ্রাউন্ড স্টেশনের** সাথে, যেটা মূল ইন্টারনেটে যুক্ত।",
+          "Where fibre cables and mobile towers don't reach, such as far-off hills, river islands, ships at sea, or when storms and floods cut the cables, the internet can come from a satellite. A dish antenna on the roof talks to the satellite, and the satellite talks to a **ground station** that is connected to the main internet."),
+        terms: [
+          [b("জিইও (GEO)", "GEO"), b("প্রায় ৩৬,০০০ কিমি উঁচুতে। পৃথিবীর সাথে সমান তালে ঘোরে বলে আকাশে এক জায়গায় স্থির মনে হয়। টিভি সম্প্রচারে বেশি ব্যবহার হয়; দূরত্ব বেশি বলে ইন্টারনেটে দেরি (ল্যাগ) বেশি।", "About 36,000 km up. It turns at the same pace as the Earth, so it seems to stay still in the sky. Widely used for TV; it's so far away that the internet lags.")],
+          [b("এমইও (MEO)", "MEO"), b("মাঝারি উচ্চতা, প্রায় ২,০০০ থেকে ৩৬,০০০ কিমির মধ্যে। জিপিএস-এর স্যাটেলাইটগুলো প্রায় ২০,০০০ কিমি উঁচুতে থাকে।", "Middle height, between about 2,000 and 36,000 km. GPS satellites sit about 20,000 km up.")],
+          [b("এলইও (LEO)", "LEO"), b("সবচেয়ে নিচে, ২,০০০ কিমির কম উচ্চতায়। কাছে বলে দেরি কম, কিন্তু দ্রুত সরে যায়, তাই অনেকগুলো স্যাটেলাইট একসাথে লাগে।", "The lowest, under 2,000 km. Being close means little lag, but each one moves fast, so many satellites are needed together.")],
+          [b("স্টারলিংক", "Starlink"), b("হাজার হাজার এলইও স্যাটেলাইট দিয়ে ইন্টারনেট দেওয়ার একটা সেবা। বাংলাদেশেও এমন সেবা চালু হয়েছে।", "A service that provides internet with thousands of LEO satellites. Services like this have started in Bangladesh too.")]
+        ],
+        box: {t: b("সাধারণভাবে স্যাটেলাইট ইন্টারনেট ফাইবারের চেয়ে দামি। তাই শহরে ফাইবারই বেশি চলে, আর স্যাটেলাইট কাজে লাগে যেখানে তার নেই।", "Satellite internet is usually more expensive than fibre. So cities mostly use fibre, and satellites help where there are no cables.")}},
+
+      {id: "orbitMatch", type: "game", game: "match", tag: b("খেলা", "Game"),
+        h: b("আকাশের ইন্টারনেট: জোড়া মেলাও", "Internet from the sky: match the pairs"),
+        how: b("বাঁ দিকের শব্দের সাথে ডান দিকের ঠিক বর্ণনা মেলাও।", "Match each word to the right description."),
+        pairs: [
+          [b("জিইও", "GEO"), b("প্রায় ৩৬,০০০ কিমি, আকাশে স্থির মনে হয়", "About 36,000 km, seems still in the sky")],
+          [b("এমইও", "MEO"), b("মাঝারি উচ্চতা, জিপিএস স্যাটেলাইট", "Middle height, GPS satellites")],
+          [b("এলইও", "LEO"), b("সবচেয়ে নিচে, দেরি সবচেয়ে কম", "Lowest, with the least lag")],
+          [b("গ্রাউন্ড স্টেশন", "Ground station"), b("স্যাটেলাইটকে মূল ইন্টারনেটে জোড়ে", "Joins the satellite to the main internet")],
+          [b("ডিশ অ্যান্টেনা", "Dish antenna"), b("বাড়ির ছাদ থেকে স্যাটেলাইটের সাথে কথা বলে", "Talks to the satellite from the roof")],
+          [b("অপটিক্যাল ফাইবার", "Optical fibre"), b("আলো দিয়ে তারের ভেতর দিয়ে তথ্য পাঠায়", "Sends data as light through a cable")]
+        ],
+        tnote: b("খেলার পর একটা মানচিত্রে দেখান কোন কোন জায়গায় ফাইবার পৌঁছানো কঠিন: পার্বত্য এলাকা, চর, উপকূলের দ্বীপ।", "After the game, show on a map where fibre is hard to reach: the hill districts, river islands, coastal islands.")},
+
+      {id: "islandChoice", type: "choice", tag: b("সিদ্ধান্ত নাও", "Decide"),
+        h: b("দ্বীপের স্কুলে অনলাইন ক্লাস", "Online classes at an island school"),
+        p: b("বঙ্গোপসাগরের একটা ছোট দ্বীপের স্কুলে মোবাইল নেটওয়ার্ক খুব দুর্বল, আর ফাইবার তার নেই। প্রধান শিক্ষক চান শিক্ষার্থীরা ঢাকার শিক্ষকের সাথে সরাসরি ভিডিও ক্লাস করুক।", "A small island school in the Bay of Bengal has a very weak mobile signal and no fibre cable. The head teacher wants students to join live video classes with a teacher in Dhaka."),
+        q: b("কোন সংযোগ সবচেয়ে ভালো হবে?", "Which connection would work best?"),
+        opts: [
+          {t: b("জিইও স্যাটেলাইট ইন্টারনেট", "GEO satellite internet"), s: 1,
+            res: b("কাজ চলবে, কিন্তু অনেক দূরের স্যাটেলাইট বলে ভিডিও কলে কথা দেরিতে পৌঁছাবে।", "It works, but the satellite is so far away that speech in a video call arrives late.")},
+          {t: b("এলইও স্যাটেলাইট ইন্টারনেট", "LEO satellite internet"), s: 2,
+            res: b("ঠিক। কাছের স্যাটেলাইট বলে দেরি কম, তাই সরাসরি ভিডিও ক্লাস ভালো চলবে। খরচের হিসাব অবশ্য আগে করে নিতে হবে।", "Right. The satellites are close, so there's little lag and live video works well. The cost has to be worked out first, though.")},
+          {t: b("ব্লুটুথ", "Bluetooth"), s: 0,
+            res: b("ব্লুটুথ কয়েক মিটার দূরত্বে চলে, ঢাকা পর্যন্ত যাবে না।", "Bluetooth reaches a few metres, not all the way to Dhaka.")}
+        ]},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("কোন কক্ষপথের স্যাটেলাইটে ইন্টারনেটের দেরি সবচেয়ে কম?", "Which orbit gives the least internet lag?"),
+            o: [b("জিইও", "GEO"), b("এমইও", "MEO"), b("এলইও", "LEO"), b("সবগুলোতে সমান", "All the same")], a: 2,
+            why: b("এলইও সবচেয়ে কাছে, তাই সংকেত তাড়াতাড়ি পৌঁছায়।", "LEO is closest, so signals arrive fastest.")},
+          {q: b("স্যাটেলাইটকে মূল ইন্টারনেটের সাথে যুক্ত করে কোনটি?", "What connects a satellite to the main internet?"),
+            o: [b("ব্লুটুথ", "Bluetooth"), b("গ্রাউন্ড স্টেশন", "A ground station"), b("পেনড্রাইভ", "A pen drive"), b("প্রিন্টার", "A printer")], a: 1,
+            why: b("গ্রাউন্ড স্টেশন মাটিতে থেকে স্যাটেলাইট আর ইন্টারনেটের মাঝে সেতুর কাজ করে।", "The ground station on Earth bridges the satellite and the internet.")},
           {q: b("একটা ভবনের ভেতরের নেটওয়ার্ককে কী বলে?", "What is a network inside one building called?"),
             o: [b("ল্যান", "LAN"), b("ম্যান", "MAN"), b("ওয়্যান", "WAN"), b("প্যান", "PAN")], a: 0,
             why: b("লোকাল এরিয়া নেটওয়ার্ক।", "Local area network.")},

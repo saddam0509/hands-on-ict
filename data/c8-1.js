@@ -1,19 +1,21 @@
 /* Class 8, Chapter 1: Why ICT matters.
+   2027 additions (robots, IoT, smart home, AI) built from news reports of the book's plan; check against the printed book once NCTB posts it.
    Original teaching text written for this site, following the chapter's learning outcomes. Not copied from the NCTB book. */
 (function () {
   function b(bn, en) { return {bn: bn, en: en}; }
   var I2 = [b("i ও ii", "i and ii"), b("i ও iii", "i and iii"), b("ii ও iii", "ii and iii"), b("i, ii ও iii", "i, ii and iii")];
 
   window.ICT.chapters["8-1"] = {
-    cls: "8", n: 1, mins: 85,
+    cls: "8", n: 1, mins: 90,
     title: b("তথ্য ও যোগাযোগ প্রযুক্তির গুরুত্ব", "Why ICT matters"),
-    blurb: b("পৃথিবী কীভাবে একটা গ্রামের মতো কাছে এল, আইসিটি কী কী নতুন কাজ আর পেশা তৈরি করল, ফ্রিল্যান্সিং, আর এই পরিবর্তনে তোমার প্রস্তুতি।", "How the world became as close as a village, the new jobs and careers ICT has created, freelancing, and how you can get ready for the change."),
+    blurb: b("পৃথিবী কীভাবে একটা গ্রামের মতো কাছে এল, আইসিটি কী কী নতুন কাজ আর পেশা তৈরি করল, ফ্রিল্যান্সিং, রোবট, আইওটি, স্মার্ট হোম আর এআই, আর এই পরিবর্তনে তোমার প্রস্তুতি।", "How the world became as close as a village, the new jobs and careers ICT has created, freelancing, robots, IoT, smart homes and AI, and how you can get ready for the change."),
     outcomes: [
       b("বিশ্বগ্রাম ধারণা ব্যাখ্যা করতে পারবে", "Explain the idea of the global village"),
       b("অর্থনীতি ও কর্মসংস্থানে আইসিটির ভূমিকা বলতে পারবে", "Describe ICT's role in the economy and jobs"),
       b("আইসিটিনির্ভর নতুন পেশা চিনতে পারবে", "Recognise new ICT-based careers"),
       b("ফ্রিল্যান্সিং ও আউটসোর্সিং কী, বলতে পারবে", "Say what freelancing and outsourcing are"),
-      b("কাজের সুযোগ নিয়ে প্রতারণা চিনতে পারবে", "Recognise job scams")
+      b("কাজের সুযোগ নিয়ে প্রতারণা চিনতে পারবে", "Recognise job scams"),
+      b("রোবট, আইওটি, স্মার্ট হোম আর এআই-এর ব্যবহার বলতে পারবে", "Describe how robots, IoT, smart homes and AI are used")
     ],
     summary: [
       b("আইসিটির কারণে দূরের মানুষের সাথেও মুহূর্তে যোগাযোগ, তথ্য আর ব্যবসা চলে। পৃথিবী যেন একটা গ্রাম, একে বিশ্বগ্রাম বলে।", "Thanks to ICT, people far apart can talk, share information and trade in an instant. The world is like one village; this is called the global village."),
@@ -21,7 +23,8 @@
       b("এক দেশের প্রতিষ্ঠান অন্য দেশের মানুষ দিয়ে কাজ করালে তাকে আউটসোর্সিং বলে। নিজে স্বাধীনভাবে অনলাইনে কাজ নেওয়াকে ফ্রিল্যান্সিং বলে।", "When a company gets people in another country to do work, that's outsourcing. Taking on work independently online is freelancing."),
       b("এসব কাজে দক্ষতা, ইংরেজি আর যোগাযোগের সামর্থ্য, আর সময়মতো কাজ জমা দেওয়ার অভ্যাস লাগে।", "This work needs skills, English and communication, and the habit of delivering on time."),
       b("কাজ দেওয়ার আগে টাকা চাওয়া প্রতারণার বড় লক্ষণ।", "Being asked for money before you get work is a big sign of a scam."),
-      b("প্রযুক্তি কিছু পুরোনো কাজ কমিয়েও দেয়, তাই নতুন দক্ষতা শেখা চালিয়ে যেতে হয়।", "Technology also replaces some older jobs, so you have to keep learning new skills.")
+      b("প্রযুক্তি কিছু পুরোনো কাজ কমিয়েও দেয়, তাই নতুন দক্ষতা শেখা চালিয়ে যেতে হয়।", "Technology also replaces some older jobs, so you have to keep learning new skills."),
+      b("রোবট সেন্সর দিয়ে অনুভব করে, কন্ট্রোলার দিয়ে সিদ্ধান্ত নেয় আর মোটর দিয়ে কাজ করে। আইওটি যন্ত্র ইন্টারনেটে নিজে তথ্য পাঠায়; এআই উদাহরণ থেকে শেখে।", "A robot senses with sensors, decides with a controller and acts with motors. IoT devices send information over the internet by themselves; AI learns from examples.")
     ],
     teacher: {
       flow: [
@@ -30,7 +33,8 @@
         {m: 12, t: b("নতুন পেশা; বাছাই খেলা। শিক্ষার্থীরা বড় হয়ে কী হতে চায়, জিজ্ঞেস করুন।", "New careers; the sorting game. Ask what students want to be.")},
         {m: 10, t: b("ফ্রিল্যান্সিং ও আউটসোর্সিং; ধাপ মেলানো।", "Freelancing and outsourcing; the ordering game.")},
         {m: 8, t: b("কাজের নামে প্রতারণা; সিদ্ধান্তের প্রশ্ন।", "Job scams; the decision question.")},
-        {m: 35, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
+        {m: 14, t: b("রোবট, আইওটি, স্মার্ট হোম আর এআই। তারপর রোবটের অংশ বাছাই আর আইওটি যন্ত্র ধরার খেলা। প্রজেক্টরে দলে দলে খেলান।", "Robots, IoT, smart homes and AI. Then sorting robot parts and the catch-the-IoT game. Play it in teams on the projector.")},
+        {m: 26, t: b("বহুনির্বাচনি একসাথে, সৃজনশীল প্রশ্ন দলে।", "MCQs together; the creative question in groups.")}
       ],
       discuss: [
         b("কোন কোন পুরোনো কাজ প্রযুক্তির কারণে কমে যাচ্ছে? সেই মানুষেরা কী করতে পারেন?", "Which older jobs are shrinking because of technology? What can those workers do?"),
@@ -122,8 +126,57 @@
             res: b("একবার টাকা দিলে আরও \"ফি\" চাইতে থাকবে, আর প্রথম টাকাও ফেরত আসবে না।", "Once paid, they'll keep asking for more \"fees\", and the first payment won't come back.")}
         ]},
 
+      {id: "smartHome", type: "lesson", tag: b("স্মার্ট প্রযুক্তি", "Smart technology"),
+        h: b("রোবট, আইওটি, স্মার্ট হোম আর এআই", "Robots, IoT, smart homes and AI"),
+        p: b("আইসিটির সবচেয়ে নতুন পরিবর্তনগুলো ঘটছে চারটা জায়গায়। এগুলো এখন কারখানা, হাসপাতাল, খেত আর ঘরেও পৌঁছে গেছে।", "ICT's newest changes are happening in four areas. They have already reached factories, hospitals, fields and homes."),
+        terms: [
+          [b("রোবট", "Robot"), b("সেন্সর দিয়ে চারপাশ বোঝে, ভেতরের কন্ট্রোলার সিদ্ধান্ত নেয়, আর মোটর দিয়ে কাজ করে। পোশাক কারখানায় কাপড় কাটা, হাসপাতালে সূক্ষ্ম অস্ত্রোপচারে রোবট কাজে লাগে।", "It senses its surroundings with sensors, a controller inside decides, and motors do the work. Robots cut cloth in garment factories and help with delicate surgery in hospitals.")],
+          [b("আইওটি (ইন্টারনেট অব থিংস)", "IoT (Internet of Things)"), b("সাধারণ জিনিসে সেন্সর আর ইন্টারনেট জুড়ে দেওয়া, যাতে সেগুলো নিজেরা তথ্য পাঠাতে পারে। যেমন খেতের মাটির আর্দ্রতা মাপার সেন্সর কৃষকের ফোনে খবর পাঠায়।", "Adding sensors and the internet to everyday things so they can send information by themselves. A soil sensor in a field, for example, tells the farmer's phone how wet the soil is.")],
+          [b("স্মার্ট হোম", "Smart home"), b("যে বাড়ির বাতি, ফ্যান, দরজার তালা বা সিসি ক্যামেরা ফোন থেকে দেখা ও চালানো যায়, কিংবা নিজেরাই সময়মতো চালু-বন্ধ হয়।", "A home whose lights, fans, door locks or CCTV can be checked and controlled from a phone, or switch on and off by themselves on time.")],
+          [b("এআই (কৃত্রিম বুদ্ধিমত্তা)", "AI (artificial intelligence)"), b("প্রচুর উদাহরণ থেকে শিখে যন্ত্র মানুষের মতো কিছু কাজ করে: কথা বোঝা, ছবি চেনা, অনুবাদ, রাস্তায় যানজট আন্দাজ।", "Machines learn from lots of examples to do some human-like jobs: understanding speech, recognising pictures, translating, predicting traffic.")]
+        ],
+        box: {t: b("এসব প্রযুক্তি অনেক তথ্য জমা রাখে: তুমি কোথায় যাও, কখন ঘরে থাকো। তাই স্মার্ট যন্ত্রের পাসওয়ার্ড বদলে নেওয়া আর এআই-এর উত্তর যাচাই করা জরুরি।", "These technologies store a lot of information: where you go, when you're home. So change the passwords on smart devices and check what AI tells you.")}},
+
+      {id: "robotSort", type: "sort", tag: b("বাছাই খেলা", "Sorting game"),
+        h: b("রোবটের কোন অংশ কী করে?", "What does each part of a robot do?"),
+        buckets: [b("অনুভব করে (সেন্সর)", "Senses (sensor)"), b("সিদ্ধান্ত নেয় (কন্ট্রোলার)", "Decides (controller)"), b("কাজ করে (অ্যাকচুয়েটর)", "Acts (actuator)")],
+        items: [
+          {t: b("ক্যামেরা", "Camera"), b: 0},
+          {t: b("তাপমাত্রা সেন্সর", "Temperature sensor"), b: 0},
+          {t: b("দূরত্ব মাপার সেন্সর", "Distance sensor"), b: 0},
+          {t: b("মাইক্রোকন্ট্রোলার চিপ", "Microcontroller chip"), b: 1},
+          {t: b("ভেতরের প্রোগ্রাম", "The program inside"), b: 1},
+          {t: b("চাকা ঘোরানোর মোটর", "Wheel motor"), b: 2},
+          {t: b("যান্ত্রিক হাত", "Robotic arm"), b: 2},
+          {t: b("স্পিকার", "Speaker"), b: 2}
+        ]},
+
+      {id: "iotCatch", type: "game", game: "catch", need: 5, tag: b("খেলা", "Game"),
+        h: b("আইওটি যন্ত্র ধরো!", "Catch the IoT devices!"),
+        how: b("ওপর থেকে নানা জিনিস পড়ছে। যেগুলো ইন্টারনেটে যুক্ত হয়ে নিজে তথ্য পাঠায় বা দূর থেকে চালানো যায়, শুধু সেগুলোতে চাপ দাও। ৫টা ধরলেই জয়!", "Things are falling from the top. Tap only the ones that connect to the internet to send information or be controlled from afar. Catch 5 to win!"),
+        target: b("আইওটি যন্ত্র", "IoT devices"),
+        items: [
+          {t: b("ফোনে ছবি পাঠানো সিসি ক্যামেরা", "CCTV that sends video to a phone"), ok: true},
+          {t: b("অ্যাপ দিয়ে চালানো স্মার্ট বাতি", "Smart bulb run from an app"), ok: true},
+          {t: b("খেতের মাটির আর্দ্রতা সেন্সর", "Soil moisture sensor in a field"), ok: true},
+          {t: b("বাসের অবস্থান জানানো জিপিএস ট্র্যাকার", "GPS tracker showing where the bus is"), ok: true},
+          {t: b("ফোনে হাঁটার হিসাব পাঠানো স্মার্টওয়াচ", "Smartwatch sending step counts to a phone"), ok: true},
+          {t: b("ফোনে খবর দেওয়া স্মার্ট দরজার ঘণ্টি", "Smart doorbell that alerts a phone"), ok: true},
+          {t: b("সাধারণ টর্চলাইট", "An ordinary torch"), ok: false},
+          {t: b("ক্যালকুলেটর", "Calculator"), ok: false},
+          {t: b("সাইকেল", "Bicycle"), ok: false},
+          {t: b("দেয়ালঘড়ি", "Wall clock"), ok: false}
+        ],
+        tnote: b("খেলার পর জিজ্ঞেস করুন: শ্রেণিকক্ষের কোন জিনিসটাকে আইওটি যন্ত্র বানালে সবচেয়ে কাজে লাগবে, আর সেটা কী তথ্য পাঠাবে?", "After the game ask: which object in the classroom would be most useful as an IoT device, and what would it report?")},
+
       {id: "mcq", type: "mcq", tag: b("পরীক্ষার প্রস্তুতি", "Exam practice"), h: b("বহুনির্বাচনি প্রশ্ন", "Multiple-choice questions"),
         qs: [
+          {q: b("আইওটি-এর পূর্ণরূপ কী?", "What does IoT stand for?"),
+            o: [b("Internet of Things", "Internet of Things"), b("Input of Text", "Input of Text"), b("Internet of Time", "Internet of Time"), b("Index of Tools", "Index of Tools")], a: 0,
+            why: b("সাধারণ জিনিস ইন্টারনেটে যুক্ত হলে তাকে আইওটি বলে।", "Everyday things joined to the internet make up the IoT.")},
+          {q: b("রোবটের কোন অংশ চারপাশের তথ্য সংগ্রহ করে?", "Which part of a robot collects information about its surroundings?"),
+            o: [b("মোটর", "Motor"), b("সেন্সর", "Sensor"), b("চাকা", "Wheel"), b("ব্যাটারি", "Battery")], a: 1,
+            why: b("সেন্সর হলো রোবটের চোখ-কান।", "Sensors are the robot's eyes and ears.")},
           {q: b("আইসিটির কারণে পৃথিবী ছোট হয়ে আসাকে কী বলে?", "What is the world 'shrinking' because of ICT called?"),
             o: [b("ডিজিটাল বৈষম্য", "The digital divide"), b("আউটসোর্সিং", "Outsourcing"), b("বিশ্বগ্রাম", "The global village"), b("ই-বুক", "E-book")], a: 2,
             why: b("পৃথিবী যেন একটা গ্রাম।", "The world is like one village.")},
